@@ -25,6 +25,8 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import markets.alpaca.client.openapi.broker.model.CIPResult;
+import markets.alpaca.client.openapi.broker.model.CIPStatus;
 import java.io.Serializable;
 
 import com.google.gson.Gson;
@@ -61,12 +63,12 @@ public class CIPDocument implements Serializable {
   public static final String SERIALIZED_NAME_AGE_VALIDATION = "age_validation";
   @SerializedName(SERIALIZED_NAME_AGE_VALIDATION)
   @javax.annotation.Nullable
-  private String ageValidation;
+  private CIPResult ageValidation;
 
   public static final String SERIALIZED_NAME_COMPRISED_DOCUMENT = "comprised_document";
   @SerializedName(SERIALIZED_NAME_COMPRISED_DOCUMENT)
   @javax.annotation.Nullable
-  private String comprisedDocument;
+  private CIPResult comprisedDocument;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -76,7 +78,7 @@ public class CIPDocument implements Serializable {
   public static final String SERIALIZED_NAME_DATA_COMPARISON = "data_comparison";
   @SerializedName(SERIALIZED_NAME_DATA_COMPARISON)
   @javax.annotation.Nullable
-  private String dataComparison;
+  private CIPResult dataComparison;
 
   public static final String SERIALIZED_NAME_DATA_COMPARISON_BREAKDOWN = "data_comparison_breakdown";
   @SerializedName(SERIALIZED_NAME_DATA_COMPARISON_BREAKDOWN)
@@ -121,7 +123,7 @@ public class CIPDocument implements Serializable {
   public static final String SERIALIZED_NAME_IMAGE_INTEGRITY = "image_integrity";
   @SerializedName(SERIALIZED_NAME_IMAGE_INTEGRITY)
   @javax.annotation.Nullable
-  private String imageIntegrity;
+  private CIPResult imageIntegrity;
 
   public static final String SERIALIZED_NAME_IMAGE_INTEGRITY_BREAKDOWN = "image_integrity_breakdown";
   @SerializedName(SERIALIZED_NAME_IMAGE_INTEGRITY_BREAKDOWN)
@@ -146,17 +148,17 @@ public class CIPDocument implements Serializable {
   public static final String SERIALIZED_NAME_POLICE_RECORD = "police_record";
   @SerializedName(SERIALIZED_NAME_POLICE_RECORD)
   @javax.annotation.Nullable
-  private String policeRecord;
+  private CIPStatus policeRecord;
 
   public static final String SERIALIZED_NAME_RESULT = "result";
   @SerializedName(SERIALIZED_NAME_RESULT)
   @javax.annotation.Nullable
-  private String result;
+  private CIPResult result;
 
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
   @javax.annotation.Nullable
-  private String status;
+  private CIPStatus status;
 
   public static final String SERIALIZED_NAME_VISUAL_AUTHENTICITY = "visual_authenticity";
   @SerializedName(SERIALIZED_NAME_VISUAL_AUTHENTICITY)
@@ -166,40 +168,40 @@ public class CIPDocument implements Serializable {
   public CIPDocument() {
   }
 
-  public CIPDocument ageValidation(@javax.annotation.Nullable String ageValidation) {
+  public CIPDocument ageValidation(@javax.annotation.Nullable CIPResult ageValidation) {
     this.ageValidation = ageValidation;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get ageValidation
    * @return ageValidation
    */
   @javax.annotation.Nullable
-  public String getAgeValidation() {
+  public CIPResult getAgeValidation() {
     return ageValidation;
   }
 
-  public void setAgeValidation(@javax.annotation.Nullable String ageValidation) {
+  public void setAgeValidation(@javax.annotation.Nullable CIPResult ageValidation) {
     this.ageValidation = ageValidation;
   }
 
 
-  public CIPDocument comprisedDocument(@javax.annotation.Nullable String comprisedDocument) {
+  public CIPDocument comprisedDocument(@javax.annotation.Nullable CIPResult comprisedDocument) {
     this.comprisedDocument = comprisedDocument;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get comprisedDocument
    * @return comprisedDocument
    */
   @javax.annotation.Nullable
-  public String getComprisedDocument() {
+  public CIPResult getComprisedDocument() {
     return comprisedDocument;
   }
 
-  public void setComprisedDocument(@javax.annotation.Nullable String comprisedDocument) {
+  public void setComprisedDocument(@javax.annotation.Nullable CIPResult comprisedDocument) {
     this.comprisedDocument = comprisedDocument;
   }
 
@@ -223,21 +225,21 @@ public class CIPDocument implements Serializable {
   }
 
 
-  public CIPDocument dataComparison(@javax.annotation.Nullable String dataComparison) {
+  public CIPDocument dataComparison(@javax.annotation.Nullable CIPResult dataComparison) {
     this.dataComparison = dataComparison;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get dataComparison
    * @return dataComparison
    */
   @javax.annotation.Nullable
-  public String getDataComparison() {
+  public CIPResult getDataComparison() {
     return dataComparison;
   }
 
-  public void setDataComparison(@javax.annotation.Nullable String dataComparison) {
+  public void setDataComparison(@javax.annotation.Nullable CIPResult dataComparison) {
     this.dataComparison = dataComparison;
   }
 
@@ -402,21 +404,21 @@ public class CIPDocument implements Serializable {
   }
 
 
-  public CIPDocument imageIntegrity(@javax.annotation.Nullable String imageIntegrity) {
+  public CIPDocument imageIntegrity(@javax.annotation.Nullable CIPResult imageIntegrity) {
     this.imageIntegrity = imageIntegrity;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get imageIntegrity
    * @return imageIntegrity
    */
   @javax.annotation.Nullable
-  public String getImageIntegrity() {
+  public CIPResult getImageIntegrity() {
     return imageIntegrity;
   }
 
-  public void setImageIntegrity(@javax.annotation.Nullable String imageIntegrity) {
+  public void setImageIntegrity(@javax.annotation.Nullable CIPResult imageIntegrity) {
     this.imageIntegrity = imageIntegrity;
   }
 
@@ -497,59 +499,59 @@ public class CIPDocument implements Serializable {
   }
 
 
-  public CIPDocument policeRecord(@javax.annotation.Nullable String policeRecord) {
+  public CIPDocument policeRecord(@javax.annotation.Nullable CIPStatus policeRecord) {
     this.policeRecord = policeRecord;
     return this;
   }
 
   /**
-   * An enum representing the status of the CIPInfo  \&quot;complete\&quot;  \&quot;withdrawn\&quot;
+   * Get policeRecord
    * @return policeRecord
    */
   @javax.annotation.Nullable
-  public String getPoliceRecord() {
+  public CIPStatus getPoliceRecord() {
     return policeRecord;
   }
 
-  public void setPoliceRecord(@javax.annotation.Nullable String policeRecord) {
+  public void setPoliceRecord(@javax.annotation.Nullable CIPStatus policeRecord) {
     this.policeRecord = policeRecord;
   }
 
 
-  public CIPDocument result(@javax.annotation.Nullable String result) {
+  public CIPDocument result(@javax.annotation.Nullable CIPResult result) {
     this.result = result;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get result
    * @return result
    */
   @javax.annotation.Nullable
-  public String getResult() {
+  public CIPResult getResult() {
     return result;
   }
 
-  public void setResult(@javax.annotation.Nullable String result) {
+  public void setResult(@javax.annotation.Nullable CIPResult result) {
     this.result = result;
   }
 
 
-  public CIPDocument status(@javax.annotation.Nullable String status) {
+  public CIPDocument status(@javax.annotation.Nullable CIPStatus status) {
     this.status = status;
     return this;
   }
 
   /**
-   * An enum representing the status of the CIPInfo  \&quot;complete\&quot;  \&quot;withdrawn\&quot;
+   * Get status
    * @return status
    */
   @javax.annotation.Nullable
-  public String getStatus() {
+  public CIPStatus getStatus() {
     return status;
   }
 
-  public void setStatus(@javax.annotation.Nullable String status) {
+  public void setStatus(@javax.annotation.Nullable CIPStatus status) {
     this.status = status;
   }
 
@@ -726,14 +728,17 @@ public class CIPDocument implements Serializable {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("age_validation") != null && !jsonObj.get("age_validation").isJsonNull()) && !jsonObj.get("age_validation").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `age_validation` to be a primitive type in the JSON string but got `%s`", jsonObj.get("age_validation").toString()));
+      // validate the optional field `age_validation`
+      if (jsonObj.get("age_validation") != null && !jsonObj.get("age_validation").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("age_validation"));
       }
-      if ((jsonObj.get("comprised_document") != null && !jsonObj.get("comprised_document").isJsonNull()) && !jsonObj.get("comprised_document").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `comprised_document` to be a primitive type in the JSON string but got `%s`", jsonObj.get("comprised_document").toString()));
+      // validate the optional field `comprised_document`
+      if (jsonObj.get("comprised_document") != null && !jsonObj.get("comprised_document").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("comprised_document"));
       }
-      if ((jsonObj.get("data_comparison") != null && !jsonObj.get("data_comparison").isJsonNull()) && !jsonObj.get("data_comparison").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `data_comparison` to be a primitive type in the JSON string but got `%s`", jsonObj.get("data_comparison").toString()));
+      // validate the optional field `data_comparison`
+      if (jsonObj.get("data_comparison") != null && !jsonObj.get("data_comparison").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("data_comparison"));
       }
       if ((jsonObj.get("data_comparison_breakdown") != null && !jsonObj.get("data_comparison_breakdown").isJsonNull()) && !jsonObj.get("data_comparison_breakdown").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `data_comparison_breakdown` to be a primitive type in the JSON string but got `%s`", jsonObj.get("data_comparison_breakdown").toString()));
@@ -754,8 +759,9 @@ public class CIPDocument implements Serializable {
       if (!jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
       }
-      if ((jsonObj.get("image_integrity") != null && !jsonObj.get("image_integrity").isJsonNull()) && !jsonObj.get("image_integrity").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `image_integrity` to be a primitive type in the JSON string but got `%s`", jsonObj.get("image_integrity").toString()));
+      // validate the optional field `image_integrity`
+      if (jsonObj.get("image_integrity") != null && !jsonObj.get("image_integrity").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("image_integrity"));
       }
       if ((jsonObj.get("image_integrity_breakdown") != null && !jsonObj.get("image_integrity_breakdown").isJsonNull()) && !jsonObj.get("image_integrity_breakdown").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `image_integrity_breakdown` to be a primitive type in the JSON string but got `%s`", jsonObj.get("image_integrity_breakdown").toString()));
@@ -769,14 +775,17 @@ public class CIPDocument implements Serializable {
       if ((jsonObj.get("nationality") != null && !jsonObj.get("nationality").isJsonNull()) && !jsonObj.get("nationality").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `nationality` to be a primitive type in the JSON string but got `%s`", jsonObj.get("nationality").toString()));
       }
-      if ((jsonObj.get("police_record") != null && !jsonObj.get("police_record").isJsonNull()) && !jsonObj.get("police_record").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `police_record` to be a primitive type in the JSON string but got `%s`", jsonObj.get("police_record").toString()));
+      // validate the optional field `police_record`
+      if (jsonObj.get("police_record") != null && !jsonObj.get("police_record").isJsonNull()) {
+        CIPStatus.validateJsonElement(jsonObj.get("police_record"));
       }
-      if ((jsonObj.get("result") != null && !jsonObj.get("result").isJsonNull()) && !jsonObj.get("result").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `result` to be a primitive type in the JSON string but got `%s`", jsonObj.get("result").toString()));
+      // validate the optional field `result`
+      if (jsonObj.get("result") != null && !jsonObj.get("result").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("result"));
       }
-      if ((jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) && !jsonObj.get("status").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+      // validate the optional field `status`
+      if (jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) {
+        CIPStatus.validateJsonElement(jsonObj.get("status"));
       }
       if ((jsonObj.get("visual_authenticity") != null && !jsonObj.get("visual_authenticity").isJsonNull()) && !jsonObj.get("visual_authenticity").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `visual_authenticity` to be a primitive type in the JSON string but got `%s`", jsonObj.get("visual_authenticity").toString()));

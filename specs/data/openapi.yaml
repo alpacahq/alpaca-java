@@ -262,6 +262,21 @@ components:
       schema:
         format: date-time
         type: string
+    end_user_id:
+      description: |
+        For Broker API partners that make requests on behalf of their end users. It
+        identifies the end user so usage can be reported per end user. It is not used
+        for authentication or authorization.
+
+        The value must be a UUID. Requests with a malformed value are rejected with
+        `400`.
+      example: 6f1c3a52-8d4e-4b7a-9c21-3e8f0d4b6a17
+      in: header
+      name: End-User-Id
+      required: false
+      schema:
+        format: uuid
+        type: string
     isins:
       description: A comma-separated list of ISINs with a limit of 1000.
       example: US912797KJ59,US912797KS58,US912797LB15
@@ -2417,6 +2432,14 @@ components:
       required:
         - snapshots
       type: object
+    crypto_taker_side:
+      description: |
+        Taker side: B for buyer, S for seller, or - when the side is unknown.
+      enum:
+        - B
+        - S
+        - '-'
+      type: string
     crypto_trade:
       description: A crypto trade.
       examples:
@@ -2441,9 +2464,7 @@ components:
         t:
           $ref: '#/components/schemas/timestamp'
         tks:
-          description: |
-            Taker side: B for buyer, S for seller
-          type: string
+          $ref: '#/components/schemas/crypto_taker_side'
       required:
         - t
         - p
@@ -4138,12 +4159,7 @@ components:
         t:
           $ref: '#/components/schemas/timestamp'
         u:
-          description: |
-            Update to the trade. This field is optional, if it's missing, the trade is valid. Otherwise, it can have these values:
-             - canceled: indicates that the trade has been canceled
-             - incorrect: indicates that the trade has been corrected and the given trade is no longer valid
-             - corrected: indicates that this trade is the correction of a previous (incorrect) trade
-          type: string
+          $ref: '#/components/schemas/stock_trade_update'
         x:
           description: Exchange code. See `v2/stocks/meta/exchanges` for more details.
           type: string
@@ -4158,6 +4174,17 @@ components:
         - c
         - z
       type: object
+    stock_trade_update:
+      description: |
+        Update to the trade. This field is optional, if it's missing, the trade is valid. Otherwise, it can have these values:
+         - canceled: indicates that the trade has been canceled
+         - incorrect: indicates that the trade has been corrected and the given trade is no longer valid
+         - corrected: indicates that this trade is the correction of a previous (incorrect) trade
+      enum:
+        - canceled
+        - incorrect
+        - corrected
+      type: string
     stock_trades_resp:
       properties:
         currency:
@@ -6378,6 +6405,7 @@ paths:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/stock_asof'
         - $ref: '#/components/parameters/stock_auction_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
         - $ref: '#/components/parameters/page_token'
         - $ref: '#/components/parameters/sort'
@@ -6450,6 +6478,7 @@ paths:
         - $ref: '#/components/parameters/stock_adjustment'
         - $ref: '#/components/parameters/stock_asof'
         - $ref: '#/components/parameters/stock_historical_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
         - $ref: '#/components/parameters/page_token'
         - $ref: '#/components/parameters/sort'
@@ -6506,6 +6535,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/stock_symbol'
         - $ref: '#/components/parameters/stock_latest_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
       responses:
         '200':
@@ -6562,6 +6592,7 @@ paths:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/stock_asof'
         - $ref: '#/components/parameters/stock_historical_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
         - $ref: '#/components/parameters/page_token'
         - $ref: '#/components/parameters/sort'
@@ -6630,6 +6661,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/stock_symbol'
         - $ref: '#/components/parameters/stock_latest_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
       responses:
         '200':
@@ -6685,6 +6717,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/stock_symbol'
         - $ref: '#/components/parameters/stock_latest_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
       responses:
         '200':
@@ -6780,6 +6813,7 @@ paths:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/stock_asof'
         - $ref: '#/components/parameters/stock_historical_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
         - $ref: '#/components/parameters/page_token'
         - $ref: '#/components/parameters/sort'
@@ -6848,6 +6882,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/stock_symbol'
         - $ref: '#/components/parameters/stock_latest_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
       responses:
         '200':
@@ -6906,6 +6941,7 @@ paths:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/stock_asof'
         - $ref: '#/components/parameters/stock_auction_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
         - $ref: '#/components/parameters/page_token'
         - $ref: '#/components/parameters/sort'
@@ -7061,6 +7097,7 @@ paths:
         - $ref: '#/components/parameters/stock_adjustment'
         - $ref: '#/components/parameters/stock_asof'
         - $ref: '#/components/parameters/stock_historical_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
         - $ref: '#/components/parameters/page_token'
         - $ref: '#/components/parameters/sort'
@@ -7117,6 +7154,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/stock_symbols'
         - $ref: '#/components/parameters/stock_latest_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
       responses:
         '200':
@@ -7195,6 +7233,7 @@ paths:
               - B
               - C
             type: string
+        - $ref: '#/components/parameters/end_user_id'
       responses:
         '200':
           content:
@@ -7231,6 +7270,8 @@ paths:
       description: |
         Returns the mapping between the stock exchange codes and the corresponding exchange names.
       operationId: StockMetaExchanges
+      parameters:
+        - $ref: '#/components/parameters/end_user_id'
       responses:
         '200':
           content:
@@ -7278,6 +7319,7 @@ paths:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/stock_asof'
         - $ref: '#/components/parameters/stock_historical_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
         - $ref: '#/components/parameters/page_token'
         - $ref: '#/components/parameters/sort'
@@ -7346,6 +7388,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/stock_symbols'
         - $ref: '#/components/parameters/stock_latest_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
       responses:
         '200':
@@ -7412,6 +7455,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/stock_symbols'
         - $ref: '#/components/parameters/stock_latest_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
       responses:
         '200':
@@ -7561,6 +7605,7 @@ paths:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/stock_asof'
         - $ref: '#/components/parameters/stock_historical_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
         - $ref: '#/components/parameters/page_token'
         - $ref: '#/components/parameters/sort'
@@ -7631,6 +7676,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/stock_symbols'
         - $ref: '#/components/parameters/stock_latest_feed'
+        - $ref: '#/components/parameters/end_user_id'
         - $ref: '#/components/parameters/stock_currency'
       responses:
         '200':

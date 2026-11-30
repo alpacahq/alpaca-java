@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import markets.alpaca.client.openapi.broker.model.OnfidoSDKOutcome;
 import java.io.Serializable;
 
 import com.google.gson.Gson;
@@ -57,7 +58,7 @@ public class PatchV1AccountsAccountIdOnfidoSdkRequest implements Serializable {
   public static final String SERIALIZED_NAME_OUTCOME = "outcome";
   @SerializedName(SERIALIZED_NAME_OUTCOME)
   @javax.annotation.Nonnull
-  private String outcome;
+  private OnfidoSDKOutcome outcome;
 
   public static final String SERIALIZED_NAME_REASON = "reason";
   @SerializedName(SERIALIZED_NAME_REASON)
@@ -72,21 +73,21 @@ public class PatchV1AccountsAccountIdOnfidoSdkRequest implements Serializable {
   public PatchV1AccountsAccountIdOnfidoSdkRequest() {
   }
 
-  public PatchV1AccountsAccountIdOnfidoSdkRequest outcome(@javax.annotation.Nonnull String outcome) {
+  public PatchV1AccountsAccountIdOnfidoSdkRequest outcome(@javax.annotation.Nonnull OnfidoSDKOutcome outcome) {
     this.outcome = outcome;
     return this;
   }
 
   /**
-   * \&quot;NOT_STARTED\&quot; The user has not started the SDK flow yet. outcome is set to this default value upon token generation \&quot;USER_EXITED\&quot; The user exited the SDK flow \&quot;SDK_ERROR\&quot; An error occurred in the SDK flow \&quot;USER_COMPLETED\&quot; The user completed the SDK flow
+   * Get outcome
    * @return outcome
    */
   @javax.annotation.Nonnull
-  public String getOutcome() {
+  public OnfidoSDKOutcome getOutcome() {
     return outcome;
   }
 
-  public void setOutcome(@javax.annotation.Nonnull String outcome) {
+  public void setOutcome(@javax.annotation.Nonnull OnfidoSDKOutcome outcome) {
     this.outcome = outcome;
   }
 
@@ -246,9 +247,8 @@ public class PatchV1AccountsAccountIdOnfidoSdkRequest implements Serializable {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("outcome").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `outcome` to be a primitive type in the JSON string but got `%s`", jsonObj.get("outcome").toString()));
-      }
+      // validate the required field `outcome`
+      OnfidoSDKOutcome.validateJsonElement(jsonObj.get("outcome"));
       if ((jsonObj.get("reason") != null && !jsonObj.get("reason").isJsonNull()) && !jsonObj.get("reason").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reason").toString()));
       }

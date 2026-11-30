@@ -995,7 +995,7 @@ public class TradeAccount implements Serializable {
   }
 
   /**
-   * \&quot;1\&quot;, \&quot;2\&quot;, \&quot;3\&quot;, or \&quot;4\&quot;
+   * Effective buying power multiplier for the account, as a decimal string. Public configuration values are \&quot;1\&quot;, \&quot;2\&quot;, and \&quot;4\&quot;; other decimal values set by Alpaca may also be returned.
    * @return multiplier
    */
   @javax.annotation.Nonnull

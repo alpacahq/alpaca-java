@@ -76,10 +76,66 @@ public class OwnerDocumentUploadRequest implements Serializable {
   @javax.annotation.Nonnull
   private OwnerDocumentType documentType;
 
+  /**
+   * This field is required if content is specified. ENUM: application/pdf, image/png, or image/jpeg. If document_type is w8ben then application/json is also accepted
+   */
+  @JsonAdapter(MimeTypeEnum.Adapter.class)
+  public enum MimeTypeEnum implements Serializable {
+    APPLICATION_PDF("application/pdf"),
+    
+    IMAGE_PNG("image/png"),
+    
+    IMAGE_JPEG("image/jpeg"),
+    
+    APPLICATION_JSON("application/json");
+
+    private String value;
+
+    MimeTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static MimeTypeEnum fromValue(String value) {
+      for (MimeTypeEnum b : MimeTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<MimeTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final MimeTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public MimeTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return MimeTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      MimeTypeEnum.fromValue(value);
+    }
+  }
+
   public static final String SERIALIZED_NAME_MIME_TYPE = "mime_type";
   @SerializedName(SERIALIZED_NAME_MIME_TYPE)
   @javax.annotation.Nullable
-  private String mimeType;
+  private MimeTypeEnum mimeType;
 
   public OwnerDocumentUploadRequest() {
   }
@@ -160,7 +216,7 @@ public class OwnerDocumentUploadRequest implements Serializable {
   }
 
 
-  public OwnerDocumentUploadRequest mimeType(@javax.annotation.Nullable String mimeType) {
+  public OwnerDocumentUploadRequest mimeType(@javax.annotation.Nullable MimeTypeEnum mimeType) {
     this.mimeType = mimeType;
     return this;
   }
@@ -170,11 +226,11 @@ public class OwnerDocumentUploadRequest implements Serializable {
    * @return mimeType
    */
   @javax.annotation.Nullable
-  public String getMimeType() {
+  public MimeTypeEnum getMimeType() {
     return mimeType;
   }
 
-  public void setMimeType(@javax.annotation.Nullable String mimeType) {
+  public void setMimeType(@javax.annotation.Nullable MimeTypeEnum mimeType) {
     this.mimeType = mimeType;
   }
 
@@ -314,6 +370,10 @@ public class OwnerDocumentUploadRequest implements Serializable {
       OwnerDocumentType.validateJsonElement(jsonObj.get("document_type"));
       if ((jsonObj.get("mime_type") != null && !jsonObj.get("mime_type").isJsonNull()) && !jsonObj.get("mime_type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mime_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mime_type").toString()));
+      }
+      // validate the optional field `mime_type`
+      if (jsonObj.get("mime_type") != null && !jsonObj.get("mime_type").isJsonNull()) {
+        MimeTypeEnum.validateJsonElement(jsonObj.get("mime_type"));
       }
   }
 

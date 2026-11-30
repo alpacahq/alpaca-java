@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.UUID;
+import markets.alpaca.client.openapi.broker.model.FeePaymentMethod;
 import markets.alpaca.client.openapi.broker.model.TransferDirection;
 import markets.alpaca.client.openapi.broker.model.TransferIRA;
 import markets.alpaca.client.openapi.broker.model.TransferType;
@@ -82,7 +83,7 @@ public class CreateTransferRequest implements Serializable {
   public static final String SERIALIZED_NAME_FEE_PAYMENT_METHOD = "fee_payment_method";
   @SerializedName(SERIALIZED_NAME_FEE_PAYMENT_METHOD)
   @javax.annotation.Nullable
-  private String feePaymentMethod;
+  private FeePaymentMethod feePaymentMethod;
 
   public static final String SERIALIZED_NAME_IRA = "ira";
   @SerializedName(SERIALIZED_NAME_IRA)
@@ -178,21 +179,21 @@ public class CreateTransferRequest implements Serializable {
   }
 
 
-  public CreateTransferRequest feePaymentMethod(@javax.annotation.Nullable String feePaymentMethod) {
+  public CreateTransferRequest feePaymentMethod(@javax.annotation.Nullable FeePaymentMethod feePaymentMethod) {
     this.feePaymentMethod = feePaymentMethod;
     return this;
   }
 
   /**
-   * Only outgoing wire fees are currently supported for automated processing.   **user** The end user will pay any applicable fees **invoice** Any applicable fees will be billed to the client in the following monthly invoice
+   * Get feePaymentMethod
    * @return feePaymentMethod
    */
   @javax.annotation.Nullable
-  public String getFeePaymentMethod() {
+  public FeePaymentMethod getFeePaymentMethod() {
     return feePaymentMethod;
   }
 
-  public void setFeePaymentMethod(@javax.annotation.Nullable String feePaymentMethod) {
+  public void setFeePaymentMethod(@javax.annotation.Nullable FeePaymentMethod feePaymentMethod) {
     this.feePaymentMethod = feePaymentMethod;
   }
 
@@ -392,8 +393,9 @@ public class CreateTransferRequest implements Serializable {
       }
       // validate the required field `direction`
       TransferDirection.validateJsonElement(jsonObj.get("direction"));
-      if ((jsonObj.get("fee_payment_method") != null && !jsonObj.get("fee_payment_method").isJsonNull()) && !jsonObj.get("fee_payment_method").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `fee_payment_method` to be a primitive type in the JSON string but got `%s`", jsonObj.get("fee_payment_method").toString()));
+      // validate the optional field `fee_payment_method`
+      if (jsonObj.get("fee_payment_method") != null && !jsonObj.get("fee_payment_method").isJsonNull()) {
+        FeePaymentMethod.validateJsonElement(jsonObj.get("fee_payment_method"));
       }
       // validate the optional field `ira`
       if (jsonObj.get("ira") != null && !jsonObj.get("ira").isJsonNull()) {

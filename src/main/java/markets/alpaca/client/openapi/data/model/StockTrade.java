@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import markets.alpaca.client.openapi.data.model.StockTape;
+import markets.alpaca.client.openapi.data.model.StockTradeUpdate;
 import java.io.Serializable;
 
 import com.google.gson.Gson;
@@ -86,7 +87,7 @@ public class StockTrade implements Serializable {
   public static final String SERIALIZED_NAME_U = "u";
   @SerializedName(SERIALIZED_NAME_U)
   @javax.annotation.Nullable
-  private String u;
+  private StockTradeUpdate u;
 
   public static final String SERIALIZED_NAME_X = "x";
   @SerializedName(SERIALIZED_NAME_X)
@@ -204,21 +205,21 @@ public class StockTrade implements Serializable {
   }
 
 
-  public StockTrade u(@javax.annotation.Nullable String u) {
+  public StockTrade u(@javax.annotation.Nullable StockTradeUpdate u) {
     this.u = u;
     return this;
   }
 
   /**
-   * Update to the trade. This field is optional, if it&#39;s missing, the trade is valid. Otherwise, it can have these values:  - canceled: indicates that the trade has been canceled  - incorrect: indicates that the trade has been corrected and the given trade is no longer valid  - corrected: indicates that this trade is the correction of a previous (incorrect) trade 
+   * Get u
    * @return u
    */
   @javax.annotation.Nullable
-  public String getU() {
+  public StockTradeUpdate getU() {
     return u;
   }
 
-  public void setU(@javax.annotation.Nullable String u) {
+  public void setU(@javax.annotation.Nullable StockTradeUpdate u) {
     this.u = u;
   }
 
@@ -394,8 +395,9 @@ public class StockTrade implements Serializable {
       } else if (!jsonObj.get("c").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `c` to be an array in the JSON string but got `%s`", jsonObj.get("c").toString()));
       }
-      if ((jsonObj.get("u") != null && !jsonObj.get("u").isJsonNull()) && !jsonObj.get("u").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `u` to be a primitive type in the JSON string but got `%s`", jsonObj.get("u").toString()));
+      // validate the optional field `u`
+      if (jsonObj.get("u") != null && !jsonObj.get("u").isJsonNull()) {
+        StockTradeUpdate.validateJsonElement(jsonObj.get("u"));
       }
       if (!jsonObj.get("x").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `x` to be a primitive type in the JSON string but got `%s`", jsonObj.get("x").toString()));

@@ -357,7 +357,7 @@ public class AdminConfigurations implements Serializable {
   }
 
   /**
-   * The max margin multiplier set by admin for this account. Can be \&quot;1\&quot;, \&quot;2\&quot;, or \&quot;4\&quot;.
+   * The max margin multiplier set by admin for this account, as a decimal string. Public configuration values are \&quot;1\&quot;, \&quot;2\&quot;, and \&quot;4\&quot;; other decimal values set by Alpaca may also be returned.
    * @return maxMarginMultiplier
    */
   @javax.annotation.Nullable

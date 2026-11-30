@@ -621,7 +621,7 @@ public class OrderLeg implements Serializable {
   }
 
   /**
-   * Deprecated in favour of the field \&quot;type\&quot; 
+   * Deprecated in favour of the field \&quot;type\&quot;.
    * @return orderType
    * @deprecated
    */

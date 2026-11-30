@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import markets.alpaca.client.openapi.broker.model.CIPResult;
+import markets.alpaca.client.openapi.broker.model.CIPStatus;
 import java.io.Serializable;
 
 import com.google.gson.Gson;
@@ -57,7 +59,7 @@ public class CIPWatchlist implements Serializable {
   public static final String SERIALIZED_NAME_ADVERSE_MEDIA = "adverse_media";
   @SerializedName(SERIALIZED_NAME_ADVERSE_MEDIA)
   @javax.annotation.Nullable
-  private String adverseMedia;
+  private CIPResult adverseMedia;
 
   public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
   @SerializedName(SERIALIZED_NAME_CREATED_AT)
@@ -72,12 +74,12 @@ public class CIPWatchlist implements Serializable {
   public static final String SERIALIZED_NAME_MONITORED_LISTS = "monitored_lists";
   @SerializedName(SERIALIZED_NAME_MONITORED_LISTS)
   @javax.annotation.Nullable
-  private String monitoredLists;
+  private CIPResult monitoredLists;
 
   public static final String SERIALIZED_NAME_POLITICALLY_EXPOSED_PERSON = "politically_exposed_person";
   @SerializedName(SERIALIZED_NAME_POLITICALLY_EXPOSED_PERSON)
   @javax.annotation.Nullable
-  private String politicallyExposedPerson;
+  private CIPResult politicallyExposedPerson;
 
   public static final String SERIALIZED_NAME_RECORDS = "records";
   @SerializedName(SERIALIZED_NAME_RECORDS)
@@ -87,36 +89,36 @@ public class CIPWatchlist implements Serializable {
   public static final String SERIALIZED_NAME_RESULT = "result";
   @SerializedName(SERIALIZED_NAME_RESULT)
   @javax.annotation.Nullable
-  private String result;
+  private CIPResult result;
 
   public static final String SERIALIZED_NAME_SANCTION = "sanction";
   @SerializedName(SERIALIZED_NAME_SANCTION)
   @javax.annotation.Nullable
-  private String sanction;
+  private CIPResult sanction;
 
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
   @javax.annotation.Nullable
-  private String status;
+  private CIPStatus status;
 
   public CIPWatchlist() {
   }
 
-  public CIPWatchlist adverseMedia(@javax.annotation.Nullable String adverseMedia) {
+  public CIPWatchlist adverseMedia(@javax.annotation.Nullable CIPResult adverseMedia) {
     this.adverseMedia = adverseMedia;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get adverseMedia
    * @return adverseMedia
    */
   @javax.annotation.Nullable
-  public String getAdverseMedia() {
+  public CIPResult getAdverseMedia() {
     return adverseMedia;
   }
 
-  public void setAdverseMedia(@javax.annotation.Nullable String adverseMedia) {
+  public void setAdverseMedia(@javax.annotation.Nullable CIPResult adverseMedia) {
     this.adverseMedia = adverseMedia;
   }
 
@@ -159,40 +161,40 @@ public class CIPWatchlist implements Serializable {
   }
 
 
-  public CIPWatchlist monitoredLists(@javax.annotation.Nullable String monitoredLists) {
+  public CIPWatchlist monitoredLists(@javax.annotation.Nullable CIPResult monitoredLists) {
     this.monitoredLists = monitoredLists;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get monitoredLists
    * @return monitoredLists
    */
   @javax.annotation.Nullable
-  public String getMonitoredLists() {
+  public CIPResult getMonitoredLists() {
     return monitoredLists;
   }
 
-  public void setMonitoredLists(@javax.annotation.Nullable String monitoredLists) {
+  public void setMonitoredLists(@javax.annotation.Nullable CIPResult monitoredLists) {
     this.monitoredLists = monitoredLists;
   }
 
 
-  public CIPWatchlist politicallyExposedPerson(@javax.annotation.Nullable String politicallyExposedPerson) {
+  public CIPWatchlist politicallyExposedPerson(@javax.annotation.Nullable CIPResult politicallyExposedPerson) {
     this.politicallyExposedPerson = politicallyExposedPerson;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get politicallyExposedPerson
    * @return politicallyExposedPerson
    */
   @javax.annotation.Nullable
-  public String getPoliticallyExposedPerson() {
+  public CIPResult getPoliticallyExposedPerson() {
     return politicallyExposedPerson;
   }
 
-  public void setPoliticallyExposedPerson(@javax.annotation.Nullable String politicallyExposedPerson) {
+  public void setPoliticallyExposedPerson(@javax.annotation.Nullable CIPResult politicallyExposedPerson) {
     this.politicallyExposedPerson = politicallyExposedPerson;
   }
 
@@ -216,59 +218,59 @@ public class CIPWatchlist implements Serializable {
   }
 
 
-  public CIPWatchlist result(@javax.annotation.Nullable String result) {
+  public CIPWatchlist result(@javax.annotation.Nullable CIPResult result) {
     this.result = result;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get result
    * @return result
    */
   @javax.annotation.Nullable
-  public String getResult() {
+  public CIPResult getResult() {
     return result;
   }
 
-  public void setResult(@javax.annotation.Nullable String result) {
+  public void setResult(@javax.annotation.Nullable CIPResult result) {
     this.result = result;
   }
 
 
-  public CIPWatchlist sanction(@javax.annotation.Nullable String sanction) {
+  public CIPWatchlist sanction(@javax.annotation.Nullable CIPResult sanction) {
     this.sanction = sanction;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get sanction
    * @return sanction
    */
   @javax.annotation.Nullable
-  public String getSanction() {
+  public CIPResult getSanction() {
     return sanction;
   }
 
-  public void setSanction(@javax.annotation.Nullable String sanction) {
+  public void setSanction(@javax.annotation.Nullable CIPResult sanction) {
     this.sanction = sanction;
   }
 
 
-  public CIPWatchlist status(@javax.annotation.Nullable String status) {
+  public CIPWatchlist status(@javax.annotation.Nullable CIPStatus status) {
     this.status = status;
     return this;
   }
 
   /**
-   * An enum representing the status of the CIPInfo  \&quot;complete\&quot;  \&quot;withdrawn\&quot;
+   * Get status
    * @return status
    */
   @javax.annotation.Nullable
-  public String getStatus() {
+  public CIPStatus getStatus() {
     return status;
   }
 
-  public void setStatus(@javax.annotation.Nullable String status) {
+  public void setStatus(@javax.annotation.Nullable CIPStatus status) {
     this.status = status;
   }
 
@@ -402,8 +404,9 @@ public class CIPWatchlist implements Serializable {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("adverse_media") != null && !jsonObj.get("adverse_media").isJsonNull()) && !jsonObj.get("adverse_media").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `adverse_media` to be a primitive type in the JSON string but got `%s`", jsonObj.get("adverse_media").toString()));
+      // validate the optional field `adverse_media`
+      if (jsonObj.get("adverse_media") != null && !jsonObj.get("adverse_media").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("adverse_media"));
       }
       if ((jsonObj.get("created_at") != null && !jsonObj.get("created_at").isJsonNull()) && !jsonObj.get("created_at").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `created_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("created_at").toString()));
@@ -411,23 +414,28 @@ public class CIPWatchlist implements Serializable {
       if (!jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
       }
-      if ((jsonObj.get("monitored_lists") != null && !jsonObj.get("monitored_lists").isJsonNull()) && !jsonObj.get("monitored_lists").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `monitored_lists` to be a primitive type in the JSON string but got `%s`", jsonObj.get("monitored_lists").toString()));
+      // validate the optional field `monitored_lists`
+      if (jsonObj.get("monitored_lists") != null && !jsonObj.get("monitored_lists").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("monitored_lists"));
       }
-      if ((jsonObj.get("politically_exposed_person") != null && !jsonObj.get("politically_exposed_person").isJsonNull()) && !jsonObj.get("politically_exposed_person").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `politically_exposed_person` to be a primitive type in the JSON string but got `%s`", jsonObj.get("politically_exposed_person").toString()));
+      // validate the optional field `politically_exposed_person`
+      if (jsonObj.get("politically_exposed_person") != null && !jsonObj.get("politically_exposed_person").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("politically_exposed_person"));
       }
       if ((jsonObj.get("records") != null && !jsonObj.get("records").isJsonNull()) && !jsonObj.get("records").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `records` to be a primitive type in the JSON string but got `%s`", jsonObj.get("records").toString()));
       }
-      if ((jsonObj.get("result") != null && !jsonObj.get("result").isJsonNull()) && !jsonObj.get("result").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `result` to be a primitive type in the JSON string but got `%s`", jsonObj.get("result").toString()));
+      // validate the optional field `result`
+      if (jsonObj.get("result") != null && !jsonObj.get("result").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("result"));
       }
-      if ((jsonObj.get("sanction") != null && !jsonObj.get("sanction").isJsonNull()) && !jsonObj.get("sanction").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sanction` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sanction").toString()));
+      // validate the optional field `sanction`
+      if (jsonObj.get("sanction") != null && !jsonObj.get("sanction").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("sanction"));
       }
-      if ((jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) && !jsonObj.get("status").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+      // validate the optional field `status`
+      if (jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) {
+        CIPStatus.validateJsonElement(jsonObj.get("status"));
       }
   }
 
