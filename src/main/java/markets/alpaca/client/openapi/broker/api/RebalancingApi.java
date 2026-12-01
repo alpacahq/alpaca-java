@@ -1578,7 +1578,7 @@ public class RebalancingApi {
 
     /**
      * Update Portfolio by ID
-     * Updates a portfolio. If weights or conditions are changed, all subscribed accounts will be evaluated for rebalancing at the next opportunity (normal market hours). If a cooldown is active on the portfolio, the rebalancing will occur after the cooldown expired.
+     * Updates a portfolio. Only the fields provided are changed, and at least one of name, description, cooldown_days, weights, or rebalance_conditions is required. Omitting rebalance_conditions leaves the existing conditions unchanged; sending an empty array removes every condition. Updating a portfolio does not rebalance subscribed accounts by itself: each account is rebalanced the next time one of the portfolio&#39;s rebalance conditions is met during normal market hours, using the updated weights, and not while that account&#39;s cooldown is active. A portfolio with no rebalance conditions is rebalanced only when triggered manually.
      * @param portfolioId The Portfolio ID (required)
      * @param patchV1RebalancingPortfoliosPortfolioIdRequest  (optional)
      * @return Portfolio
@@ -1604,7 +1604,7 @@ public class RebalancingApi {
 
     /**
      * Update Portfolio by ID
-     * Updates a portfolio. If weights or conditions are changed, all subscribed accounts will be evaluated for rebalancing at the next opportunity (normal market hours). If a cooldown is active on the portfolio, the rebalancing will occur after the cooldown expired.
+     * Updates a portfolio. Only the fields provided are changed, and at least one of name, description, cooldown_days, weights, or rebalance_conditions is required. Omitting rebalance_conditions leaves the existing conditions unchanged; sending an empty array removes every condition. Updating a portfolio does not rebalance subscribed accounts by itself: each account is rebalanced the next time one of the portfolio&#39;s rebalance conditions is met during normal market hours, using the updated weights, and not while that account&#39;s cooldown is active. A portfolio with no rebalance conditions is rebalanced only when triggered manually.
      * @param portfolioId The Portfolio ID (required)
      * @param patchV1RebalancingPortfoliosPortfolioIdRequest  (optional)
      * @return ApiResponse&lt;Portfolio&gt;
@@ -1631,7 +1631,7 @@ public class RebalancingApi {
 
     /**
      * Update Portfolio by ID (asynchronously)
-     * Updates a portfolio. If weights or conditions are changed, all subscribed accounts will be evaluated for rebalancing at the next opportunity (normal market hours). If a cooldown is active on the portfolio, the rebalancing will occur after the cooldown expired.
+     * Updates a portfolio. Only the fields provided are changed, and at least one of name, description, cooldown_days, weights, or rebalance_conditions is required. Omitting rebalance_conditions leaves the existing conditions unchanged; sending an empty array removes every condition. Updating a portfolio does not rebalance subscribed accounts by itself: each account is rebalanced the next time one of the portfolio&#39;s rebalance conditions is met during normal market hours, using the updated weights, and not while that account&#39;s cooldown is active. A portfolio with no rebalance conditions is rebalanced only when triggered manually.
      * @param portfolioId The Portfolio ID (required)
      * @param patchV1RebalancingPortfoliosPortfolioIdRequest  (optional)
      * @param _callback The callback to be executed when the API call finishes

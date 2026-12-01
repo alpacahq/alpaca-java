@@ -38,6 +38,7 @@ import markets.alpaca.client.openapi.broker.model.Agreement;
 import markets.alpaca.client.openapi.broker.model.Beneficiary;
 import markets.alpaca.client.openapi.broker.model.Contact;
 import markets.alpaca.client.openapi.broker.model.CustodialAccountMinorIdentity;
+import markets.alpaca.client.openapi.broker.model.CustodialAccountType;
 import markets.alpaca.client.openapi.broker.model.Disclosures;
 import markets.alpaca.client.openapi.broker.model.EnabledAssetClass;
 import markets.alpaca.client.openapi.broker.model.Identity;
@@ -140,7 +141,7 @@ public class AccountExtended implements Serializable {
   public static final String SERIALIZED_NAME_CUSTODIAL_ACCOUNT_TYPE = "custodial_account_type";
   @SerializedName(SERIALIZED_NAME_CUSTODIAL_ACCOUNT_TYPE)
   @javax.annotation.Nullable
-  private String custodialAccountType;
+  private CustodialAccountType custodialAccountType;
 
   public static final String SERIALIZED_NAME_DISCLOSURES = "disclosures";
   @SerializedName(SERIALIZED_NAME_DISCLOSURES)
@@ -715,21 +716,21 @@ public class AccountExtended implements Serializable {
   }
 
 
-  public AccountExtended custodialAccountType(@javax.annotation.Nullable String custodialAccountType) {
+  public AccountExtended custodialAccountType(@javax.annotation.Nullable CustodialAccountType custodialAccountType) {
     this.custodialAccountType = custodialAccountType;
     return this;
   }
 
   /**
-   * Represents the type of custodial account based on the state where the beneficiary resides. This value is returned only when the &#x60;country_of_tax_residence&#x60; is &#x60;USA&#x60;. For other countries, this property is not included in the response.  **Possible Return Values**  &#x60;CustodianTypeUTMA&#x60; - Indicates that the custodial account is governed by the Uniform Transfers to Minors Act. &#x60;CustodianTypeUGMA&#x60; - Indicates that the custodial account is governed by the Uniform Gifts to Minors Act.
+   * Get custodialAccountType
    * @return custodialAccountType
    */
   @javax.annotation.Nullable
-  public String getCustodialAccountType() {
+  public CustodialAccountType getCustodialAccountType() {
     return custodialAccountType;
   }
 
-  public void setCustodialAccountType(@javax.annotation.Nullable String custodialAccountType) {
+  public void setCustodialAccountType(@javax.annotation.Nullable CustodialAccountType custodialAccountType) {
     this.custodialAccountType = custodialAccountType;
   }
 
@@ -1362,8 +1363,9 @@ public class AccountExtended implements Serializable {
       if (!jsonObj.get("currency").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
       }
-      if ((jsonObj.get("custodial_account_type") != null && !jsonObj.get("custodial_account_type").isJsonNull()) && !jsonObj.get("custodial_account_type").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `custodial_account_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("custodial_account_type").toString()));
+      // validate the optional field `custodial_account_type`
+      if (jsonObj.get("custodial_account_type") != null && !jsonObj.get("custodial_account_type").isJsonNull()) {
+        CustodialAccountType.validateJsonElement(jsonObj.get("custodial_account_type"));
       }
       // validate the optional field `disclosures`
       if (jsonObj.get("disclosures") != null && !jsonObj.get("disclosures").isJsonNull()) {

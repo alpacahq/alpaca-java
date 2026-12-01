@@ -48,6 +48,7 @@ import markets.alpaca.client.openapi.data.model.StockSnapshot;
 import markets.alpaca.client.openapi.data.model.StockSnapshotsRespSingle;
 import markets.alpaca.client.openapi.data.model.StockTradesResp;
 import markets.alpaca.client.openapi.data.model.StockTradesRespSingle;
+import java.util.UUID;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -149,6 +150,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed Only &#x60;sip&#x60; is valid for auctions. (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -167,7 +169,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockAuctionSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockAuctionSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -240,18 +242,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockAuctionSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockAuctionSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbol' is set
         if (symbol == null) {
             throw new ApiException("Missing the required parameter 'symbol' when calling stockAuctionSingle(Async)");
         }
 
-        return stockAuctionSingleCall(symbol, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        return stockAuctionSingleCall(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
 
     }
 
@@ -264,6 +271,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed Only &#x60;sip&#x60; is valid for auctions. (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -281,8 +289,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockAuctionsRespSingle stockAuctionSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        ApiResponse<StockAuctionsRespSingle> localVarResp = stockAuctionSingleWithHttpInfo(symbol, start, end, limit, asof, feed, currency, pageToken, sort);
+    public StockAuctionsRespSingle stockAuctionSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        ApiResponse<StockAuctionsRespSingle> localVarResp = stockAuctionSingleWithHttpInfo(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort);
         return localVarResp.getData();
     }
 
@@ -295,6 +303,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed Only &#x60;sip&#x60; is valid for auctions. (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -312,8 +321,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockAuctionsRespSingle> stockAuctionSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        okhttp3.Call localVarCall = stockAuctionSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, currency, pageToken, sort, null);
+    public ApiResponse<StockAuctionsRespSingle> stockAuctionSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        okhttp3.Call localVarCall = stockAuctionSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, null);
         Type localVarReturnType = new TypeToken<StockAuctionsRespSingle>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -327,6 +336,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed Only &#x60;sip&#x60; is valid for auctions. (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -345,9 +355,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockAuctionSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockAuctionsRespSingle> _callback) throws ApiException {
+    public okhttp3.Call stockAuctionSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockAuctionsRespSingle> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockAuctionSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        okhttp3.Call localVarCall = stockAuctionSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
         Type localVarReturnType = new TypeToken<StockAuctionsRespSingle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -360,6 +370,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed Only &#x60;sip&#x60; is valid for auctions. (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -378,7 +389,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockAuctionsCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockAuctionsCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -454,18 +465,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockAuctionsValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockAuctionsValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbols' is set
         if (symbols == null) {
             throw new ApiException("Missing the required parameter 'symbols' when calling stockAuctions(Async)");
         }
 
-        return stockAuctionsCall(symbols, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        return stockAuctionsCall(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
 
     }
 
@@ -478,6 +494,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed Only &#x60;sip&#x60; is valid for auctions. (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -495,8 +512,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockAuctionsResp stockAuctions(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        ApiResponse<StockAuctionsResp> localVarResp = stockAuctionsWithHttpInfo(symbols, start, end, limit, asof, feed, currency, pageToken, sort);
+    public StockAuctionsResp stockAuctions(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        ApiResponse<StockAuctionsResp> localVarResp = stockAuctionsWithHttpInfo(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort);
         return localVarResp.getData();
     }
 
@@ -509,6 +526,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed Only &#x60;sip&#x60; is valid for auctions. (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -526,8 +544,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockAuctionsResp> stockAuctionsWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        okhttp3.Call localVarCall = stockAuctionsValidateBeforeCall(symbols, start, end, limit, asof, feed, currency, pageToken, sort, null);
+    public ApiResponse<StockAuctionsResp> stockAuctionsWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        okhttp3.Call localVarCall = stockAuctionsValidateBeforeCall(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, null);
         Type localVarReturnType = new TypeToken<StockAuctionsResp>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -541,6 +559,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed Only &#x60;sip&#x60; is valid for auctions. (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -559,9 +578,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockAuctionsAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockAuctionsResp> _callback) throws ApiException {
+    public okhttp3.Call stockAuctionsAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable String feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockAuctionsResp> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockAuctionsValidateBeforeCall(symbols, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        okhttp3.Call localVarCall = stockAuctionsValidateBeforeCall(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
         Type localVarReturnType = new TypeToken<StockAuctionsResp>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -576,6 +595,7 @@ public class StockApi {
      * @param adjustment Specifies the adjustments for the bars. Passed as a comma-separated list, e.g. &#x60;split,spin-off&#x60;.   - &#x60;raw&#x60;: no adjustments  - &#x60;split&#x60;: adjust price and volume for forward and reverse stock splits  - &#x60;dividend&#x60;: adjust price for cash dividends  - &#x60;spin-off&#x60;: adjust price for spin-offs  - &#x60;all&#x60;: apply split, dividend, and spin-off adjustments  Default: &#x60;raw&#x60;.  The following are rejected with a &#x60;400&#x60;:  - Unknown values  - Empty values  - Repeated keys like &#x60;?adjustment&#x3D;split&amp;adjustment&#x3D;all&#x60;  (optional)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -594,7 +614,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockBarSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockBarSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -675,12 +695,17 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockBarSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockBarSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbol' is set
         if (symbol == null) {
             throw new ApiException("Missing the required parameter 'symbol' when calling stockBarSingle(Async)");
@@ -691,7 +716,7 @@ public class StockApi {
             throw new ApiException("Missing the required parameter 'timeframe' when calling stockBarSingle(Async)");
         }
 
-        return stockBarSingleCall(symbol, timeframe, start, end, limit, adjustment, asof, feed, currency, pageToken, sort, _callback);
+        return stockBarSingleCall(symbol, timeframe, start, end, limit, adjustment, asof, feed, endUserId, currency, pageToken, sort, _callback);
 
     }
 
@@ -706,6 +731,7 @@ public class StockApi {
      * @param adjustment Specifies the adjustments for the bars. Passed as a comma-separated list, e.g. &#x60;split,spin-off&#x60;.   - &#x60;raw&#x60;: no adjustments  - &#x60;split&#x60;: adjust price and volume for forward and reverse stock splits  - &#x60;dividend&#x60;: adjust price for cash dividends  - &#x60;spin-off&#x60;: adjust price for spin-offs  - &#x60;all&#x60;: apply split, dividend, and spin-off adjustments  Default: &#x60;raw&#x60;.  The following are rejected with a &#x60;400&#x60;:  - Unknown values  - Empty values  - Repeated keys like &#x60;?adjustment&#x3D;split&amp;adjustment&#x3D;all&#x60;  (optional)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -723,8 +749,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockBarsRespSingle stockBarSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        ApiResponse<StockBarsRespSingle> localVarResp = stockBarSingleWithHttpInfo(symbol, timeframe, start, end, limit, adjustment, asof, feed, currency, pageToken, sort);
+    public StockBarsRespSingle stockBarSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        ApiResponse<StockBarsRespSingle> localVarResp = stockBarSingleWithHttpInfo(symbol, timeframe, start, end, limit, adjustment, asof, feed, endUserId, currency, pageToken, sort);
         return localVarResp.getData();
     }
 
@@ -739,6 +765,7 @@ public class StockApi {
      * @param adjustment Specifies the adjustments for the bars. Passed as a comma-separated list, e.g. &#x60;split,spin-off&#x60;.   - &#x60;raw&#x60;: no adjustments  - &#x60;split&#x60;: adjust price and volume for forward and reverse stock splits  - &#x60;dividend&#x60;: adjust price for cash dividends  - &#x60;spin-off&#x60;: adjust price for spin-offs  - &#x60;all&#x60;: apply split, dividend, and spin-off adjustments  Default: &#x60;raw&#x60;.  The following are rejected with a &#x60;400&#x60;:  - Unknown values  - Empty values  - Repeated keys like &#x60;?adjustment&#x3D;split&amp;adjustment&#x3D;all&#x60;  (optional)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -756,8 +783,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockBarsRespSingle> stockBarSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        okhttp3.Call localVarCall = stockBarSingleValidateBeforeCall(symbol, timeframe, start, end, limit, adjustment, asof, feed, currency, pageToken, sort, null);
+    public ApiResponse<StockBarsRespSingle> stockBarSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        okhttp3.Call localVarCall = stockBarSingleValidateBeforeCall(symbol, timeframe, start, end, limit, adjustment, asof, feed, endUserId, currency, pageToken, sort, null);
         Type localVarReturnType = new TypeToken<StockBarsRespSingle>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -773,6 +800,7 @@ public class StockApi {
      * @param adjustment Specifies the adjustments for the bars. Passed as a comma-separated list, e.g. &#x60;split,spin-off&#x60;.   - &#x60;raw&#x60;: no adjustments  - &#x60;split&#x60;: adjust price and volume for forward and reverse stock splits  - &#x60;dividend&#x60;: adjust price for cash dividends  - &#x60;spin-off&#x60;: adjust price for spin-offs  - &#x60;all&#x60;: apply split, dividend, and spin-off adjustments  Default: &#x60;raw&#x60;.  The following are rejected with a &#x60;400&#x60;:  - Unknown values  - Empty values  - Repeated keys like &#x60;?adjustment&#x3D;split&amp;adjustment&#x3D;all&#x60;  (optional)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -791,9 +819,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockBarSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockBarsRespSingle> _callback) throws ApiException {
+    public okhttp3.Call stockBarSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockBarsRespSingle> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockBarSingleValidateBeforeCall(symbol, timeframe, start, end, limit, adjustment, asof, feed, currency, pageToken, sort, _callback);
+        okhttp3.Call localVarCall = stockBarSingleValidateBeforeCall(symbol, timeframe, start, end, limit, adjustment, asof, feed, endUserId, currency, pageToken, sort, _callback);
         Type localVarReturnType = new TypeToken<StockBarsRespSingle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -808,6 +836,7 @@ public class StockApi {
      * @param adjustment Specifies the adjustments for the bars. Passed as a comma-separated list, e.g. &#x60;split,spin-off&#x60;.   - &#x60;raw&#x60;: no adjustments  - &#x60;split&#x60;: adjust price and volume for forward and reverse stock splits  - &#x60;dividend&#x60;: adjust price for cash dividends  - &#x60;spin-off&#x60;: adjust price for spin-offs  - &#x60;all&#x60;: apply split, dividend, and spin-off adjustments  Default: &#x60;raw&#x60;.  The following are rejected with a &#x60;400&#x60;:  - Unknown values  - Empty values  - Repeated keys like &#x60;?adjustment&#x3D;split&amp;adjustment&#x3D;all&#x60;  (optional)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -826,7 +855,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockBarsCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockBarsCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -910,12 +939,17 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockBarsValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockBarsValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbols' is set
         if (symbols == null) {
             throw new ApiException("Missing the required parameter 'symbols' when calling stockBars(Async)");
@@ -926,7 +960,7 @@ public class StockApi {
             throw new ApiException("Missing the required parameter 'timeframe' when calling stockBars(Async)");
         }
 
-        return stockBarsCall(symbols, timeframe, start, end, limit, adjustment, asof, feed, currency, pageToken, sort, _callback);
+        return stockBarsCall(symbols, timeframe, start, end, limit, adjustment, asof, feed, endUserId, currency, pageToken, sort, _callback);
 
     }
 
@@ -941,6 +975,7 @@ public class StockApi {
      * @param adjustment Specifies the adjustments for the bars. Passed as a comma-separated list, e.g. &#x60;split,spin-off&#x60;.   - &#x60;raw&#x60;: no adjustments  - &#x60;split&#x60;: adjust price and volume for forward and reverse stock splits  - &#x60;dividend&#x60;: adjust price for cash dividends  - &#x60;spin-off&#x60;: adjust price for spin-offs  - &#x60;all&#x60;: apply split, dividend, and spin-off adjustments  Default: &#x60;raw&#x60;.  The following are rejected with a &#x60;400&#x60;:  - Unknown values  - Empty values  - Repeated keys like &#x60;?adjustment&#x3D;split&amp;adjustment&#x3D;all&#x60;  (optional)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -958,8 +993,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockBarsResp stockBars(@javax.annotation.Nonnull String symbols, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        ApiResponse<StockBarsResp> localVarResp = stockBarsWithHttpInfo(symbols, timeframe, start, end, limit, adjustment, asof, feed, currency, pageToken, sort);
+    public StockBarsResp stockBars(@javax.annotation.Nonnull String symbols, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        ApiResponse<StockBarsResp> localVarResp = stockBarsWithHttpInfo(symbols, timeframe, start, end, limit, adjustment, asof, feed, endUserId, currency, pageToken, sort);
         return localVarResp.getData();
     }
 
@@ -974,6 +1009,7 @@ public class StockApi {
      * @param adjustment Specifies the adjustments for the bars. Passed as a comma-separated list, e.g. &#x60;split,spin-off&#x60;.   - &#x60;raw&#x60;: no adjustments  - &#x60;split&#x60;: adjust price and volume for forward and reverse stock splits  - &#x60;dividend&#x60;: adjust price for cash dividends  - &#x60;spin-off&#x60;: adjust price for spin-offs  - &#x60;all&#x60;: apply split, dividend, and spin-off adjustments  Default: &#x60;raw&#x60;.  The following are rejected with a &#x60;400&#x60;:  - Unknown values  - Empty values  - Repeated keys like &#x60;?adjustment&#x3D;split&amp;adjustment&#x3D;all&#x60;  (optional)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -991,8 +1027,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockBarsResp> stockBarsWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        okhttp3.Call localVarCall = stockBarsValidateBeforeCall(symbols, timeframe, start, end, limit, adjustment, asof, feed, currency, pageToken, sort, null);
+    public ApiResponse<StockBarsResp> stockBarsWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        okhttp3.Call localVarCall = stockBarsValidateBeforeCall(symbols, timeframe, start, end, limit, adjustment, asof, feed, endUserId, currency, pageToken, sort, null);
         Type localVarReturnType = new TypeToken<StockBarsResp>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1008,6 +1044,7 @@ public class StockApi {
      * @param adjustment Specifies the adjustments for the bars. Passed as a comma-separated list, e.g. &#x60;split,spin-off&#x60;.   - &#x60;raw&#x60;: no adjustments  - &#x60;split&#x60;: adjust price and volume for forward and reverse stock splits  - &#x60;dividend&#x60;: adjust price for cash dividends  - &#x60;spin-off&#x60;: adjust price for spin-offs  - &#x60;all&#x60;: apply split, dividend, and spin-off adjustments  Default: &#x60;raw&#x60;.  The following are rejected with a &#x60;400&#x60;:  - Unknown values  - Empty values  - Repeated keys like &#x60;?adjustment&#x3D;split&amp;adjustment&#x3D;all&#x60;  (optional)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -1026,9 +1063,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockBarsAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockBarsResp> _callback) throws ApiException {
+    public okhttp3.Call stockBarsAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nonnull String timeframe, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable List<StockAdjustment> adjustment, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockBarsResp> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockBarsValidateBeforeCall(symbols, timeframe, start, end, limit, adjustment, asof, feed, currency, pageToken, sort, _callback);
+        okhttp3.Call localVarCall = stockBarsValidateBeforeCall(symbols, timeframe, start, end, limit, adjustment, asof, feed, endUserId, currency, pageToken, sort, _callback);
         Type localVarReturnType = new TypeToken<StockBarsResp>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1037,6 +1074,7 @@ public class StockApi {
      * Build call for stockLatestBarSingle
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1053,7 +1091,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestBarSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockLatestBarSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1102,18 +1140,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockLatestBarSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockLatestBarSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbol' is set
         if (symbol == null) {
             throw new ApiException("Missing the required parameter 'symbol' when calling stockLatestBarSingle(Async)");
         }
 
-        return stockLatestBarSingleCall(symbol, feed, currency, _callback);
+        return stockLatestBarSingleCall(symbol, feed, endUserId, currency, _callback);
 
     }
 
@@ -1122,6 +1165,7 @@ public class StockApi {
      * The latest bar endpoint returns the latest minute bar for the given ticker symbol. 
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return StockLatestBarsRespSingle
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1137,8 +1181,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockLatestBarsRespSingle stockLatestBarSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        ApiResponse<StockLatestBarsRespSingle> localVarResp = stockLatestBarSingleWithHttpInfo(symbol, feed, currency);
+    public StockLatestBarsRespSingle stockLatestBarSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        ApiResponse<StockLatestBarsRespSingle> localVarResp = stockLatestBarSingleWithHttpInfo(symbol, feed, endUserId, currency);
         return localVarResp.getData();
     }
 
@@ -1147,6 +1191,7 @@ public class StockApi {
      * The latest bar endpoint returns the latest minute bar for the given ticker symbol. 
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return ApiResponse&lt;StockLatestBarsRespSingle&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1162,8 +1207,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockLatestBarsRespSingle> stockLatestBarSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        okhttp3.Call localVarCall = stockLatestBarSingleValidateBeforeCall(symbol, feed, currency, null);
+    public ApiResponse<StockLatestBarsRespSingle> stockLatestBarSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        okhttp3.Call localVarCall = stockLatestBarSingleValidateBeforeCall(symbol, feed, endUserId, currency, null);
         Type localVarReturnType = new TypeToken<StockLatestBarsRespSingle>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1173,6 +1218,7 @@ public class StockApi {
      * The latest bar endpoint returns the latest minute bar for the given ticker symbol. 
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1189,9 +1235,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestBarSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestBarsRespSingle> _callback) throws ApiException {
+    public okhttp3.Call stockLatestBarSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestBarsRespSingle> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockLatestBarSingleValidateBeforeCall(symbol, feed, currency, _callback);
+        okhttp3.Call localVarCall = stockLatestBarSingleValidateBeforeCall(symbol, feed, endUserId, currency, _callback);
         Type localVarReturnType = new TypeToken<StockLatestBarsRespSingle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1200,6 +1246,7 @@ public class StockApi {
      * Build call for stockLatestBars
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1216,7 +1263,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestBarsCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockLatestBarsCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1268,18 +1315,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockLatestBarsValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockLatestBarsValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbols' is set
         if (symbols == null) {
             throw new ApiException("Missing the required parameter 'symbols' when calling stockLatestBars(Async)");
         }
 
-        return stockLatestBarsCall(symbols, feed, currency, _callback);
+        return stockLatestBarsCall(symbols, feed, endUserId, currency, _callback);
 
     }
 
@@ -1288,6 +1340,7 @@ public class StockApi {
      * The latest bars endpoint provides the latest minute bar for the given ticker symbols. 
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return StockLatestBarsResp
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1303,8 +1356,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockLatestBarsResp stockLatestBars(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        ApiResponse<StockLatestBarsResp> localVarResp = stockLatestBarsWithHttpInfo(symbols, feed, currency);
+    public StockLatestBarsResp stockLatestBars(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        ApiResponse<StockLatestBarsResp> localVarResp = stockLatestBarsWithHttpInfo(symbols, feed, endUserId, currency);
         return localVarResp.getData();
     }
 
@@ -1313,6 +1366,7 @@ public class StockApi {
      * The latest bars endpoint provides the latest minute bar for the given ticker symbols. 
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return ApiResponse&lt;StockLatestBarsResp&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1328,8 +1382,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockLatestBarsResp> stockLatestBarsWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        okhttp3.Call localVarCall = stockLatestBarsValidateBeforeCall(symbols, feed, currency, null);
+    public ApiResponse<StockLatestBarsResp> stockLatestBarsWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        okhttp3.Call localVarCall = stockLatestBarsValidateBeforeCall(symbols, feed, endUserId, currency, null);
         Type localVarReturnType = new TypeToken<StockLatestBarsResp>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1339,6 +1393,7 @@ public class StockApi {
      * The latest bars endpoint provides the latest minute bar for the given ticker symbols. 
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1355,9 +1410,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestBarsAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestBarsResp> _callback) throws ApiException {
+    public okhttp3.Call stockLatestBarsAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestBarsResp> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockLatestBarsValidateBeforeCall(symbols, feed, currency, _callback);
+        okhttp3.Call localVarCall = stockLatestBarsValidateBeforeCall(symbols, feed, endUserId, currency, _callback);
         Type localVarReturnType = new TypeToken<StockLatestBarsResp>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1366,6 +1421,7 @@ public class StockApi {
      * Build call for stockLatestQuoteSingle
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1382,7 +1438,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestQuoteSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockLatestQuoteSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1431,18 +1487,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockLatestQuoteSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockLatestQuoteSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbol' is set
         if (symbol == null) {
             throw new ApiException("Missing the required parameter 'symbol' when calling stockLatestQuoteSingle(Async)");
         }
 
-        return stockLatestQuoteSingleCall(symbol, feed, currency, _callback);
+        return stockLatestQuoteSingleCall(symbol, feed, endUserId, currency, _callback);
 
     }
 
@@ -1451,6 +1512,7 @@ public class StockApi {
      * The latest quote endpoint provides the latest best bid and ask prices for a given ticker symbol. 
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return StockLatestQuotesRespSingle
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1466,8 +1528,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockLatestQuotesRespSingle stockLatestQuoteSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        ApiResponse<StockLatestQuotesRespSingle> localVarResp = stockLatestQuoteSingleWithHttpInfo(symbol, feed, currency);
+    public StockLatestQuotesRespSingle stockLatestQuoteSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        ApiResponse<StockLatestQuotesRespSingle> localVarResp = stockLatestQuoteSingleWithHttpInfo(symbol, feed, endUserId, currency);
         return localVarResp.getData();
     }
 
@@ -1476,6 +1538,7 @@ public class StockApi {
      * The latest quote endpoint provides the latest best bid and ask prices for a given ticker symbol. 
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return ApiResponse&lt;StockLatestQuotesRespSingle&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1491,8 +1554,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockLatestQuotesRespSingle> stockLatestQuoteSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        okhttp3.Call localVarCall = stockLatestQuoteSingleValidateBeforeCall(symbol, feed, currency, null);
+    public ApiResponse<StockLatestQuotesRespSingle> stockLatestQuoteSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        okhttp3.Call localVarCall = stockLatestQuoteSingleValidateBeforeCall(symbol, feed, endUserId, currency, null);
         Type localVarReturnType = new TypeToken<StockLatestQuotesRespSingle>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1502,6 +1565,7 @@ public class StockApi {
      * The latest quote endpoint provides the latest best bid and ask prices for a given ticker symbol. 
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1518,9 +1582,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestQuoteSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestQuotesRespSingle> _callback) throws ApiException {
+    public okhttp3.Call stockLatestQuoteSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestQuotesRespSingle> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockLatestQuoteSingleValidateBeforeCall(symbol, feed, currency, _callback);
+        okhttp3.Call localVarCall = stockLatestQuoteSingleValidateBeforeCall(symbol, feed, endUserId, currency, _callback);
         Type localVarReturnType = new TypeToken<StockLatestQuotesRespSingle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1529,6 +1593,7 @@ public class StockApi {
      * Build call for stockLatestQuotes
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1545,7 +1610,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestQuotesCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockLatestQuotesCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1597,18 +1662,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockLatestQuotesValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockLatestQuotesValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbols' is set
         if (symbols == null) {
             throw new ApiException("Missing the required parameter 'symbols' when calling stockLatestQuotes(Async)");
         }
 
-        return stockLatestQuotesCall(symbols, feed, currency, _callback);
+        return stockLatestQuotesCall(symbols, feed, endUserId, currency, _callback);
 
     }
 
@@ -1617,6 +1687,7 @@ public class StockApi {
      * The latest quotes endpoint provides the latest best bid and ask prices for the given ticker symbols. 
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return StockLatestQuotesResp
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1632,8 +1703,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockLatestQuotesResp stockLatestQuotes(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        ApiResponse<StockLatestQuotesResp> localVarResp = stockLatestQuotesWithHttpInfo(symbols, feed, currency);
+    public StockLatestQuotesResp stockLatestQuotes(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        ApiResponse<StockLatestQuotesResp> localVarResp = stockLatestQuotesWithHttpInfo(symbols, feed, endUserId, currency);
         return localVarResp.getData();
     }
 
@@ -1642,6 +1713,7 @@ public class StockApi {
      * The latest quotes endpoint provides the latest best bid and ask prices for the given ticker symbols. 
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return ApiResponse&lt;StockLatestQuotesResp&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1657,8 +1729,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockLatestQuotesResp> stockLatestQuotesWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        okhttp3.Call localVarCall = stockLatestQuotesValidateBeforeCall(symbols, feed, currency, null);
+    public ApiResponse<StockLatestQuotesResp> stockLatestQuotesWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        okhttp3.Call localVarCall = stockLatestQuotesValidateBeforeCall(symbols, feed, endUserId, currency, null);
         Type localVarReturnType = new TypeToken<StockLatestQuotesResp>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1668,6 +1740,7 @@ public class StockApi {
      * The latest quotes endpoint provides the latest best bid and ask prices for the given ticker symbols. 
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1684,9 +1757,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestQuotesAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestQuotesResp> _callback) throws ApiException {
+    public okhttp3.Call stockLatestQuotesAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestQuotesResp> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockLatestQuotesValidateBeforeCall(symbols, feed, currency, _callback);
+        okhttp3.Call localVarCall = stockLatestQuotesValidateBeforeCall(symbols, feed, endUserId, currency, _callback);
         Type localVarReturnType = new TypeToken<StockLatestQuotesResp>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1695,6 +1768,7 @@ public class StockApi {
      * Build call for stockLatestTradeSingle
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1711,7 +1785,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestTradeSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockLatestTradeSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1760,18 +1834,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockLatestTradeSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockLatestTradeSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbol' is set
         if (symbol == null) {
             throw new ApiException("Missing the required parameter 'symbol' when calling stockLatestTradeSingle(Async)");
         }
 
-        return stockLatestTradeSingleCall(symbol, feed, currency, _callback);
+        return stockLatestTradeSingleCall(symbol, feed, endUserId, currency, _callback);
 
     }
 
@@ -1780,6 +1859,7 @@ public class StockApi {
      * The latest trade endpoint provides the latest trade for the given ticker symbol.  Trades with any conditions that causes them to not update the bar price are excluded. For example a trade with condition &#x60;I&#x60; (odd lot) will never appear on this endpoint. You can find the complete list of excluded conditions in [this FAQ](https://docs.alpaca.markets/docs/market-data-faq#how-are-bars-aggregated).
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return StockLatestTradesRespSingle
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1795,8 +1875,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockLatestTradesRespSingle stockLatestTradeSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        ApiResponse<StockLatestTradesRespSingle> localVarResp = stockLatestTradeSingleWithHttpInfo(symbol, feed, currency);
+    public StockLatestTradesRespSingle stockLatestTradeSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        ApiResponse<StockLatestTradesRespSingle> localVarResp = stockLatestTradeSingleWithHttpInfo(symbol, feed, endUserId, currency);
         return localVarResp.getData();
     }
 
@@ -1805,6 +1885,7 @@ public class StockApi {
      * The latest trade endpoint provides the latest trade for the given ticker symbol.  Trades with any conditions that causes them to not update the bar price are excluded. For example a trade with condition &#x60;I&#x60; (odd lot) will never appear on this endpoint. You can find the complete list of excluded conditions in [this FAQ](https://docs.alpaca.markets/docs/market-data-faq#how-are-bars-aggregated).
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return ApiResponse&lt;StockLatestTradesRespSingle&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1820,8 +1901,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockLatestTradesRespSingle> stockLatestTradeSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        okhttp3.Call localVarCall = stockLatestTradeSingleValidateBeforeCall(symbol, feed, currency, null);
+    public ApiResponse<StockLatestTradesRespSingle> stockLatestTradeSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        okhttp3.Call localVarCall = stockLatestTradeSingleValidateBeforeCall(symbol, feed, endUserId, currency, null);
         Type localVarReturnType = new TypeToken<StockLatestTradesRespSingle>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1831,6 +1912,7 @@ public class StockApi {
      * The latest trade endpoint provides the latest trade for the given ticker symbol.  Trades with any conditions that causes them to not update the bar price are excluded. For example a trade with condition &#x60;I&#x60; (odd lot) will never appear on this endpoint. You can find the complete list of excluded conditions in [this FAQ](https://docs.alpaca.markets/docs/market-data-faq#how-are-bars-aggregated).
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1847,9 +1929,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestTradeSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestTradesRespSingle> _callback) throws ApiException {
+    public okhttp3.Call stockLatestTradeSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestTradesRespSingle> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockLatestTradeSingleValidateBeforeCall(symbol, feed, currency, _callback);
+        okhttp3.Call localVarCall = stockLatestTradeSingleValidateBeforeCall(symbol, feed, endUserId, currency, _callback);
         Type localVarReturnType = new TypeToken<StockLatestTradesRespSingle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1858,6 +1940,7 @@ public class StockApi {
      * Build call for stockLatestTrades
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1874,7 +1957,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestTradesCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockLatestTradesCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1926,18 +2009,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockLatestTradesValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockLatestTradesValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbols' is set
         if (symbols == null) {
             throw new ApiException("Missing the required parameter 'symbols' when calling stockLatestTrades(Async)");
         }
 
-        return stockLatestTradesCall(symbols, feed, currency, _callback);
+        return stockLatestTradesCall(symbols, feed, endUserId, currency, _callback);
 
     }
 
@@ -1946,6 +2034,7 @@ public class StockApi {
      * The latest trades endpoint provides the latest trades for the given ticker symbols.  Trades with any conditions that causes them to not update the bar price are excluded. For example a trade with condition &#x60;I&#x60; (odd lot) will never appear on this endpoint. You can find the complete list of excluded conditions in [this FAQ](https://docs.alpaca.markets/docs/market-data-faq#how-are-bars-aggregated).
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return StockLatestTradesResp
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1961,8 +2050,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockLatestTradesResp stockLatestTrades(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        ApiResponse<StockLatestTradesResp> localVarResp = stockLatestTradesWithHttpInfo(symbols, feed, currency);
+    public StockLatestTradesResp stockLatestTrades(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        ApiResponse<StockLatestTradesResp> localVarResp = stockLatestTradesWithHttpInfo(symbols, feed, endUserId, currency);
         return localVarResp.getData();
     }
 
@@ -1971,6 +2060,7 @@ public class StockApi {
      * The latest trades endpoint provides the latest trades for the given ticker symbols.  Trades with any conditions that causes them to not update the bar price are excluded. For example a trade with condition &#x60;I&#x60; (odd lot) will never appear on this endpoint. You can find the complete list of excluded conditions in [this FAQ](https://docs.alpaca.markets/docs/market-data-faq#how-are-bars-aggregated).
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return ApiResponse&lt;StockLatestTradesResp&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1986,8 +2076,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockLatestTradesResp> stockLatestTradesWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        okhttp3.Call localVarCall = stockLatestTradesValidateBeforeCall(symbols, feed, currency, null);
+    public ApiResponse<StockLatestTradesResp> stockLatestTradesWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        okhttp3.Call localVarCall = stockLatestTradesValidateBeforeCall(symbols, feed, endUserId, currency, null);
         Type localVarReturnType = new TypeToken<StockLatestTradesResp>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -1997,6 +2087,7 @@ public class StockApi {
      * The latest trades endpoint provides the latest trades for the given ticker symbols.  Trades with any conditions that causes them to not update the bar price are excluded. For example a trade with condition &#x60;I&#x60; (odd lot) will never appear on this endpoint. You can find the complete list of excluded conditions in [this FAQ](https://docs.alpaca.markets/docs/market-data-faq#how-are-bars-aggregated).
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2013,9 +2104,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockLatestTradesAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestTradesResp> _callback) throws ApiException {
+    public okhttp3.Call stockLatestTradesAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback<StockLatestTradesResp> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockLatestTradesValidateBeforeCall(symbols, feed, currency, _callback);
+        okhttp3.Call localVarCall = stockLatestTradesValidateBeforeCall(symbols, feed, endUserId, currency, _callback);
         Type localVarReturnType = new TypeToken<StockLatestTradesResp>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2024,6 +2115,7 @@ public class StockApi {
      * Build call for stockMetaConditions
      * @param ticktype The type of ticks. (required)
      * @param tape The one character name of the tape. (required)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2039,7 +2131,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockMetaConditionsCall(@javax.annotation.Nonnull String ticktype, @javax.annotation.Nonnull String tape, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockMetaConditionsCall(@javax.annotation.Nonnull String ticktype, @javax.annotation.Nonnull String tape, @javax.annotation.Nullable UUID endUserId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2084,12 +2176,17 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockMetaConditionsValidateBeforeCall(@javax.annotation.Nonnull String ticktype, @javax.annotation.Nonnull String tape, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockMetaConditionsValidateBeforeCall(@javax.annotation.Nonnull String ticktype, @javax.annotation.Nonnull String tape, @javax.annotation.Nullable UUID endUserId, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'ticktype' is set
         if (ticktype == null) {
             throw new ApiException("Missing the required parameter 'ticktype' when calling stockMetaConditions(Async)");
@@ -2100,7 +2197,7 @@ public class StockApi {
             throw new ApiException("Missing the required parameter 'tape' when calling stockMetaConditions(Async)");
         }
 
-        return stockMetaConditionsCall(ticktype, tape, _callback);
+        return stockMetaConditionsCall(ticktype, tape, endUserId, _callback);
 
     }
 
@@ -2109,6 +2206,7 @@ public class StockApi {
      * Returns the mapping between the condition codes and names.
      * @param ticktype The type of ticks. (required)
      * @param tape The one character name of the tape. (required)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @return Map&lt;String, String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2123,8 +2221,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public Map<String, String> stockMetaConditions(@javax.annotation.Nonnull String ticktype, @javax.annotation.Nonnull String tape) throws ApiException {
-        ApiResponse<Map<String, String>> localVarResp = stockMetaConditionsWithHttpInfo(ticktype, tape);
+    public Map<String, String> stockMetaConditions(@javax.annotation.Nonnull String ticktype, @javax.annotation.Nonnull String tape, @javax.annotation.Nullable UUID endUserId) throws ApiException {
+        ApiResponse<Map<String, String>> localVarResp = stockMetaConditionsWithHttpInfo(ticktype, tape, endUserId);
         return localVarResp.getData();
     }
 
@@ -2133,6 +2231,7 @@ public class StockApi {
      * Returns the mapping between the condition codes and names.
      * @param ticktype The type of ticks. (required)
      * @param tape The one character name of the tape. (required)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @return ApiResponse&lt;Map&lt;String, String&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2147,8 +2246,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Map<String, String>> stockMetaConditionsWithHttpInfo(@javax.annotation.Nonnull String ticktype, @javax.annotation.Nonnull String tape) throws ApiException {
-        okhttp3.Call localVarCall = stockMetaConditionsValidateBeforeCall(ticktype, tape, null);
+    public ApiResponse<Map<String, String>> stockMetaConditionsWithHttpInfo(@javax.annotation.Nonnull String ticktype, @javax.annotation.Nonnull String tape, @javax.annotation.Nullable UUID endUserId) throws ApiException {
+        okhttp3.Call localVarCall = stockMetaConditionsValidateBeforeCall(ticktype, tape, endUserId, null);
         Type localVarReturnType = new TypeToken<Map<String, String>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -2158,6 +2257,7 @@ public class StockApi {
      * Returns the mapping between the condition codes and names.
      * @param ticktype The type of ticks. (required)
      * @param tape The one character name of the tape. (required)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2173,15 +2273,16 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockMetaConditionsAsync(@javax.annotation.Nonnull String ticktype, @javax.annotation.Nonnull String tape, final ApiCallback<Map<String, String>> _callback) throws ApiException {
+    public okhttp3.Call stockMetaConditionsAsync(@javax.annotation.Nonnull String ticktype, @javax.annotation.Nonnull String tape, @javax.annotation.Nullable UUID endUserId, final ApiCallback<Map<String, String>> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockMetaConditionsValidateBeforeCall(ticktype, tape, _callback);
+        okhttp3.Call localVarCall = stockMetaConditionsValidateBeforeCall(ticktype, tape, endUserId, _callback);
         Type localVarReturnType = new TypeToken<Map<String, String>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for stockMetaExchanges
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2197,7 +2298,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockMetaExchangesCall(final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockMetaExchangesCall(@javax.annotation.Nullable UUID endUserId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2237,19 +2338,25 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockMetaExchangesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
-        return stockMetaExchangesCall(_callback);
+    private okhttp3.Call stockMetaExchangesValidateBeforeCall(@javax.annotation.Nullable UUID endUserId, final ApiCallback _callback) throws ApiException {
+        return stockMetaExchangesCall(endUserId, _callback);
 
     }
 
     /**
      * Exchange codes
      * Returns the mapping between the stock exchange codes and the corresponding exchange names. 
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @return Map&lt;String, String&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2264,14 +2371,15 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public Map<String, String> stockMetaExchanges() throws ApiException {
-        ApiResponse<Map<String, String>> localVarResp = stockMetaExchangesWithHttpInfo();
+    public Map<String, String> stockMetaExchanges(@javax.annotation.Nullable UUID endUserId) throws ApiException {
+        ApiResponse<Map<String, String>> localVarResp = stockMetaExchangesWithHttpInfo(endUserId);
         return localVarResp.getData();
     }
 
     /**
      * Exchange codes
      * Returns the mapping between the stock exchange codes and the corresponding exchange names. 
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @return ApiResponse&lt;Map&lt;String, String&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -2286,8 +2394,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Map<String, String>> stockMetaExchangesWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = stockMetaExchangesValidateBeforeCall(null);
+    public ApiResponse<Map<String, String>> stockMetaExchangesWithHttpInfo(@javax.annotation.Nullable UUID endUserId) throws ApiException {
+        okhttp3.Call localVarCall = stockMetaExchangesValidateBeforeCall(endUserId, null);
         Type localVarReturnType = new TypeToken<Map<String, String>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -2295,6 +2403,7 @@ public class StockApi {
     /**
      * Exchange codes (asynchronously)
      * Returns the mapping between the stock exchange codes and the corresponding exchange names. 
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2310,9 +2419,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockMetaExchangesAsync(final ApiCallback<Map<String, String>> _callback) throws ApiException {
+    public okhttp3.Call stockMetaExchangesAsync(@javax.annotation.Nullable UUID endUserId, final ApiCallback<Map<String, String>> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockMetaExchangesValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = stockMetaExchangesValidateBeforeCall(endUserId, _callback);
         Type localVarReturnType = new TypeToken<Map<String, String>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2325,6 +2434,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -2343,7 +2453,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockQuoteSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockQuoteSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2416,18 +2526,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockQuoteSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockQuoteSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbol' is set
         if (symbol == null) {
             throw new ApiException("Missing the required parameter 'symbol' when calling stockQuoteSingle(Async)");
         }
 
-        return stockQuoteSingleCall(symbol, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        return stockQuoteSingleCall(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
 
     }
 
@@ -2440,6 +2555,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -2457,8 +2573,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockQuotesRespSingle stockQuoteSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        ApiResponse<StockQuotesRespSingle> localVarResp = stockQuoteSingleWithHttpInfo(symbol, start, end, limit, asof, feed, currency, pageToken, sort);
+    public StockQuotesRespSingle stockQuoteSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        ApiResponse<StockQuotesRespSingle> localVarResp = stockQuoteSingleWithHttpInfo(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort);
         return localVarResp.getData();
     }
 
@@ -2471,6 +2587,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -2488,8 +2605,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockQuotesRespSingle> stockQuoteSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        okhttp3.Call localVarCall = stockQuoteSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, currency, pageToken, sort, null);
+    public ApiResponse<StockQuotesRespSingle> stockQuoteSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        okhttp3.Call localVarCall = stockQuoteSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, null);
         Type localVarReturnType = new TypeToken<StockQuotesRespSingle>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -2503,6 +2620,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -2521,9 +2639,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockQuoteSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockQuotesRespSingle> _callback) throws ApiException {
+    public okhttp3.Call stockQuoteSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockQuotesRespSingle> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockQuoteSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        okhttp3.Call localVarCall = stockQuoteSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
         Type localVarReturnType = new TypeToken<StockQuotesRespSingle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2536,6 +2654,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -2554,7 +2673,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockQuotesCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockQuotesCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2630,18 +2749,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockQuotesValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockQuotesValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbols' is set
         if (symbols == null) {
             throw new ApiException("Missing the required parameter 'symbols' when calling stockQuotes(Async)");
         }
 
-        return stockQuotesCall(symbols, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        return stockQuotesCall(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
 
     }
 
@@ -2654,6 +2778,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -2671,8 +2796,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockQuotesResp stockQuotes(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        ApiResponse<StockQuotesResp> localVarResp = stockQuotesWithHttpInfo(symbols, start, end, limit, asof, feed, currency, pageToken, sort);
+    public StockQuotesResp stockQuotes(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        ApiResponse<StockQuotesResp> localVarResp = stockQuotesWithHttpInfo(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort);
         return localVarResp.getData();
     }
 
@@ -2685,6 +2810,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -2702,8 +2828,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockQuotesResp> stockQuotesWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        okhttp3.Call localVarCall = stockQuotesValidateBeforeCall(symbols, start, end, limit, asof, feed, currency, pageToken, sort, null);
+    public ApiResponse<StockQuotesResp> stockQuotesWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        okhttp3.Call localVarCall = stockQuotesValidateBeforeCall(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, null);
         Type localVarReturnType = new TypeToken<StockQuotesResp>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -2717,6 +2843,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -2735,9 +2862,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockQuotesAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockQuotesResp> _callback) throws ApiException {
+    public okhttp3.Call stockQuotesAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockQuotesResp> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockQuotesValidateBeforeCall(symbols, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        okhttp3.Call localVarCall = stockQuotesValidateBeforeCall(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
         Type localVarReturnType = new TypeToken<StockQuotesResp>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2746,6 +2873,7 @@ public class StockApi {
      * Build call for stockSnapshotSingle
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -2762,7 +2890,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockSnapshotSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockSnapshotSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2811,18 +2939,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockSnapshotSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockSnapshotSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbol' is set
         if (symbol == null) {
             throw new ApiException("Missing the required parameter 'symbol' when calling stockSnapshotSingle(Async)");
         }
 
-        return stockSnapshotSingleCall(symbol, feed, currency, _callback);
+        return stockSnapshotSingleCall(symbol, feed, endUserId, currency, _callback);
 
     }
 
@@ -2831,6 +2964,7 @@ public class StockApi {
      * The snapshot endpoint provides the latest trade, latest quote, minute bar, daily bar, and previous daily bar data for a given ticker symbol. 
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return StockSnapshotsRespSingle
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2846,8 +2980,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockSnapshotsRespSingle stockSnapshotSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        ApiResponse<StockSnapshotsRespSingle> localVarResp = stockSnapshotSingleWithHttpInfo(symbol, feed, currency);
+    public StockSnapshotsRespSingle stockSnapshotSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        ApiResponse<StockSnapshotsRespSingle> localVarResp = stockSnapshotSingleWithHttpInfo(symbol, feed, endUserId, currency);
         return localVarResp.getData();
     }
 
@@ -2856,6 +2990,7 @@ public class StockApi {
      * The snapshot endpoint provides the latest trade, latest quote, minute bar, daily bar, and previous daily bar data for a given ticker symbol. 
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return ApiResponse&lt;StockSnapshotsRespSingle&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2871,8 +3006,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockSnapshotsRespSingle> stockSnapshotSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        okhttp3.Call localVarCall = stockSnapshotSingleValidateBeforeCall(symbol, feed, currency, null);
+    public ApiResponse<StockSnapshotsRespSingle> stockSnapshotSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        okhttp3.Call localVarCall = stockSnapshotSingleValidateBeforeCall(symbol, feed, endUserId, currency, null);
         Type localVarReturnType = new TypeToken<StockSnapshotsRespSingle>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -2882,6 +3017,7 @@ public class StockApi {
      * The snapshot endpoint provides the latest trade, latest quote, minute bar, daily bar, and previous daily bar data for a given ticker symbol. 
      * @param symbol The symbol to query. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2898,9 +3034,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockSnapshotSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback<StockSnapshotsRespSingle> _callback) throws ApiException {
+    public okhttp3.Call stockSnapshotSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback<StockSnapshotsRespSingle> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockSnapshotSingleValidateBeforeCall(symbol, feed, currency, _callback);
+        okhttp3.Call localVarCall = stockSnapshotSingleValidateBeforeCall(symbol, feed, endUserId, currency, _callback);
         Type localVarReturnType = new TypeToken<StockSnapshotsRespSingle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2909,6 +3045,7 @@ public class StockApi {
      * Build call for stockSnapshots
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -2925,7 +3062,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockSnapshotsCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockSnapshotsCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2977,18 +3114,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockSnapshotsValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockSnapshotsValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbols' is set
         if (symbols == null) {
             throw new ApiException("Missing the required parameter 'symbols' when calling stockSnapshots(Async)");
         }
 
-        return stockSnapshotsCall(symbols, feed, currency, _callback);
+        return stockSnapshotsCall(symbols, feed, endUserId, currency, _callback);
 
     }
 
@@ -2997,6 +3139,7 @@ public class StockApi {
      * The snapshot endpoint for multiple tickers provides the latest trade, latest quote, minute bar, daily bar, and previous daily bar data for each given ticker symbol. 
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return Map&lt;String, StockSnapshot&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3012,8 +3155,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public Map<String, StockSnapshot> stockSnapshots(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        ApiResponse<Map<String, StockSnapshot>> localVarResp = stockSnapshotsWithHttpInfo(symbols, feed, currency);
+    public Map<String, StockSnapshot> stockSnapshots(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        ApiResponse<Map<String, StockSnapshot>> localVarResp = stockSnapshotsWithHttpInfo(symbols, feed, endUserId, currency);
         return localVarResp.getData();
     }
 
@@ -3022,6 +3165,7 @@ public class StockApi {
      * The snapshot endpoint for multiple tickers provides the latest trade, latest quote, minute bar, daily bar, and previous daily bar data for each given ticker symbol. 
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @return ApiResponse&lt;Map&lt;String, StockSnapshot&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3037,8 +3181,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Map<String, StockSnapshot>> stockSnapshotsWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency) throws ApiException {
-        okhttp3.Call localVarCall = stockSnapshotsValidateBeforeCall(symbols, feed, currency, null);
+    public ApiResponse<Map<String, StockSnapshot>> stockSnapshotsWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency) throws ApiException {
+        okhttp3.Call localVarCall = stockSnapshotsValidateBeforeCall(symbols, feed, endUserId, currency, null);
         Type localVarReturnType = new TypeToken<Map<String, StockSnapshot>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -3048,6 +3192,7 @@ public class StockApi {
      * The snapshot endpoint for multiple tickers provides the latest trade, latest quote, minute bar, daily bar, and previous daily bar data for each given ticker symbol. 
      * @param symbols A comma-separated list of stock symbols. (required)
      * @param feed The source feed of the data.   - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;delayed_sip&#x60;: SIP with a 15 minute delay  - &#x60;boats&#x60;: Blue Ocean, overnight US trading data  - &#x60;overnight&#x60;: derived overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  Default: &#x60;sip&#x60; if the user has the unlimited subscription, otherwise &#x60;iex&#x60;.  (optional)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3064,9 +3209,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockSnapshotsAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable String currency, final ApiCallback<Map<String, StockSnapshot>> _callback) throws ApiException {
+    public okhttp3.Call stockSnapshotsAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable StockLatestFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, final ApiCallback<Map<String, StockSnapshot>> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockSnapshotsValidateBeforeCall(symbols, feed, currency, _callback);
+        okhttp3.Call localVarCall = stockSnapshotsValidateBeforeCall(symbols, feed, endUserId, currency, _callback);
         Type localVarReturnType = new TypeToken<Map<String, StockSnapshot>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3079,6 +3224,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -3097,7 +3243,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockTradeSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockTradeSingleCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3170,18 +3316,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockTradeSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockTradeSingleValidateBeforeCall(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbol' is set
         if (symbol == null) {
             throw new ApiException("Missing the required parameter 'symbol' when calling stockTradeSingle(Async)");
         }
 
-        return stockTradeSingleCall(symbol, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        return stockTradeSingleCall(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
 
     }
 
@@ -3194,6 +3345,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -3211,8 +3363,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockTradesRespSingle stockTradeSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        ApiResponse<StockTradesRespSingle> localVarResp = stockTradeSingleWithHttpInfo(symbol, start, end, limit, asof, feed, currency, pageToken, sort);
+    public StockTradesRespSingle stockTradeSingle(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        ApiResponse<StockTradesRespSingle> localVarResp = stockTradeSingleWithHttpInfo(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort);
         return localVarResp.getData();
     }
 
@@ -3225,6 +3377,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -3242,8 +3395,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockTradesRespSingle> stockTradeSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        okhttp3.Call localVarCall = stockTradeSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, currency, pageToken, sort, null);
+    public ApiResponse<StockTradesRespSingle> stockTradeSingleWithHttpInfo(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        okhttp3.Call localVarCall = stockTradeSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, null);
         Type localVarReturnType = new TypeToken<StockTradesRespSingle>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -3257,6 +3410,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -3275,9 +3429,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockTradeSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockTradesRespSingle> _callback) throws ApiException {
+    public okhttp3.Call stockTradeSingleAsync(@javax.annotation.Nonnull String symbol, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockTradesRespSingle> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockTradeSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        okhttp3.Call localVarCall = stockTradeSingleValidateBeforeCall(symbol, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
         Type localVarReturnType = new TypeToken<StockTradesRespSingle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3290,6 +3444,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -3308,7 +3463,7 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockTradesCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call stockTradesCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3384,18 +3539,23 @@ public class StockApi {
             localVarHeaderParams.put("Content-Type", localVarContentType);
         }
 
+        if (endUserId != null) {
+            localVarHeaderParams.put("End-User-Id", localVarApiClient.parameterToString(endUserId));
+        }
+
+
         String[] localVarAuthNames = new String[] { "apiKey", "BasicAuth", "apiSecret" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call stockTradesValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call stockTradesValidateBeforeCall(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'symbols' is set
         if (symbols == null) {
             throw new ApiException("Missing the required parameter 'symbols' when calling stockTrades(Async)");
         }
 
-        return stockTradesCall(symbols, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        return stockTradesCall(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
 
     }
 
@@ -3408,6 +3568,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -3425,8 +3586,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public StockTradesResp stockTrades(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        ApiResponse<StockTradesResp> localVarResp = stockTradesWithHttpInfo(symbols, start, end, limit, asof, feed, currency, pageToken, sort);
+    public StockTradesResp stockTrades(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        ApiResponse<StockTradesResp> localVarResp = stockTradesWithHttpInfo(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort);
         return localVarResp.getData();
     }
 
@@ -3439,6 +3600,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -3456,8 +3618,8 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<StockTradesResp> stockTradesWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
-        okhttp3.Call localVarCall = stockTradesValidateBeforeCall(symbols, start, end, limit, asof, feed, currency, pageToken, sort, null);
+    public ApiResponse<StockTradesResp> stockTradesWithHttpInfo(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort) throws ApiException {
+        okhttp3.Call localVarCall = stockTradesValidateBeforeCall(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, null);
         Type localVarReturnType = new TypeToken<StockTradesResp>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -3471,6 +3633,7 @@ public class StockApi {
      * @param limit The maximum number of data points to return in the response page. The API may return less, even if there are more available data points in the requested interval. Always check the &#x60;next_page_token&#x60; for more pages. The limit applies to the total number of data points, not per symbol!  (optional, default to 1000)
      * @param asof The as-of date of the queried stock symbol(s). Format: YYYY-MM-DD. Default: current day.  This date is used to identify the underlying entity of the provided symbol(s), so that name changes for this entity can be found. Data for past symbol(s) is returned if the query date range spans the name change.  The special value of \&quot;-\&quot; means symbol mapping is skipped. Data is returned based on the symbol alone without looking up previous names. The same happens if the queried symbol is not found on the given &#x60;asof&#x60; date.  Example: FB was renamed to META in 2022-06-09. Querying META with an &#x60;asof&#x60; date after 2022-06-09 will also yield FB data. The data for the FB ticker will be labeled as META because they are considered the same underlying entity as of 2022-06-09. Querying FB with an &#x60;asof&#x60; date after 2022-06-09 will only return data with the FB ticker, not with META. But with an &#x60;asof&#x60; date before 2022-06-09, META will also be returned (as FB).  (optional)
      * @param feed The source feed of the data.  - &#x60;sip&#x60;: all US exchanges  - &#x60;iex&#x60;: Investors EXchange  - &#x60;boats&#x60;: Blue Ocean ATS, overnight US trading data  - &#x60;otc&#x60;: over-the-counter exchanges  (optional, default to sip)
+     * @param endUserId For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.  The value must be a UUID. Requests with a malformed value are rejected with &#x60;400&#x60;.  (optional)
      * @param currency The currency of all prices in ISO 4217 format. Default: USD.  (optional)
      * @param pageToken The pagination token from which to continue. The value to pass here is returned in specific requests when more data is available, usually because of a response result limit.  (optional)
      * @param sort Sort data in ascending or descending order. (optional)
@@ -3489,9 +3652,9 @@ public class StockApi {
         <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call stockTradesAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockTradesResp> _callback) throws ApiException {
+    public okhttp3.Call stockTradesAsync(@javax.annotation.Nonnull String symbols, @javax.annotation.Nullable OffsetDateTime start, @javax.annotation.Nullable OffsetDateTime end, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String asof, @javax.annotation.Nullable StockHistoricalFeed feed, @javax.annotation.Nullable UUID endUserId, @javax.annotation.Nullable String currency, @javax.annotation.Nullable String pageToken, @javax.annotation.Nullable Sort sort, final ApiCallback<StockTradesResp> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = stockTradesValidateBeforeCall(symbols, start, end, limit, asof, feed, currency, pageToken, sort, _callback);
+        okhttp3.Call localVarCall = stockTradesValidateBeforeCall(symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort, _callback);
         Type localVarReturnType = new TypeToken<StockTradesResp>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

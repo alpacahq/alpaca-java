@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import markets.alpaca.client.openapi.broker.model.CIPResult;
+import markets.alpaca.client.openapi.broker.model.CIPStatus;
 import java.io.Serializable;
 
 import com.google.gson.Gson;
@@ -57,7 +59,7 @@ public class CIPIdentity implements Serializable {
   public static final String SERIALIZED_NAME_ADDRESS = "address";
   @SerializedName(SERIALIZED_NAME_ADDRESS)
   @javax.annotation.Nullable
-  private String address;
+  private CIPResult address;
 
   public static final String SERIALIZED_NAME_ADDRESS_BREAKDOWN = "address_breakdown";
   @SerializedName(SERIALIZED_NAME_ADDRESS_BREAKDOWN)
@@ -72,7 +74,7 @@ public class CIPIdentity implements Serializable {
   public static final String SERIALIZED_NAME_DATE_OF_BIRTH = "date_of_birth";
   @SerializedName(SERIALIZED_NAME_DATE_OF_BIRTH)
   @javax.annotation.Nullable
-  private String dateOfBirth;
+  private CIPResult dateOfBirth;
 
   public static final String SERIALIZED_NAME_DATE_OF_BIRTH_BREAKDOWN = "date_of_birth_breakdown";
   @SerializedName(SERIALIZED_NAME_DATE_OF_BIRTH_BREAKDOWN)
@@ -87,7 +89,7 @@ public class CIPIdentity implements Serializable {
   public static final String SERIALIZED_NAME_MATCHED_ADDRESS = "matched_address";
   @SerializedName(SERIALIZED_NAME_MATCHED_ADDRESS)
   @javax.annotation.Nullable
-  private String matchedAddress;
+  private CIPResult matchedAddress;
 
   public static final String SERIALIZED_NAME_MATCHED_ADDRESSES = "matched_addresses";
   @SerializedName(SERIALIZED_NAME_MATCHED_ADDRESSES)
@@ -97,12 +99,12 @@ public class CIPIdentity implements Serializable {
   public static final String SERIALIZED_NAME_RESULT = "result";
   @SerializedName(SERIALIZED_NAME_RESULT)
   @javax.annotation.Nullable
-  private String result;
+  private CIPResult result;
 
   public static final String SERIALIZED_NAME_SOURCES = "sources";
   @SerializedName(SERIALIZED_NAME_SOURCES)
   @javax.annotation.Nullable
-  private String sources;
+  private CIPResult sources;
 
   public static final String SERIALIZED_NAME_SOURCES_BREAKDOWN = "sources_breakdown";
   @SerializedName(SERIALIZED_NAME_SOURCES_BREAKDOWN)
@@ -112,12 +114,12 @@ public class CIPIdentity implements Serializable {
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
   @javax.annotation.Nullable
-  private String status;
+  private CIPStatus status;
 
   public static final String SERIALIZED_NAME_TAX_ID = "tax_id";
   @SerializedName(SERIALIZED_NAME_TAX_ID)
   @javax.annotation.Nullable
-  private String taxId;
+  private CIPResult taxId;
 
   public static final String SERIALIZED_NAME_TAX_ID_BREAKDOWN = "tax_id_breakdown";
   @SerializedName(SERIALIZED_NAME_TAX_ID_BREAKDOWN)
@@ -127,21 +129,21 @@ public class CIPIdentity implements Serializable {
   public CIPIdentity() {
   }
 
-  public CIPIdentity address(@javax.annotation.Nullable String address) {
+  public CIPIdentity address(@javax.annotation.Nullable CIPResult address) {
     this.address = address;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get address
    * @return address
    */
   @javax.annotation.Nullable
-  public String getAddress() {
+  public CIPResult getAddress() {
     return address;
   }
 
-  public void setAddress(@javax.annotation.Nullable String address) {
+  public void setAddress(@javax.annotation.Nullable CIPResult address) {
     this.address = address;
   }
 
@@ -184,21 +186,21 @@ public class CIPIdentity implements Serializable {
   }
 
 
-  public CIPIdentity dateOfBirth(@javax.annotation.Nullable String dateOfBirth) {
+  public CIPIdentity dateOfBirth(@javax.annotation.Nullable CIPResult dateOfBirth) {
     this.dateOfBirth = dateOfBirth;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get dateOfBirth
    * @return dateOfBirth
    */
   @javax.annotation.Nullable
-  public String getDateOfBirth() {
+  public CIPResult getDateOfBirth() {
     return dateOfBirth;
   }
 
-  public void setDateOfBirth(@javax.annotation.Nullable String dateOfBirth) {
+  public void setDateOfBirth(@javax.annotation.Nullable CIPResult dateOfBirth) {
     this.dateOfBirth = dateOfBirth;
   }
 
@@ -241,21 +243,21 @@ public class CIPIdentity implements Serializable {
   }
 
 
-  public CIPIdentity matchedAddress(@javax.annotation.Nullable String matchedAddress) {
+  public CIPIdentity matchedAddress(@javax.annotation.Nullable CIPResult matchedAddress) {
     this.matchedAddress = matchedAddress;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get matchedAddress
    * @return matchedAddress
    */
   @javax.annotation.Nullable
-  public String getMatchedAddress() {
+  public CIPResult getMatchedAddress() {
     return matchedAddress;
   }
 
-  public void setMatchedAddress(@javax.annotation.Nullable String matchedAddress) {
+  public void setMatchedAddress(@javax.annotation.Nullable CIPResult matchedAddress) {
     this.matchedAddress = matchedAddress;
   }
 
@@ -279,40 +281,40 @@ public class CIPIdentity implements Serializable {
   }
 
 
-  public CIPIdentity result(@javax.annotation.Nullable String result) {
+  public CIPIdentity result(@javax.annotation.Nullable CIPResult result) {
     this.result = result;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get result
    * @return result
    */
   @javax.annotation.Nullable
-  public String getResult() {
+  public CIPResult getResult() {
     return result;
   }
 
-  public void setResult(@javax.annotation.Nullable String result) {
+  public void setResult(@javax.annotation.Nullable CIPResult result) {
     this.result = result;
   }
 
 
-  public CIPIdentity sources(@javax.annotation.Nullable String sources) {
+  public CIPIdentity sources(@javax.annotation.Nullable CIPResult sources) {
     this.sources = sources;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get sources
    * @return sources
    */
   @javax.annotation.Nullable
-  public String getSources() {
+  public CIPResult getSources() {
     return sources;
   }
 
-  public void setSources(@javax.annotation.Nullable String sources) {
+  public void setSources(@javax.annotation.Nullable CIPResult sources) {
     this.sources = sources;
   }
 
@@ -336,40 +338,40 @@ public class CIPIdentity implements Serializable {
   }
 
 
-  public CIPIdentity status(@javax.annotation.Nullable String status) {
+  public CIPIdentity status(@javax.annotation.Nullable CIPStatus status) {
     this.status = status;
     return this;
   }
 
   /**
-   * An enum representing the status of the CIPInfo  \&quot;complete\&quot;  \&quot;withdrawn\&quot;
+   * Get status
    * @return status
    */
   @javax.annotation.Nullable
-  public String getStatus() {
+  public CIPStatus getStatus() {
     return status;
   }
 
-  public void setStatus(@javax.annotation.Nullable String status) {
+  public void setStatus(@javax.annotation.Nullable CIPStatus status) {
     this.status = status;
   }
 
 
-  public CIPIdentity taxId(@javax.annotation.Nullable String taxId) {
+  public CIPIdentity taxId(@javax.annotation.Nullable CIPResult taxId) {
     this.taxId = taxId;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get taxId
    * @return taxId
    */
   @javax.annotation.Nullable
-  public String getTaxId() {
+  public CIPResult getTaxId() {
     return taxId;
   }
 
-  public void setTaxId(@javax.annotation.Nullable String taxId) {
+  public void setTaxId(@javax.annotation.Nullable CIPResult taxId) {
     this.taxId = taxId;
   }
 
@@ -532,8 +534,9 @@ public class CIPIdentity implements Serializable {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("address") != null && !jsonObj.get("address").isJsonNull()) && !jsonObj.get("address").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `address` to be a primitive type in the JSON string but got `%s`", jsonObj.get("address").toString()));
+      // validate the optional field `address`
+      if (jsonObj.get("address") != null && !jsonObj.get("address").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("address"));
       }
       if ((jsonObj.get("address_breakdown") != null && !jsonObj.get("address_breakdown").isJsonNull()) && !jsonObj.get("address_breakdown").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `address_breakdown` to be a primitive type in the JSON string but got `%s`", jsonObj.get("address_breakdown").toString()));
@@ -541,8 +544,9 @@ public class CIPIdentity implements Serializable {
       if ((jsonObj.get("created_at") != null && !jsonObj.get("created_at").isJsonNull()) && !jsonObj.get("created_at").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `created_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("created_at").toString()));
       }
-      if ((jsonObj.get("date_of_birth") != null && !jsonObj.get("date_of_birth").isJsonNull()) && !jsonObj.get("date_of_birth").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `date_of_birth` to be a primitive type in the JSON string but got `%s`", jsonObj.get("date_of_birth").toString()));
+      // validate the optional field `date_of_birth`
+      if (jsonObj.get("date_of_birth") != null && !jsonObj.get("date_of_birth").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("date_of_birth"));
       }
       if ((jsonObj.get("date_of_birth_breakdown") != null && !jsonObj.get("date_of_birth_breakdown").isJsonNull()) && !jsonObj.get("date_of_birth_breakdown").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `date_of_birth_breakdown` to be a primitive type in the JSON string but got `%s`", jsonObj.get("date_of_birth_breakdown").toString()));
@@ -550,26 +554,31 @@ public class CIPIdentity implements Serializable {
       if (!jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
       }
-      if ((jsonObj.get("matched_address") != null && !jsonObj.get("matched_address").isJsonNull()) && !jsonObj.get("matched_address").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `matched_address` to be a primitive type in the JSON string but got `%s`", jsonObj.get("matched_address").toString()));
+      // validate the optional field `matched_address`
+      if (jsonObj.get("matched_address") != null && !jsonObj.get("matched_address").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("matched_address"));
       }
       if ((jsonObj.get("matched_addresses") != null && !jsonObj.get("matched_addresses").isJsonNull()) && !jsonObj.get("matched_addresses").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `matched_addresses` to be a primitive type in the JSON string but got `%s`", jsonObj.get("matched_addresses").toString()));
       }
-      if ((jsonObj.get("result") != null && !jsonObj.get("result").isJsonNull()) && !jsonObj.get("result").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `result` to be a primitive type in the JSON string but got `%s`", jsonObj.get("result").toString()));
+      // validate the optional field `result`
+      if (jsonObj.get("result") != null && !jsonObj.get("result").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("result"));
       }
-      if ((jsonObj.get("sources") != null && !jsonObj.get("sources").isJsonNull()) && !jsonObj.get("sources").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sources` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sources").toString()));
+      // validate the optional field `sources`
+      if (jsonObj.get("sources") != null && !jsonObj.get("sources").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("sources"));
       }
       if ((jsonObj.get("sources_breakdown") != null && !jsonObj.get("sources_breakdown").isJsonNull()) && !jsonObj.get("sources_breakdown").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sources_breakdown` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sources_breakdown").toString()));
       }
-      if ((jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) && !jsonObj.get("status").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+      // validate the optional field `status`
+      if (jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) {
+        CIPStatus.validateJsonElement(jsonObj.get("status"));
       }
-      if ((jsonObj.get("tax_id") != null && !jsonObj.get("tax_id").isJsonNull()) && !jsonObj.get("tax_id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tax_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tax_id").toString()));
+      // validate the optional field `tax_id`
+      if (jsonObj.get("tax_id") != null && !jsonObj.get("tax_id").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("tax_id"));
       }
       if ((jsonObj.get("tax_id_breakdown") != null && !jsonObj.get("tax_id_breakdown").isJsonNull()) && !jsonObj.get("tax_id_breakdown").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tax_id_breakdown` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tax_id_breakdown").toString()));

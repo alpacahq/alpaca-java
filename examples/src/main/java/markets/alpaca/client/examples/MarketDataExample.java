@@ -42,7 +42,7 @@ public final class MarketDataExample {
     String cryptoSymbols = ExampleSupport.env("APCA_EXAMPLE_CRYPTO_SYMBOLS", "BTC/USD,ETH/USD");
 
     ExampleSupport.printSection("Latest Stock Bar");
-    var latestBar = stock.stockLatestBarSingle(stockSymbol, null, null);
+    var latestBar = stock.stockLatestBarSingle(stockSymbol, null, null, null);
     System.out.println(latestBar.getBar());
 
     ExampleSupport.printSection("Historical Stock Bars");
@@ -50,11 +50,11 @@ public final class MarketDataExample {
     var start = end.minusDays(5);
     var bars =
         stock.stockBarSingle(
-            stockSymbol, "1Day", start, end, 5, null, null, null, null, null, Sort.ASC);
+            stockSymbol, "1Day", start, end, 5, null, null, null, null, null, null, Sort.ASC);
     bars.getBars().forEach(System.out::println);
 
     ExampleSupport.printSection("Latest Stock Quote");
-    var quote = stock.stockLatestQuoteSingle(stockSymbol, null, null);
+    var quote = stock.stockLatestQuoteSingle(stockSymbol, null, null, null);
     System.out.println(quote.getQuote());
 
     ExampleSupport.printSection("Historical Stock Trades");

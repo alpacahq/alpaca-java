@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import markets.alpaca.client.openapi.data.model.Sort;
 import markets.alpaca.client.openapi.data.model.StockHistoricalFeed;
 import org.junit.jupiter.api.Test;
@@ -16,6 +17,7 @@ class StockTradesRequestTest {
   void builder_setsNamedParameters() {
     var start = OffsetDateTime.parse("2026-06-19T10:15:30Z");
     var end = OffsetDateTime.parse("2026-06-19T16:00:00Z");
+    var endUserId = UUID.fromString("6f1c3a52-8d4e-4b7a-9c21-3e8f0d4b6a17");
 
     var request =
         StockTradesRequest.builder()
@@ -25,6 +27,7 @@ class StockTradesRequestTest {
             .limit(100)
             .asof(LocalDate.of(2026, 6, 19))
             .feed(StockHistoricalFeed.IEX)
+            .endUserId(endUserId)
             .currency("USD")
             .pageToken("next-page")
             .sort(Sort.ASC)
@@ -37,6 +40,7 @@ class StockTradesRequestTest {
     assertEquals(100, request.limit());
     assertEquals("2026-06-19", request.asof());
     assertEquals(StockHistoricalFeed.IEX, request.feed());
+    assertEquals(endUserId, request.endUserId());
     assertEquals("USD", request.currency());
     assertEquals("next-page", request.pageToken());
     assertEquals(Sort.ASC, request.sort());
@@ -74,7 +78,8 @@ class StockTradesRequestTest {
   @Test
   void constructor_defensivelyCopiesSymbols() {
     var symbols = new ArrayList<>(List.of("AAPL"));
-    var request = new StockTradesRequest(symbols, null, null, null, null, null, null, null, null);
+    var request =
+        new StockTradesRequest(symbols, null, null, null, null, null, null, null, null, null);
 
     symbols.add("MSFT");
 

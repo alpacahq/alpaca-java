@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 import markets.alpaca.client.openapi.data.model.Sort;
 import markets.alpaca.client.openapi.data.model.StockHistoricalFeed;
 
@@ -15,7 +16,8 @@ import markets.alpaca.client.openapi.data.model.StockHistoricalFeed;
  * <p>At least one symbol is required. Unset optional fields are sent as {@code null}, allowing the
  * generated client and API defaults to apply. {@link AlpacaStocks#trades(StockTradesRequest)}
  * supports multiple symbols; {@link AlpacaStocks#tradesForSymbol(StockTradesRequest)} requires
- * exactly one symbol because it calls the generated single-symbol endpoint.
+ * exactly one symbol because it calls the generated single-symbol endpoint. {@code endUserId} is
+ * the optional {@code End-User-Id} header for Broker partners reporting usage per end user.
  *
  * @see <a href="https://docs.alpaca.markets/openapi/market-data-api.json">Market Data OpenAPI
  *     spec</a>
@@ -27,6 +29,7 @@ public record StockTradesRequest(
     Integer limit,
     String asof,
     StockHistoricalFeed feed,
+    UUID endUserId,
     String currency,
     String pageToken,
     Sort sort) {
@@ -73,6 +76,7 @@ public record StockTradesRequest(
     private Integer limit;
     private String asof;
     private StockHistoricalFeed feed;
+    private UUID endUserId;
     private String currency;
     private String pageToken;
     private Sort sort;
@@ -135,6 +139,15 @@ public record StockTradesRequest(
       return this;
     }
 
+    /**
+     * Sets the optional {@code End-User-Id} header. Broker partners use it to report usage for an
+     * end user. It is not an authentication credential.
+     */
+    public Builder endUserId(UUID endUserId) {
+      this.endUserId = endUserId;
+      return this;
+    }
+
     /** Requests prices in a supported local currency when enabled for the account. */
     public Builder currency(String currency) {
       this.currency = currency;
@@ -156,7 +169,7 @@ public record StockTradesRequest(
     /** Builds and validates the immutable request. */
     public StockTradesRequest build() {
       return new StockTradesRequest(
-          symbols, start, end, limit, asof, feed, currency, pageToken, sort);
+          symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort);
     }
   }
 

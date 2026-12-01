@@ -145,10 +145,62 @@ public class AccountConfigurations implements Serializable {
   @javax.annotation.Nullable
   private Boolean suspendTrade;
 
+  /**
+   * all or none. If none, emails for order fills are not sent.
+   */
+  @JsonAdapter(TradeConfirmEmailEnum.Adapter.class)
+  public enum TradeConfirmEmailEnum implements Serializable {
+    ALL("all"),
+    
+    NONE("none");
+
+    private String value;
+
+    TradeConfirmEmailEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static TradeConfirmEmailEnum fromValue(String value) {
+      for (TradeConfirmEmailEnum b : TradeConfirmEmailEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<TradeConfirmEmailEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TradeConfirmEmailEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public TradeConfirmEmailEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return TradeConfirmEmailEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TradeConfirmEmailEnum.fromValue(value);
+    }
+  }
+
   public static final String SERIALIZED_NAME_TRADE_CONFIRM_EMAIL = "trade_confirm_email";
   @SerializedName(SERIALIZED_NAME_TRADE_CONFIRM_EMAIL)
   @javax.annotation.Nullable
-  private String tradeConfirmEmail;
+  private TradeConfirmEmailEnum tradeConfirmEmail;
 
   public AccountConfigurations() {
   }
@@ -197,7 +249,7 @@ public class AccountConfigurations implements Serializable {
   }
 
   /**
-   * Can be \&quot;1\&quot;, \&quot;2\&quot;, or \&quot;4\&quot;
+   * Decimal string. Public requests accept \&quot;1\&quot;, \&quot;2\&quot;, or \&quot;4\&quot;. Responses can also return other values set by Alpaca.
    * @return maxMarginMultiplier
    */
   @javax.annotation.Nullable
@@ -286,7 +338,7 @@ public class AccountConfigurations implements Serializable {
   }
 
 
-  public AccountConfigurations tradeConfirmEmail(@javax.annotation.Nullable String tradeConfirmEmail) {
+  public AccountConfigurations tradeConfirmEmail(@javax.annotation.Nullable TradeConfirmEmailEnum tradeConfirmEmail) {
     this.tradeConfirmEmail = tradeConfirmEmail;
     return this;
   }
@@ -296,11 +348,11 @@ public class AccountConfigurations implements Serializable {
    * @return tradeConfirmEmail
    */
   @javax.annotation.Nullable
-  public String getTradeConfirmEmail() {
+  public TradeConfirmEmailEnum getTradeConfirmEmail() {
     return tradeConfirmEmail;
   }
 
-  public void setTradeConfirmEmail(@javax.annotation.Nullable String tradeConfirmEmail) {
+  public void setTradeConfirmEmail(@javax.annotation.Nullable TradeConfirmEmailEnum tradeConfirmEmail) {
     this.tradeConfirmEmail = tradeConfirmEmail;
   }
 
@@ -434,6 +486,10 @@ public class AccountConfigurations implements Serializable {
       }
       if ((jsonObj.get("trade_confirm_email") != null && !jsonObj.get("trade_confirm_email").isJsonNull()) && !jsonObj.get("trade_confirm_email").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `trade_confirm_email` to be a primitive type in the JSON string but got `%s`", jsonObj.get("trade_confirm_email").toString()));
+      }
+      // validate the optional field `trade_confirm_email`
+      if (jsonObj.get("trade_confirm_email") != null && !jsonObj.get("trade_confirm_email").isJsonNull()) {
+        TradeConfirmEmailEnum.validateJsonElement(jsonObj.get("trade_confirm_email"));
       }
   }
 

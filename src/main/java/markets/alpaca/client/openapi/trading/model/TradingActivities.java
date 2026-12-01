@@ -147,10 +147,64 @@ public class TradingActivities implements Serializable {
   @javax.annotation.Nullable
   private String qty;
 
+  /**
+   * Side of the fill. Includes &#x60;sell_short&#x60; when the fill short-sells.
+   */
+  @JsonAdapter(SideEnum.Adapter.class)
+  public enum SideEnum implements Serializable {
+    BUY("buy"),
+    
+    SELL("sell"),
+    
+    SELL_SHORT("sell_short");
+
+    private String value;
+
+    SideEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SideEnum fromValue(String value) {
+      for (SideEnum b : SideEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<SideEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SideEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SideEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SideEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SideEnum.fromValue(value);
+    }
+  }
+
   public static final String SERIALIZED_NAME_SIDE = "side";
   @SerializedName(SERIALIZED_NAME_SIDE)
   @javax.annotation.Nullable
-  private String side;
+  private SideEnum side;
 
   public static final String SERIALIZED_NAME_SYMBOL = "symbol";
   @SerializedName(SERIALIZED_NAME_SYMBOL)
@@ -374,21 +428,21 @@ public class TradingActivities implements Serializable {
   }
 
 
-  public TradingActivities side(@javax.annotation.Nullable String side) {
+  public TradingActivities side(@javax.annotation.Nullable SideEnum side) {
     this.side = side;
     return this;
   }
 
   /**
-   * buy or sell
+   * Side of the fill. Includes &#x60;sell_short&#x60; when the fill short-sells.
    * @return side
    */
   @javax.annotation.Nullable
-  public String getSide() {
+  public SideEnum getSide() {
     return side;
   }
 
-  public void setSide(@javax.annotation.Nullable String side) {
+  public void setSide(@javax.annotation.Nullable SideEnum side) {
     this.side = side;
   }
 
@@ -614,6 +668,10 @@ public class TradingActivities implements Serializable {
       }
       if ((jsonObj.get("side") != null && !jsonObj.get("side").isJsonNull()) && !jsonObj.get("side").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `side` to be a primitive type in the JSON string but got `%s`", jsonObj.get("side").toString()));
+      }
+      // validate the optional field `side`
+      if (jsonObj.get("side") != null && !jsonObj.get("side").isJsonNull()) {
+        SideEnum.validateJsonElement(jsonObj.get("side"));
       }
       if ((jsonObj.get("symbol") != null && !jsonObj.get("symbol").isJsonNull()) && !jsonObj.get("symbol").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `symbol` to be a primitive type in the JSON string but got `%s`", jsonObj.get("symbol").toString()));

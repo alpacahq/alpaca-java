@@ -76,10 +76,62 @@ public class KYCResults implements Serializable {
   @javax.annotation.Nullable
   private Map<String, Object> reject;
 
+  /**
+   * Either &#x60;pass&#x60; or &#x60;fail&#x60;. Used to indicate if KYC has completed and passed or not. This field is used for internal purposes only.
+   */
+  @JsonAdapter(SummaryEnum.Adapter.class)
+  public enum SummaryEnum implements Serializable {
+    PASS("pass"),
+    
+    FAIL("fail");
+
+    private String value;
+
+    SummaryEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SummaryEnum fromValue(String value) {
+      for (SummaryEnum b : SummaryEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<SummaryEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SummaryEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SummaryEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SummaryEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SummaryEnum.fromValue(value);
+    }
+  }
+
   public static final String SERIALIZED_NAME_SUMMARY = "summary";
   @SerializedName(SERIALIZED_NAME_SUMMARY)
   @javax.annotation.Nullable
-  private String summary;
+  private SummaryEnum summary;
 
   public KYCResults() {
   }
@@ -184,7 +236,7 @@ public class KYCResults implements Serializable {
   }
 
 
-  public KYCResults summary(@javax.annotation.Nullable String summary) {
+  public KYCResults summary(@javax.annotation.Nullable SummaryEnum summary) {
     this.summary = summary;
     return this;
   }
@@ -194,11 +246,11 @@ public class KYCResults implements Serializable {
    * @return summary
    */
   @javax.annotation.Nullable
-  public String getSummary() {
+  public SummaryEnum getSummary() {
     return summary;
   }
 
-  public void setSummary(@javax.annotation.Nullable String summary) {
+  public void setSummary(@javax.annotation.Nullable SummaryEnum summary) {
     this.summary = summary;
   }
 
@@ -322,6 +374,10 @@ public class KYCResults implements Serializable {
       }
       if ((jsonObj.get("summary") != null && !jsonObj.get("summary").isJsonNull()) && !jsonObj.get("summary").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `summary` to be a primitive type in the JSON string but got `%s`", jsonObj.get("summary").toString()));
+      }
+      // validate the optional field `summary`
+      if (jsonObj.get("summary") != null && !jsonObj.get("summary").isJsonNull()) {
+        SummaryEnum.validateJsonElement(jsonObj.get("summary"));
       }
   }
 

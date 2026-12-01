@@ -748,7 +748,8 @@ components:
           type: string
         multiplier:
           description: Buying power multiplier that represents account margin classification; valid values 1 (standard limited margin account with 1x buying power), 2 (reg T margin account with 2x intraday
-            and overnight buying power; this is the default for all non-PDT accounts with $2,000 or more equity), 4 (PDT account with 4x intraday buying power and 2x reg T overnight buying power)
+            and overnight buying power; this is the default for all non-PDT accounts with $2,000 or more equity), 4 (PDT account with 4x intraday buying power and 2x reg T overnight buying power). Returned
+            as a decimal string; other decimal values set by Alpaca may also be returned.
           type: string
         non_marginable_buying_power:
           description: Current available non-margin dollar buying power
@@ -841,7 +842,7 @@ components:
           description: If true, account is able to participate in fractional trading
           type: boolean
         max_margin_multiplier:
-          description: Can be "1", "2", or "4"
+          description: Decimal string. Public requests accept "1", "2", or "4". Responses can also return other values set by Alpaca.
           type: string
         max_options_trading_level:
           description: The desired maximum options trading level. 0=disabled, 1=Covered Call/Cash-Secured Put, 2=Long Call/Put, 3=Spreads/Straddles.
@@ -862,6 +863,9 @@ components:
           type: boolean
         trade_confirm_email:
           description: all or none. If none, emails for order fills are not sent.
+          enum:
+            - all
+            - none
           type: string
       title: AccountConfigurations
       type: object
@@ -1656,7 +1660,6 @@ components:
       examples:
         - borrow_status: easy_to_borrow
           class: us_equity
-          easy_to_borrow: true
           exchange: NASDAQ
           fractionable: true
           id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
@@ -4090,7 +4093,7 @@ components:
           $ref: '#/components/schemas/OrderClass'
         order_type:
           deprecated: true
-          description: 'Deprecated in favour of the field "type" '
+          description: Deprecated in favour of the field "type".
           type: string
         position_intent:
           $ref: '#/components/schemas/PositionIntent'
@@ -4284,7 +4287,7 @@ components:
           $ref: '#/components/schemas/OrderClass'
         order_type:
           deprecated: true
-          description: 'Deprecated in favour of the field "type" '
+          description: Deprecated in favour of the field "type".
           type: string
         position_intent:
           $ref: '#/components/schemas/PositionIntent'
@@ -4407,6 +4410,9 @@ components:
         - accepted_for_bidding
           The order has been received by exchanges, and is evaluated for pricing. This state only occurs on rare occasions.
 
+        - pending_review
+          The order is waiting for review. Once approved, it can move to accepted, new, or a fill state. This state only occurs on rare occasions.
+
         - stopped
           The order has been stopped, and a trade is guaranteed for the order, usually at a stated price or better, but has not yet occurred. This state only occurs on rare occasions.
 
@@ -4434,6 +4440,7 @@ components:
         - accepted
         - pending_new
         - accepted_for_bidding
+        - pending_review
         - stopped
         - rejected
         - suspended
@@ -5122,6 +5129,24 @@ components:
       type: string
     TokenizationRequest:
       properties:
+        account:
+          deprecated: true
+          description: |-
+            **Deprecation notice:**
+            Use `client_account_id` instead.
+
+            Since: 2026-07-15
+            Sunset: 2027-02-28
+
+            ---
+
+            Alpaca account ID associated with this tokenization request.
+          example: 06b9d76e-1733-460c-844e-48d1ae0f10c3
+          type: string
+          x-deprecation:
+            reason: Use `client_account_id` instead.
+            since: '2026-07-15'
+            sunset: '2027-02-28'
         client_account_id:
           description: Alpaca account UUID of the Authorized Participant associated with this tokenization request
           example: 06b9d76e-1733-460c-844e-48d1ae0f10c3
@@ -5147,6 +5172,24 @@ components:
             - 'null'
         issuer:
           $ref: '#/components/schemas/TokenizationIssuer'
+        issuer_account:
+          deprecated: true
+          description: |-
+            **Deprecation notice:**
+            Use `client_external_account_id` instead.
+
+            Since: 2026-07-15
+            Sunset: 2027-02-28
+
+            ---
+
+            Issuer's account ID associated with this tokenization request.
+          example: AP-EXT-001
+          type: string
+          x-deprecation:
+            reason: Use `client_external_account_id` instead.
+            since: '2026-07-15'
+            sunset: '2027-02-28'
         issuer_request_id:
           description: Unique identifier of the tokenization request set by the issuer
           example: null
@@ -5281,7 +5324,11 @@ components:
           description: The number of shares involved in the trade execution.
           type: string
         side:
-          description: buy or sell
+          description: Side of the fill. Includes `sell_short` when the fill short-sells.
+          enum:
+            - buy
+            - sell
+            - sell_short
           type: string
         symbol:
           description: The symbol of the security being traded.
@@ -5703,8 +5750,8 @@ components:
       examples:
         - account_id: abe25343-a7ba-4255-bdeb-f7e013e9ee5d
           assets:
-            - class: us_equity
-              easy_to_borrow: true
+            - borrow_status: easy_to_borrow
+              class: us_equity
               exchange: NASDAQ
               fractionable: true
               id: 8ccae427-5dd0-45b3-b5fe-7ba5e422c766

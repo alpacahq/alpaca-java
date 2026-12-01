@@ -1341,6 +1341,12 @@ components:
       schema:
         example: '"deprecatedParam", "sort=legacy"'
         type: string
+    IdempotencyReplayed:
+      description: Set to `true` when the response replays a previously completed request with the same idempotency key and payload.
+      example: true
+      schema:
+        example: true
+        type: boolean
     ratelimit_limit:
       description: Request limit per minute.
       example: 100
@@ -1427,6 +1433,19 @@ components:
       required: true
       schema:
         format: uuid
+        type: string
+    IdempotencyKey:
+      description: |
+        Optional client-generated key for safe retries and duplicate request detection.
+        Always provide this header in production when an endpoint supports idempotency so
+        timeouts, network errors, or 5xx responses can be retried without duplicate side
+        effects. Strongly recommend a unique UUIDv7 or UUIDv4 value (36 characters including
+        hyphens) for each logical operation. Do not reuse a key across operations.
+      in: header
+      name: Idempotency-Key
+      required: false
+      schema:
+        maxLength: 36
         type: string
     LegacyIdempotencyKey:
       description: |
@@ -2619,6 +2638,10 @@ components:
             The account is not enrolled due to it either not being eligible (e.g. the updated Alpaca Customer Agreement has not been signed), an APR tier needs to be assigned, or they have been unenrolled.
             - **PENDING_CHANGE**
             An enrollment, APR Tier change, or unenrollment is in progress
+          enum:
+            - ACTIVE
+            - INACTIVE
+            - PENDING_CHANGE
           example: ACTIVE
           type: string
       type: object
@@ -2639,7 +2662,7 @@ components:
           description: If true, account is able to participate in fractional trading
           type: boolean
         max_margin_multiplier:
-          description: Can be "1" or "2"
+          description: Decimal string. Public requests accept "1", "2", or "4". Responses can also return other values set by Alpaca.
           type: string
         max_options_trading_level:
           description: The desired maximum options trading level. 0=disabled, 1=Covered Call/Cash-Secured Put, 2=Long Call/Put, 3=Spreads/Straddles.
@@ -3093,6 +3116,9 @@ components:
             The account is successfully enrolled for FPSL for this market.
             - **INACTIVE**
             The account is not enrolled for FPSL for this market due to it either not being eligible, an FPSL tier has not been assigned, or it has been unenrolled.
+          enum:
+            - ACTIVE
+            - INACTIVE
           example: ACTIVE
           type: string
         tier_id:
@@ -4428,7 +4454,7 @@ components:
           description: If true, incoming transfers to this account are rejected
           type: boolean
         max_margin_multiplier:
-          description: The max margin multiplier set by admin for this account. Can be "1", "2", or "4".
+          description: The max margin multiplier set by admin for this account, as a decimal string. Public configuration values are "1", "2", and "4"; other decimal values set by Alpaca may also be returned.
           type: string
         max_options_trading_level:
           description: |
@@ -5805,6 +5831,8 @@ components:
       type: object
     CIPProvider:
       description: |-
+        KYC provider name. Examples:
+
         "alloy"   - ALLOY
         "trulioo" - TRULIOO
         "onfido"  - ONFIDO
@@ -5815,6 +5843,9 @@ components:
       type: string
     CIPResult:
       description: The result of the check. Either `clear` or `consider`.
+      enum:
+        - clear
+        - consider
       title: CIPResult
       type: string
     CIPStatus:
@@ -5824,6 +5855,9 @@ components:
         "complete"
 
         "withdrawn"
+      enum:
+        - complete
+        - withdrawn
       title: CIPStatus
       type: string
     CIPWatchlist:
@@ -7233,8 +7267,11 @@ components:
 
         **Possible Return Values**
 
-        `CustodianTypeUTMA` - Indicates that the custodial account is governed by the Uniform Transfers to Minors Act.
-        `CustodianTypeUGMA` - Indicates that the custodial account is governed by the Uniform Gifts to Minors Act.
+        `UTMA` - Indicates that the custodial account is governed by the Uniform Transfers to Minors Act.
+        `UGMA` - Indicates that the custodial account is governed by the Uniform Gifts to Minors Act.
+      enum:
+        - UTMA
+        - UGMA
       title: CustodialAccountType
       type: string
     DIVNRAActivityV2:
@@ -7926,6 +7963,9 @@ components:
     FeePaymentMethod:
       description: "Only outgoing wire fees are currently supported for automated processing.\n\n\n**user**\tThe end user will pay any applicable fees\n**invoice**\tAny applicable fees will be billed to\
         \ the client in the following monthly invoice"
+      enum:
+        - user
+        - invoice
       title: FeePaymentMethod
       type: string
     FeePaymentType:
@@ -9455,6 +9495,9 @@ components:
           $ref: '#/components/schemas/KYCResultTypeSet'
         summary:
           description: Either `pass` or `fail`. Used to indicate if KYC has completed and passed or not. This field is used for internal purposes only.
+          enum:
+            - pass
+            - fail
           type: string
       type:
         - object
@@ -9916,6 +9959,11 @@ components:
     OnfidoSDKOutcome:
       description: "\"NOT_STARTED\"\tThe user has not started the SDK flow yet. outcome is set to this default value upon token generation\n\"USER_EXITED\"\tThe user exited the SDK flow\n\"SDK_ERROR\"\t\
         An error occurred in the SDK flow\n\"USER_COMPLETED\"\tThe user completed the SDK flow"
+      enum:
+        - NOT_STARTED
+        - USER_EXITED
+        - SDK_ERROR
+        - USER_COMPLETED
       title: OnfidoSDKOutcome
       type: string
     OpcaCDIVActivityV2:
@@ -10989,6 +11037,11 @@ components:
           $ref: '#/components/schemas/OwnerDocumentType'
         mime_type:
           description: 'This field is required if content is specified. ENUM: application/pdf, image/png, or image/jpeg. If document_type is w8ben then application/json is also accepted'
+          enum:
+            - application/pdf
+            - image/png
+            - image/jpeg
+            - application/json
           example: image/jpeg
           type: string
       required:
@@ -11131,9 +11184,12 @@ components:
         name:
           description: Name of portfolio
           type: string
-        rebalancing_conditions:
-          description: Rebalancing conditions for portfolio
-          type: string
+        rebalance_conditions:
+          description: Conditions that trigger automatic rebalancing. Always returned as an array; an empty array means the portfolio has no conditions.
+          example: []
+          items:
+            $ref: '#/components/schemas/RebalancingConditionsResponse'
+          type: array
         status:
           description: Current status of portfolio
           enum:
@@ -11151,6 +11207,7 @@ components:
           type: array
       required:
         - cooldown_days
+        - rebalance_conditions
       title: Portfolio
       type: object
     PortfolioHistory:
@@ -11897,11 +11954,61 @@ components:
           type: string
         sub_type:
           description: 'For type = drift_band: absolute or relative. For type = calendar: weekly,monthly, quarterly or annually. For type = on_portfolio_update: there is no subtype'
+          enum:
+            - absolute
+            - relative
+            - weekly
+            - monthly
+            - quarterly
+            - annually
           type: string
         type:
           description: Possible values of drift_band, calendar or on_portfolio_update
+          enum:
+            - drift_band
+            - calendar
+            - on_portfolio_update
           type: string
       title: RebalancingConditions
+      type: object
+    RebalancingConditionsResponse:
+      description: A rebalancing condition as returned on a portfolio. type, sub_type, percent, and day are always present. percent and day are null when they do not apply.
+      example:
+        day: null
+        percent: '5'
+        sub_type: absolute
+        type: drift_band
+      properties:
+        day:
+          description: 'Calendar day. For weekly: monday-friday. For monthly and quarterly: a day of the month from 1 to 31. For annually: MM-DD. null when the condition is not a calendar. Always present.'
+          example: '1'
+          type:
+            - string
+            - 'null'
+        percent:
+          description: Drift band threshold as a decimal string, up to two decimal places. null when the condition is not a drift band. Always present.
+          example: '5'
+          type:
+            - string
+            - 'null'
+        sub_type:
+          description: 'For drift_band: absolute or relative. For calendar: weekly, monthly, quarterly, or annually. Empty string for on_portfolio_update, which has no sub-type. Always present.'
+          example: absolute
+          type: string
+        type:
+          description: Condition that triggers automatic rebalancing.
+          enum:
+            - drift_band
+            - calendar
+            - on_portfolio_update
+          example: drift_band
+          type: string
+      required:
+        - type
+        - sub_type
+        - percent
+        - day
+      title: RebalancingConditionsResponse
       type: object
     ReportsResponse:
       properties:
@@ -12390,6 +12497,10 @@ components:
           type: string
         side:
           description: Side of the order (buy, sell, sell_short)
+          enum:
+            - buy
+            - sell
+            - sell_short
           type: string
         symbol:
           description: Symbol for which the adjustment was skipped
@@ -13143,6 +13254,23 @@ components:
           description: Customer's client identifier on the issuer's platform. Exactly one of `client_external_account_id` or `client_account_id` must be provided, matching the identifier used on the original
             mint request. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.
           type: string
+        client_id:
+          deprecated: true
+          description: |-
+            **Deprecation notice:**
+            Use `client_external_account_id` instead.
+
+            Since: 2026-07-15
+            Sunset: 2027-02-28
+
+            ---
+
+            Customer's client identifier on the issuer's platform.
+          type: string
+          x-deprecation:
+            reason: Use `client_external_account_id` instead.
+            since: '2026-07-15'
+            sunset: '2027-02-28'
         network:
           $ref: '#/components/schemas/TokenizationNetwork'
         tokenization_request_id:
@@ -13256,6 +13384,23 @@ components:
           description: Customer's client identifier on the issuer's platform. Exactly one of `client_external_account_id` or `client_account_id` must be provided to identify the Authorized Participant whose
             account will receive the underlying asset. The deprecated `client_id` field is still accepted as an alias for `client_external_account_id` during the deprecation window.
           type: string
+        client_id:
+          deprecated: true
+          description: |-
+            **Deprecation notice:**
+            Use `client_external_account_id` instead.
+
+            Since: 2026-07-15
+            Sunset: 2027-02-28
+
+            ---
+
+            Customer's client identifier on the issuer's platform.
+          type: string
+          x-deprecation:
+            reason: Use `client_external_account_id` instead.
+            since: '2026-07-15'
+            sunset: '2027-02-28'
         issuer_request_id:
           description: Unique identifier of the redemption request set by the issuer
           type: string
@@ -13337,6 +13482,23 @@ components:
       type: object
     TokenizationRequest:
       properties:
+        account:
+          deprecated: true
+          description: |-
+            **Deprecation notice:**
+            Use `client_account_id` instead.
+
+            Since: 2026-07-15
+            Sunset: 2027-02-28
+
+            ---
+
+            Alpaca account ID associated with this tokenization request.
+          type: string
+          x-deprecation:
+            reason: Use `client_account_id` instead.
+            since: '2026-07-15'
+            sunset: '2027-02-28'
         client_account_id:
           description: Alpaca account UUID of the Authorized Participant associated with this tokenization request
           format: uuid
@@ -13357,6 +13519,23 @@ components:
             - 'null'
         issuer:
           $ref: '#/components/schemas/TokenizationIssuer'
+        issuer_account:
+          deprecated: true
+          description: |-
+            **Deprecation notice:**
+            Use `client_external_account_id` instead.
+
+            Since: 2026-07-15
+            Sunset: 2027-02-28
+
+            ---
+
+            Issuer's account ID associated with this tokenization request.
+          type: string
+          x-deprecation:
+            reason: Use `client_external_account_id` instead.
+            since: '2026-07-15'
+            sunset: '2027-02-28'
         issuer_request_id:
           description: Unique identifier of the tokenization request set by the issuer
           type:
@@ -13675,7 +13854,7 @@ components:
           example: '100'
           type: string
         multiplier:
-          description: '"1", "2", "3", or "4"'
+          description: Effective buying power multiplier for the account, as a decimal string. Public configuration values are "1", "2", and "4"; other decimal values set by Alpaca may also be returned.
           example: '2'
           format: decimal
           type: string
@@ -18043,9 +18222,43 @@ paths:
         - **`wire`** — supports the `OUTGOING` (withdrawal) direction only. Incoming wires cannot be initiated through this endpoint; they are pushed in by the sending bank and recorded automatically. A `bank_id` from a previously created [Bank Relationship](https://docs.alpaca.markets/reference/createrecipientbank) is required, and the bank must be in `APPROVED` status before the transfer will progress past `QUEUED`.
 
         In the sandbox environment, ACH deposits and withdrawals settle instantly against virtual funds. Outgoing wire withdrawals are accepted and simulated end-to-end — no funds are transmitted to a bank, but the transfer progresses to `COMPLETE` and the account is debited against virtual funds. Sandbox wire withdrawals are asynchronous (not instant) and auto-complete on weekdays only; transfers submitted on a weekend will not progress until Monday. To fund an account with an incoming wire in sandbox, use [Simulate an Incoming Wire Transfer](https://docs.alpaca.markets/reference/createincomingwire) (`POST /v1/testing/incoming_wires`). For more on funding accounts in sandbox, see [this tutorial](https://alpaca.markets/learn/fund-broker-api/).
+
+        **Idempotency**: When the `Idempotency-Key` header is supplied, this endpoint is
+        idempotent. Multiple requests for the same account with the same key and an identical
+        request create only one transfer. A subsequent request returns `200` with the
+        previously created transfer, showing its current `status`, and the
+        `Idempotency-Replayed: true` response header (no duplicate is created). If the same
+        key is used for the same account with a different request, the API returns
+        `422 Unprocessable Entity`.
+
+        - **Key**: at most 36 characters; an empty key, a longer one or one that is not
+          valid UTF-8 returns `400 Bad Request`. Send the bare value, without quotes: the
+          key is compared exactly as sent and is case-sensitive.
+        - **Identical request**: requests are compared on `transfer_type`, `direction`,
+          `amount`, `relationship_id` / `bank_id`, `fee_payment_method`,
+          `additional_information` and `ira`. Fields are compared as sent: an
+          omitted field does not match the same field sent with its default value (for
+          example `fee_payment_method` or `ira.tax_year`). `amount` and the withholding
+          percentages are compared by value, so `100` matches `100.00`.
+        - **Scope**: keys are scoped to the account in the path. The same key used for another
+          account is independent and creates a separate transfer.
+        - **Concurrent requests**: two requests for the same account with the same key never
+          create two transfers. If they run at the same time, one creates the transfer and the
+          other returns it, or returns `422` if its request differs. Rarely, it can fail a
+          check while the first is still in progress; retry it with the same key.
+        - **Failed requests**: a key is stored only when a transfer is created. If a request
+          fails (for example with a `4xx` or `5xx` response) and no transfer was created, a
+          retry with the same key, including one with a corrected request, is processed as a
+          new request.
+
+        **Recommended for production**: Always supply `Idempotency-Key` when creating
+        transfers. This allows safe retries on timeouts, network errors, or 5xx responses
+        without risking duplicate transfers. Use a unique client-generated UUIDv7 or UUIDv4
+        value for each transfer.
       operationId: createTransferForAccount
       parameters:
         - $ref: '#/components/parameters/AccountID'
+        - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         content:
           application/json:
@@ -18059,12 +18272,43 @@ paths:
               schema:
                 $ref: '#/components/schemas/Transfer'
           description: Successfully requested a transfer.
+          headers:
+            Idempotency-Replayed:
+              $ref: '#/components/headers/IdempotencyReplayed'
         '400':
           content:
             application/json:
+              examples:
+                idempotencyKeyEmpty:
+                  summary: Empty Idempotency-Key
+                  value:
+                    code: 40010001
+                    message: idempotency key must not be empty
+                idempotencyKeyNotUTF8:
+                  summary: Idempotency-Key that is not valid UTF-8
+                  value:
+                    code: 40010001
+                    message: idempotency key must be valid UTF-8
+                idempotencyKeyQuoted:
+                  summary: Quoted Idempotency-Key longer than 36 characters
+                  value:
+                    code: 40010001
+                    message: idempotency key must be less than or equal to 36 characters; send the key without quotes
+                idempotencyKeyTooLong:
+                  summary: Idempotency-Key longer than 36 characters
+                  value:
+                    code: 40010001
+                    message: idempotency key must be less than or equal to 36 characters
               schema:
                 $ref: '#/components/schemas/Error'
-          description: The request body is malformed (e.g. invalid JSON).
+          description: |
+            The request is malformed. Reasons include:
+
+            - The request body is malformed (e.g. invalid JSON).
+            - `idempotency key must be less than or equal to 36 characters` — the `Idempotency-Key` header is longer than 36 characters.
+            - `idempotency key must be less than or equal to 36 characters; send the key without quotes` — the `Idempotency-Key` header is longer than 36 characters and wrapped in double quotes.
+            - `idempotency key must not be empty` — the `Idempotency-Key` header is present but empty.
+            - `idempotency key must be valid UTF-8` — the `Idempotency-Key` header is not valid UTF-8.
         '403':
           content:
             application/json:
@@ -18079,6 +18323,11 @@ paths:
           content:
             application/json:
               examples:
+                idempotencyKeyReused:
+                  summary: Idempotency-Key reused with a different request
+                  value:
+                    code: 42210000
+                    message: idempotency key was already used with a different request
                 wireIncomingRejected:
                   summary: Wire transfer with direction = INCOMING
                   value:
@@ -18095,6 +18344,7 @@ paths:
             - `only wire transfer type can provide additional information for the transfer` — `additional_information` was supplied on a non-wire request.
             - `amount must be greater than 0.00` / `deposit amount must be greater than or equal to <min>` / `withdrawal amount must be greater than <min>` — amount fails the minimum-amount checks.
             - `transfer_type must be either ach or wire` / `direction must be either incoming or outgoing` — invalid enum values.
+            - `idempotency key was already used with a different request` — the `Idempotency-Key` was already used for this account with a request that differs in a compared field (see **Idempotency** above).
       summary: Request a New Transfer
       tags:
         - Funding
@@ -20133,6 +20383,9 @@ paths:
           name: report_type
           required: false
           schema:
+            enum:
+              - summary
+              - detail
             type: string
         - description: |
             The system date to be used for the report. If not provided then the last system date will be used.
@@ -21348,13 +21601,16 @@ paths:
           schema:
             type: string
     patch:
-      description: Updates a portfolio. If weights or conditions are changed, all subscribed accounts will be evaluated for rebalancing at the next opportunity (normal market hours). If a cooldown is active
-        on the portfolio, the rebalancing will occur after the cooldown expired.
+      description: 'Updates a portfolio. Only the fields provided are changed, and at least one of name, description, cooldown_days, weights, or rebalance_conditions is required. Omitting rebalance_conditions
+        leaves the existing conditions unchanged; sending an empty array removes every condition. Updating a portfolio does not rebalance subscribed accounts by itself: each account is rebalanced the next
+        time one of the portfolio''s rebalance conditions is met during normal market hours, using the updated weights, and not while that account''s cooldown is active. A portfolio with no rebalance conditions
+        is rebalanced only when triggered manually.'
       operationId: patch-v1-rebalancing-portfolios-portfolio_id
       requestBody:
         content:
           application/json:
             schema:
+              minProperties: 1
               properties:
                 cooldown_days:
                   description: Used to update portfolio cooldown days.
@@ -21365,8 +21621,8 @@ paths:
                 name:
                   description: Used to update portfolio name.
                   type: string
-                rebalancing_conditions:
-                  description: Used to update portfolio conditions.
+                rebalance_conditions:
+                  description: Conditions that replace the portfolio's current rebalance conditions. Omit this field to leave the current conditions unchanged. An empty array removes every condition.
                   items:
                     $ref: '#/components/schemas/RebalancingConditions'
                   type: array
@@ -21375,8 +21631,6 @@ paths:
                   items:
                     $ref: '#/components/schemas/PortfolioWeightRequest'
                   type: array
-              required:
-                - cooldown_days
               type: object
       responses:
         '200':
@@ -22399,6 +22653,9 @@ paths:
           name: direction
           required: false
           schema:
+            enum:
+              - asc
+              - desc
             type: string
         - description: The page size, used for paginating responses. Defaults to 1000, with a maximum of 10,000.
           in: query

@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
+import markets.alpaca.client.openapi.data.model.CryptoTakerSide;
 import java.io.Serializable;
 
 import com.google.gson.Gson;
@@ -78,7 +79,7 @@ public class CryptoTrade implements Serializable {
   public static final String SERIALIZED_NAME_TKS = "tks";
   @SerializedName(SERIALIZED_NAME_TKS)
   @javax.annotation.Nonnull
-  private String tks;
+  private CryptoTakerSide tks;
 
   public CryptoTrade() {
   }
@@ -159,21 +160,21 @@ public class CryptoTrade implements Serializable {
   }
 
 
-  public CryptoTrade tks(@javax.annotation.Nonnull String tks) {
+  public CryptoTrade tks(@javax.annotation.Nonnull CryptoTakerSide tks) {
     this.tks = tks;
     return this;
   }
 
   /**
-   * Taker side: B for buyer, S for seller 
+   * Get tks
    * @return tks
    */
   @javax.annotation.Nonnull
-  public String getTks() {
+  public CryptoTakerSide getTks() {
     return tks;
   }
 
-  public void setTks(@javax.annotation.Nonnull String tks) {
+  public void setTks(@javax.annotation.Nonnull CryptoTakerSide tks) {
     this.tks = tks;
   }
 
@@ -299,9 +300,8 @@ public class CryptoTrade implements Serializable {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("tks").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `tks` to be a primitive type in the JSON string but got `%s`", jsonObj.get("tks").toString()));
-      }
+      // validate the required field `tks`
+      CryptoTakerSide.validateJsonElement(jsonObj.get("tks"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

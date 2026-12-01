@@ -346,7 +346,7 @@ class IntegrationIT {
   @Test
   void dataApi_stockLatestBar_aapl_returnsBar() throws Exception {
     var api = new StockApi(dataClient);
-    var resp = api.stockLatestBarSingle("AAPL", null, null);
+    var resp = api.stockLatestBarSingle("AAPL", null, null, null);
 
     assertNotNull(resp, "response must not be null");
     assertNotNull(resp.getBar(), "bar must not be null");
@@ -362,7 +362,8 @@ class IntegrationIT {
     var end = OffsetDateTime.now().minusMinutes(20);
     var start = end.minusDays(5);
     var resp =
-        api.stockBarSingle("AAPL", "1Day", start, end, 5, null, null, null, null, null, Sort.ASC);
+        api.stockBarSingle(
+            "AAPL", "1Day", start, end, 5, null, null, null, null, null, null, Sort.ASC);
 
     assertNotNull(resp, "response must not be null");
     assertNotNull(resp.getBars(), "bars list must not be null");
@@ -373,7 +374,7 @@ class IntegrationIT {
   @Test
   void dataApi_stockLatestQuote_aapl_returnsQuote() throws Exception {
     var api = new StockApi(dataClient);
-    var resp = api.stockLatestQuoteSingle("AAPL", null, null);
+    var resp = api.stockLatestQuoteSingle("AAPL", null, null, null);
 
     assertNotNull(resp, "response must not be null");
     assertNotNull(resp.getQuote(), "quote must not be null");
