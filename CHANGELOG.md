@@ -24,6 +24,8 @@ remain covered regardless of an `.internal` package-name segment unless document
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-03
+
 ### Breaking
 
 Market Data:
