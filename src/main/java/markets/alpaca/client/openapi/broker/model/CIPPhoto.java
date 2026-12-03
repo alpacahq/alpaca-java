@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import markets.alpaca.client.openapi.broker.model.CIPResult;
 import java.io.Serializable;
 
 import com.google.gson.Gson;
@@ -62,7 +63,7 @@ public class CIPPhoto implements Serializable {
   public static final String SERIALIZED_NAME_FACE_COMPARISON = "face_comparison";
   @SerializedName(SERIALIZED_NAME_FACE_COMPARISON)
   @javax.annotation.Nullable
-  private String faceComparison;
+  private CIPResult faceComparison;
 
   public static final String SERIALIZED_NAME_FACE_COMPARISON_BREAKDOWN = "face_comparison_breakdown";
   @SerializedName(SERIALIZED_NAME_FACE_COMPARISON_BREAKDOWN)
@@ -77,7 +78,7 @@ public class CIPPhoto implements Serializable {
   public static final String SERIALIZED_NAME_IMAGE_INTEGRITY = "image_integrity";
   @SerializedName(SERIALIZED_NAME_IMAGE_INTEGRITY)
   @javax.annotation.Nullable
-  private String imageIntegrity;
+  private CIPResult imageIntegrity;
 
   public static final String SERIALIZED_NAME_IMAGE_INTEGRITY_BREAKDOWN = "image_integrity_breakdown";
   @SerializedName(SERIALIZED_NAME_IMAGE_INTEGRITY_BREAKDOWN)
@@ -87,7 +88,7 @@ public class CIPPhoto implements Serializable {
   public static final String SERIALIZED_NAME_RESULT = "result";
   @SerializedName(SERIALIZED_NAME_RESULT)
   @javax.annotation.Nullable
-  private String result;
+  private CIPResult result;
 
   /**
    * Overall status of the check. Either &#x60;complete&#x60; or &#x60;withdrawn&#x60;.
@@ -149,7 +150,7 @@ public class CIPPhoto implements Serializable {
   public static final String SERIALIZED_NAME_VISUAL_AUTHENTICITY = "visual_authenticity";
   @SerializedName(SERIALIZED_NAME_VISUAL_AUTHENTICITY)
   @javax.annotation.Nullable
-  private String visualAuthenticity;
+  private CIPResult visualAuthenticity;
 
   public static final String SERIALIZED_NAME_VISUAL_AUTHENTICITY_BREAKDOWN = "visual_authenticity_breakdown";
   @SerializedName(SERIALIZED_NAME_VISUAL_AUTHENTICITY_BREAKDOWN)
@@ -178,21 +179,21 @@ public class CIPPhoto implements Serializable {
   }
 
 
-  public CIPPhoto faceComparison(@javax.annotation.Nullable String faceComparison) {
+  public CIPPhoto faceComparison(@javax.annotation.Nullable CIPResult faceComparison) {
     this.faceComparison = faceComparison;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get faceComparison
    * @return faceComparison
    */
   @javax.annotation.Nullable
-  public String getFaceComparison() {
+  public CIPResult getFaceComparison() {
     return faceComparison;
   }
 
-  public void setFaceComparison(@javax.annotation.Nullable String faceComparison) {
+  public void setFaceComparison(@javax.annotation.Nullable CIPResult faceComparison) {
     this.faceComparison = faceComparison;
   }
 
@@ -235,21 +236,21 @@ public class CIPPhoto implements Serializable {
   }
 
 
-  public CIPPhoto imageIntegrity(@javax.annotation.Nullable String imageIntegrity) {
+  public CIPPhoto imageIntegrity(@javax.annotation.Nullable CIPResult imageIntegrity) {
     this.imageIntegrity = imageIntegrity;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get imageIntegrity
    * @return imageIntegrity
    */
   @javax.annotation.Nullable
-  public String getImageIntegrity() {
+  public CIPResult getImageIntegrity() {
     return imageIntegrity;
   }
 
-  public void setImageIntegrity(@javax.annotation.Nullable String imageIntegrity) {
+  public void setImageIntegrity(@javax.annotation.Nullable CIPResult imageIntegrity) {
     this.imageIntegrity = imageIntegrity;
   }
 
@@ -273,21 +274,21 @@ public class CIPPhoto implements Serializable {
   }
 
 
-  public CIPPhoto result(@javax.annotation.Nullable String result) {
+  public CIPPhoto result(@javax.annotation.Nullable CIPResult result) {
     this.result = result;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get result
    * @return result
    */
   @javax.annotation.Nullable
-  public String getResult() {
+  public CIPResult getResult() {
     return result;
   }
 
-  public void setResult(@javax.annotation.Nullable String result) {
+  public void setResult(@javax.annotation.Nullable CIPResult result) {
     this.result = result;
   }
 
@@ -311,21 +312,21 @@ public class CIPPhoto implements Serializable {
   }
 
 
-  public CIPPhoto visualAuthenticity(@javax.annotation.Nullable String visualAuthenticity) {
+  public CIPPhoto visualAuthenticity(@javax.annotation.Nullable CIPResult visualAuthenticity) {
     this.visualAuthenticity = visualAuthenticity;
     return this;
   }
 
   /**
-   * The result of the check. Either &#x60;clear&#x60; or &#x60;consider&#x60;.
+   * Get visualAuthenticity
    * @return visualAuthenticity
    */
   @javax.annotation.Nullable
-  public String getVisualAuthenticity() {
+  public CIPResult getVisualAuthenticity() {
     return visualAuthenticity;
   }
 
-  public void setVisualAuthenticity(@javax.annotation.Nullable String visualAuthenticity) {
+  public void setVisualAuthenticity(@javax.annotation.Nullable CIPResult visualAuthenticity) {
     this.visualAuthenticity = visualAuthenticity;
   }
 
@@ -483,8 +484,9 @@ public class CIPPhoto implements Serializable {
       if ((jsonObj.get("created_at") != null && !jsonObj.get("created_at").isJsonNull()) && !jsonObj.get("created_at").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `created_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("created_at").toString()));
       }
-      if ((jsonObj.get("face_comparison") != null && !jsonObj.get("face_comparison").isJsonNull()) && !jsonObj.get("face_comparison").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `face_comparison` to be a primitive type in the JSON string but got `%s`", jsonObj.get("face_comparison").toString()));
+      // validate the optional field `face_comparison`
+      if (jsonObj.get("face_comparison") != null && !jsonObj.get("face_comparison").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("face_comparison"));
       }
       if ((jsonObj.get("face_comparison_breakdown") != null && !jsonObj.get("face_comparison_breakdown").isJsonNull()) && !jsonObj.get("face_comparison_breakdown").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `face_comparison_breakdown` to be a primitive type in the JSON string but got `%s`", jsonObj.get("face_comparison_breakdown").toString()));
@@ -492,14 +494,16 @@ public class CIPPhoto implements Serializable {
       if (!jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
       }
-      if ((jsonObj.get("image_integrity") != null && !jsonObj.get("image_integrity").isJsonNull()) && !jsonObj.get("image_integrity").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `image_integrity` to be a primitive type in the JSON string but got `%s`", jsonObj.get("image_integrity").toString()));
+      // validate the optional field `image_integrity`
+      if (jsonObj.get("image_integrity") != null && !jsonObj.get("image_integrity").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("image_integrity"));
       }
       if ((jsonObj.get("image_integrity_breakdown") != null && !jsonObj.get("image_integrity_breakdown").isJsonNull()) && !jsonObj.get("image_integrity_breakdown").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `image_integrity_breakdown` to be a primitive type in the JSON string but got `%s`", jsonObj.get("image_integrity_breakdown").toString()));
       }
-      if ((jsonObj.get("result") != null && !jsonObj.get("result").isJsonNull()) && !jsonObj.get("result").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `result` to be a primitive type in the JSON string but got `%s`", jsonObj.get("result").toString()));
+      // validate the optional field `result`
+      if (jsonObj.get("result") != null && !jsonObj.get("result").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("result"));
       }
       if ((jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) && !jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
@@ -508,8 +512,9 @@ public class CIPPhoto implements Serializable {
       if (jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) {
         StatusEnum.validateJsonElement(jsonObj.get("status"));
       }
-      if ((jsonObj.get("visual_authenticity") != null && !jsonObj.get("visual_authenticity").isJsonNull()) && !jsonObj.get("visual_authenticity").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `visual_authenticity` to be a primitive type in the JSON string but got `%s`", jsonObj.get("visual_authenticity").toString()));
+      // validate the optional field `visual_authenticity`
+      if (jsonObj.get("visual_authenticity") != null && !jsonObj.get("visual_authenticity").isJsonNull()) {
+        CIPResult.validateJsonElement(jsonObj.get("visual_authenticity"));
       }
       if ((jsonObj.get("visual_authenticity_breakdown") != null && !jsonObj.get("visual_authenticity_breakdown").isJsonNull()) && !jsonObj.get("visual_authenticity_breakdown").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `visual_authenticity_breakdown` to be a primitive type in the JSON string but got `%s`", jsonObj.get("visual_authenticity_breakdown").toString()));

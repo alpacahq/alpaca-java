@@ -249,7 +249,7 @@ public class AccountConfigurations implements Serializable {
   }
 
   /**
-   * Can be \&quot;1\&quot; or \&quot;2\&quot;
+   * Decimal string. Public requests accept \&quot;1\&quot;, \&quot;2\&quot;, or \&quot;4\&quot;. Responses can also return other values set by Alpaca.
    * @return maxMarginMultiplier
    */
   @javax.annotation.Nullable

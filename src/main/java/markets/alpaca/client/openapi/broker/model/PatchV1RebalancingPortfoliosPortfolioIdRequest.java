@@ -60,7 +60,7 @@ public class PatchV1RebalancingPortfoliosPortfolioIdRequest implements Serializa
 
   public static final String SERIALIZED_NAME_COOLDOWN_DAYS = "cooldown_days";
   @SerializedName(SERIALIZED_NAME_COOLDOWN_DAYS)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Integer cooldownDays;
 
   public static final String SERIALIZED_NAME_DESCRIPTION = "description";
@@ -73,10 +73,10 @@ public class PatchV1RebalancingPortfoliosPortfolioIdRequest implements Serializa
   @javax.annotation.Nullable
   private String name;
 
-  public static final String SERIALIZED_NAME_REBALANCING_CONDITIONS = "rebalancing_conditions";
-  @SerializedName(SERIALIZED_NAME_REBALANCING_CONDITIONS)
+  public static final String SERIALIZED_NAME_REBALANCE_CONDITIONS = "rebalance_conditions";
+  @SerializedName(SERIALIZED_NAME_REBALANCE_CONDITIONS)
   @javax.annotation.Nullable
-  private List<RebalancingConditions> rebalancingConditions = new ArrayList<>();
+  private List<RebalancingConditions> rebalanceConditions = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_WEIGHTS = "weights";
   @SerializedName(SERIALIZED_NAME_WEIGHTS)
@@ -86,7 +86,7 @@ public class PatchV1RebalancingPortfoliosPortfolioIdRequest implements Serializa
   public PatchV1RebalancingPortfoliosPortfolioIdRequest() {
   }
 
-  public PatchV1RebalancingPortfoliosPortfolioIdRequest cooldownDays(@javax.annotation.Nonnull Integer cooldownDays) {
+  public PatchV1RebalancingPortfoliosPortfolioIdRequest cooldownDays(@javax.annotation.Nullable Integer cooldownDays) {
     this.cooldownDays = cooldownDays;
     return this;
   }
@@ -95,12 +95,12 @@ public class PatchV1RebalancingPortfoliosPortfolioIdRequest implements Serializa
    * Used to update portfolio cooldown days.
    * @return cooldownDays
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Integer getCooldownDays() {
     return cooldownDays;
   }
 
-  public void setCooldownDays(@javax.annotation.Nonnull Integer cooldownDays) {
+  public void setCooldownDays(@javax.annotation.Nullable Integer cooldownDays) {
     this.cooldownDays = cooldownDays;
   }
 
@@ -143,30 +143,30 @@ public class PatchV1RebalancingPortfoliosPortfolioIdRequest implements Serializa
   }
 
 
-  public PatchV1RebalancingPortfoliosPortfolioIdRequest rebalancingConditions(@javax.annotation.Nullable List<RebalancingConditions> rebalancingConditions) {
-    this.rebalancingConditions = rebalancingConditions;
+  public PatchV1RebalancingPortfoliosPortfolioIdRequest rebalanceConditions(@javax.annotation.Nullable List<RebalancingConditions> rebalanceConditions) {
+    this.rebalanceConditions = rebalanceConditions;
     return this;
   }
 
-  public PatchV1RebalancingPortfoliosPortfolioIdRequest addRebalancingConditionsItem(RebalancingConditions rebalancingConditionsItem) {
-    if (this.rebalancingConditions == null) {
-      this.rebalancingConditions = new ArrayList<>();
+  public PatchV1RebalancingPortfoliosPortfolioIdRequest addRebalanceConditionsItem(RebalancingConditions rebalanceConditionsItem) {
+    if (this.rebalanceConditions == null) {
+      this.rebalanceConditions = new ArrayList<>();
     }
-    this.rebalancingConditions.add(rebalancingConditionsItem);
+    this.rebalanceConditions.add(rebalanceConditionsItem);
     return this;
   }
 
   /**
-   * Used to update portfolio conditions.
-   * @return rebalancingConditions
+   * Conditions that replace the portfolio&#39;s current rebalance conditions. Omit this field to leave the current conditions unchanged. An empty array removes every condition.
+   * @return rebalanceConditions
    */
   @javax.annotation.Nullable
-  public List<RebalancingConditions> getRebalancingConditions() {
-    return rebalancingConditions;
+  public List<RebalancingConditions> getRebalanceConditions() {
+    return rebalanceConditions;
   }
 
-  public void setRebalancingConditions(@javax.annotation.Nullable List<RebalancingConditions> rebalancingConditions) {
-    this.rebalancingConditions = rebalancingConditions;
+  public void setRebalanceConditions(@javax.annotation.Nullable List<RebalancingConditions> rebalanceConditions) {
+    this.rebalanceConditions = rebalanceConditions;
   }
 
 
@@ -254,14 +254,14 @@ public class PatchV1RebalancingPortfoliosPortfolioIdRequest implements Serializa
     return Objects.equals(this.cooldownDays, patchV1RebalancingPortfoliosPortfolioIdRequest.cooldownDays) &&
         Objects.equals(this.description, patchV1RebalancingPortfoliosPortfolioIdRequest.description) &&
         Objects.equals(this.name, patchV1RebalancingPortfoliosPortfolioIdRequest.name) &&
-        Objects.equals(this.rebalancingConditions, patchV1RebalancingPortfoliosPortfolioIdRequest.rebalancingConditions) &&
+        Objects.equals(this.rebalanceConditions, patchV1RebalancingPortfoliosPortfolioIdRequest.rebalanceConditions) &&
         Objects.equals(this.weights, patchV1RebalancingPortfoliosPortfolioIdRequest.weights)&&
         Objects.equals(this.additionalProperties, patchV1RebalancingPortfoliosPortfolioIdRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cooldownDays, description, name, rebalancingConditions, weights, additionalProperties);
+    return Objects.hash(cooldownDays, description, name, rebalanceConditions, weights, additionalProperties);
   }
 
   @Override
@@ -271,7 +271,7 @@ public class PatchV1RebalancingPortfoliosPortfolioIdRequest implements Serializa
     sb.append("    cooldownDays: ").append(toIndentedString(cooldownDays)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    rebalancingConditions: ").append(toIndentedString(rebalancingConditions)).append("\n");
+    sb.append("    rebalanceConditions: ").append(toIndentedString(rebalanceConditions)).append("\n");
     sb.append("    weights: ").append(toIndentedString(weights)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -292,10 +292,10 @@ public class PatchV1RebalancingPortfoliosPortfolioIdRequest implements Serializa
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cooldown_days", "description", "name", "rebalancing_conditions", "weights"));
+    openapiFields = new HashSet<String>(Arrays.asList("cooldown_days", "description", "name", "rebalance_conditions", "weights"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("cooldown_days"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -310,13 +310,6 @@ public class PatchV1RebalancingPortfoliosPortfolioIdRequest implements Serializa
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in PatchV1RebalancingPortfoliosPortfolioIdRequest is not found in the empty JSON string", PatchV1RebalancingPortfoliosPortfolioIdRequest.openapiRequiredFields.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : PatchV1RebalancingPortfoliosPortfolioIdRequest.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("description") != null && !jsonObj.get("description").isJsonNull()) && !jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
@@ -324,17 +317,17 @@ public class PatchV1RebalancingPortfoliosPortfolioIdRequest implements Serializa
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
-      if (jsonObj.get("rebalancing_conditions") != null && !jsonObj.get("rebalancing_conditions").isJsonNull()) {
-        JsonArray jsonArrayrebalancingConditions = jsonObj.getAsJsonArray("rebalancing_conditions");
-        if (jsonArrayrebalancingConditions != null) {
+      if (jsonObj.get("rebalance_conditions") != null && !jsonObj.get("rebalance_conditions").isJsonNull()) {
+        JsonArray jsonArrayrebalanceConditions = jsonObj.getAsJsonArray("rebalance_conditions");
+        if (jsonArrayrebalanceConditions != null) {
           // ensure the json data is an array
-          if (!jsonObj.get("rebalancing_conditions").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rebalancing_conditions` to be an array in the JSON string but got `%s`", jsonObj.get("rebalancing_conditions").toString()));
+          if (!jsonObj.get("rebalance_conditions").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rebalance_conditions` to be an array in the JSON string but got `%s`", jsonObj.get("rebalance_conditions").toString()));
           }
 
-          // validate the optional field `rebalancing_conditions` (array)
-          for (int i = 0; i < jsonArrayrebalancingConditions.size(); i++) {
-            RebalancingConditions.validateJsonElement(jsonArrayrebalancingConditions.get(i));
+          // validate the optional field `rebalance_conditions` (array)
+          for (int i = 0; i < jsonArrayrebalanceConditions.size(); i++) {
+            RebalancingConditions.validateJsonElement(jsonArrayrebalanceConditions.get(i));
           };
         }
       }

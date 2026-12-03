@@ -99,13 +99,13 @@ import markets.alpaca.client.openapi.data.model.StockLatestFeed;
 
 var stock = new StockApi(client.newDataClient());
 
-var latestBar = stock.stockLatestBarSingle("AAPL", null, null);
+var latestBar = stock.stockLatestBarSingle("AAPL", null, null, null);
 System.out.println(latestBar.getBar());
 
-var latestQuote = stock.stockLatestQuoteSingle("AAPL", null, null);
+var latestQuote = stock.stockLatestQuoteSingle("AAPL", null, null, null);
 System.out.println(latestQuote.getQuote());
 
-var latestQuotes = stock.stockLatestQuotes("SPY,GLD,TLT", StockLatestFeed.IEX, null);
+var latestQuotes = stock.stockLatestQuotes("SPY,GLD,TLT", StockLatestFeed.IEX, null, null);
 var gldAsk = latestQuotes.getQuotes().get("GLD").getAp();
 ```
 
@@ -123,6 +123,7 @@ var bars = stock.stockBarSingle(
     OffsetDateTime.now().minusDays(30),
     OffsetDateTime.now().minusMinutes(5),
     30,
+    null,
     null,
     null,
     null,

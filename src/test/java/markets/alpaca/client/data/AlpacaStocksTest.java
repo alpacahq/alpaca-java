@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import markets.alpaca.client.openapi.data.api.StockApi;
 import markets.alpaca.client.openapi.data.http.ApiException;
 import markets.alpaca.client.openapi.data.http.ApiResponse;
@@ -32,6 +33,7 @@ class AlpacaStocksTest {
     generated.tradesResponse = expected;
     var start = OffsetDateTime.parse("2026-06-19T10:15:30Z");
     var end = OffsetDateTime.parse("2026-06-19T16:00:00Z");
+    var endUserId = UUID.fromString("6f1c3a52-8d4e-4b7a-9c21-3e8f0d4b6a17");
 
     var actual =
         stocks.trades(
@@ -42,6 +44,7 @@ class AlpacaStocksTest {
                 .limit(100)
                 .asof("2026-06-19")
                 .feed(StockHistoricalFeed.IEX)
+                .endUserId(endUserId)
                 .currency("USD")
                 .pageToken("next-page")
                 .sort(Sort.ASC)
@@ -55,6 +58,7 @@ class AlpacaStocksTest {
     assertEquals(100, generated.limit);
     assertEquals("2026-06-19", generated.asof);
     assertEquals(StockHistoricalFeed.IEX, generated.feed);
+    assertEquals(endUserId, generated.endUserId);
     assertEquals("USD", generated.currency);
     assertEquals("next-page", generated.pageToken);
     assertEquals(Sort.ASC, generated.sort);
@@ -144,6 +148,7 @@ class AlpacaStocksTest {
     private Integer limit;
     private String asof;
     private StockHistoricalFeed feed;
+    private UUID endUserId;
     private String currency;
     private String pageToken;
     private Sort sort;
@@ -156,11 +161,12 @@ class AlpacaStocksTest {
         Integer limit,
         String asof,
         StockHistoricalFeed feed,
+        UUID endUserId,
         String currency,
         String pageToken,
         Sort sort)
         throws ApiException {
-      capture(null, symbols, start, end, limit, asof, feed, currency, pageToken, sort);
+      capture(null, symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort);
       return tradesResponse;
     }
 
@@ -172,11 +178,12 @@ class AlpacaStocksTest {
         Integer limit,
         String asof,
         StockHistoricalFeed feed,
+        UUID endUserId,
         String currency,
         String pageToken,
         Sort sort)
         throws ApiException {
-      capture(null, symbols, start, end, limit, asof, feed, currency, pageToken, sort);
+      capture(null, symbols, start, end, limit, asof, feed, endUserId, currency, pageToken, sort);
       return tradesHttpResponse;
     }
 
@@ -188,11 +195,12 @@ class AlpacaStocksTest {
         Integer limit,
         String asof,
         StockHistoricalFeed feed,
+        UUID endUserId,
         String currency,
         String pageToken,
         Sort sort)
         throws ApiException {
-      capture(symbol, null, start, end, limit, asof, feed, currency, pageToken, sort);
+      capture(symbol, null, start, end, limit, asof, feed, endUserId, currency, pageToken, sort);
       return singleTradesResponse;
     }
 
@@ -204,11 +212,12 @@ class AlpacaStocksTest {
         Integer limit,
         String asof,
         StockHistoricalFeed feed,
+        UUID endUserId,
         String currency,
         String pageToken,
         Sort sort)
         throws ApiException {
-      capture(symbol, null, start, end, limit, asof, feed, currency, pageToken, sort);
+      capture(symbol, null, start, end, limit, asof, feed, endUserId, currency, pageToken, sort);
       return singleTradesHttpResponse;
     }
 
@@ -220,6 +229,7 @@ class AlpacaStocksTest {
         Integer limit,
         String asof,
         StockHistoricalFeed feed,
+        UUID endUserId,
         String currency,
         String pageToken,
         Sort sort) {
@@ -230,6 +240,7 @@ class AlpacaStocksTest {
       this.limit = limit;
       this.asof = asof;
       this.feed = feed;
+      this.endUserId = endUserId;
       this.currency = currency;
       this.pageToken = pageToken;
       this.sort = sort;

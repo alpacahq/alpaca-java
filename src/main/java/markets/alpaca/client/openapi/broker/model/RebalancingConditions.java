@@ -64,15 +64,129 @@ public class RebalancingConditions implements Serializable {
   @javax.annotation.Nullable
   private String percent;
 
+  /**
+   * For type &#x3D; drift_band: absolute or relative. For type &#x3D; calendar: weekly,monthly, quarterly or annually. For type &#x3D; on_portfolio_update: there is no subtype
+   */
+  @JsonAdapter(SubTypeEnum.Adapter.class)
+  public enum SubTypeEnum implements Serializable {
+    ABSOLUTE("absolute"),
+    
+    RELATIVE("relative"),
+    
+    WEEKLY("weekly"),
+    
+    MONTHLY("monthly"),
+    
+    QUARTERLY("quarterly"),
+    
+    ANNUALLY("annually");
+
+    private String value;
+
+    SubTypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static SubTypeEnum fromValue(String value) {
+      for (SubTypeEnum b : SubTypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<SubTypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final SubTypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public SubTypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return SubTypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      SubTypeEnum.fromValue(value);
+    }
+  }
+
   public static final String SERIALIZED_NAME_SUB_TYPE = "sub_type";
   @SerializedName(SERIALIZED_NAME_SUB_TYPE)
   @javax.annotation.Nullable
-  private String subType;
+  private SubTypeEnum subType;
+
+  /**
+   * Possible values of drift_band, calendar or on_portfolio_update
+   */
+  @JsonAdapter(TypeEnum.Adapter.class)
+  public enum TypeEnum implements Serializable {
+    DRIFT_BAND("drift_band"),
+    
+    CALENDAR("calendar"),
+    
+    ON_PORTFOLIO_UPDATE("on_portfolio_update");
+
+    private String value;
+
+    TypeEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static TypeEnum fromValue(String value) {
+      for (TypeEnum b : TypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<TypeEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final TypeEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public TypeEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return TypeEnum.fromValue(value);
+      }
+    }
+
+    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      String value = jsonElement.getAsString();
+      TypeEnum.fromValue(value);
+    }
+  }
 
   public static final String SERIALIZED_NAME_TYPE = "type";
   @SerializedName(SERIALIZED_NAME_TYPE)
   @javax.annotation.Nullable
-  private String type;
+  private TypeEnum type;
 
   public RebalancingConditions() {
   }
@@ -115,7 +229,7 @@ public class RebalancingConditions implements Serializable {
   }
 
 
-  public RebalancingConditions subType(@javax.annotation.Nullable String subType) {
+  public RebalancingConditions subType(@javax.annotation.Nullable SubTypeEnum subType) {
     this.subType = subType;
     return this;
   }
@@ -125,16 +239,16 @@ public class RebalancingConditions implements Serializable {
    * @return subType
    */
   @javax.annotation.Nullable
-  public String getSubType() {
+  public SubTypeEnum getSubType() {
     return subType;
   }
 
-  public void setSubType(@javax.annotation.Nullable String subType) {
+  public void setSubType(@javax.annotation.Nullable SubTypeEnum subType) {
     this.subType = subType;
   }
 
 
-  public RebalancingConditions type(@javax.annotation.Nullable String type) {
+  public RebalancingConditions type(@javax.annotation.Nullable TypeEnum type) {
     this.type = type;
     return this;
   }
@@ -144,11 +258,11 @@ public class RebalancingConditions implements Serializable {
    * @return type
    */
   @javax.annotation.Nullable
-  public String getType() {
+  public TypeEnum getType() {
     return type;
   }
 
-  public void setType(@javax.annotation.Nullable String type) {
+  public void setType(@javax.annotation.Nullable TypeEnum type) {
     this.type = type;
   }
 
@@ -274,8 +388,16 @@ public class RebalancingConditions implements Serializable {
       if ((jsonObj.get("sub_type") != null && !jsonObj.get("sub_type").isJsonNull()) && !jsonObj.get("sub_type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sub_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sub_type").toString()));
       }
+      // validate the optional field `sub_type`
+      if (jsonObj.get("sub_type") != null && !jsonObj.get("sub_type").isJsonNull()) {
+        SubTypeEnum.validateJsonElement(jsonObj.get("sub_type"));
+      }
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+      }
+      // validate the optional field `type`
+      if (jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) {
+        TypeEnum.validateJsonElement(jsonObj.get("type"));
       }
   }
 

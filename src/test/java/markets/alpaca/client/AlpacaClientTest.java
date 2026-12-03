@@ -7,6 +7,7 @@ import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.Executor;
 import markets.alpaca.client.broker.sse.BrokerEventsSseClient;
 import markets.alpaca.client.data.AlpacaStocks;
@@ -460,6 +461,7 @@ class AlpacaClientTest {
         Integer limit,
         String asof,
         StockHistoricalFeed feed,
+        UUID endUserId,
         String currency,
         String pageToken,
         Sort sort)
@@ -476,6 +478,7 @@ class AlpacaClientTest {
             Integer limit,
             String asof,
             StockHistoricalFeed feed,
+            UUID endUserId,
             String currency,
             String pageToken,
             Sort sort)
@@ -491,6 +494,7 @@ class AlpacaClientTest {
         Integer limit,
         String asof,
         StockHistoricalFeed feed,
+        UUID endUserId,
         String currency,
         String pageToken,
         Sort sort)
@@ -507,6 +511,7 @@ class AlpacaClientTest {
             Integer limit,
             String asof,
             StockHistoricalFeed feed,
+            UUID endUserId,
             String currency,
             String pageToken,
             Sort sort)

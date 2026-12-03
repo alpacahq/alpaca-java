@@ -198,6 +198,7 @@ credentials visibly separate.
 
 ```java
 import java.math.BigDecimal;
+import java.util.UUID;
 import markets.alpaca.client.openapi.broker.api.FundingApi;
 import markets.alpaca.client.openapi.broker.model.CreateACHRelationshipRequest;
 import markets.alpaca.client.openapi.broker.model.CreateTransferRequest;
@@ -223,7 +224,7 @@ var transfer = new CreateTransferRequest()
     .relationshipId(relationship.getId())
     .amount(new BigDecimal("10.00"));
 
-funding.createTransferForAccount(accountId, transfer);
+funding.createTransferForAccount(accountId, transfer, UUID.randomUUID().toString());
 ```
 
 ## Journals

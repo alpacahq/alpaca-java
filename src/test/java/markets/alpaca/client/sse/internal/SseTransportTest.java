@@ -2749,25 +2749,35 @@ class SseTransportTest {
   void establishedElapsedBudgetSpansReconnectsUntilAnEventIsDelivered() throws Exception {
     server.enqueue(new MockResponse().setHeader("Content-Type", "text/event-stream").setBody(""));
     server.enqueue(new MockResponse().setHeader("Content-Type", "text/event-stream").setBody(""));
+    // A controlled clock keeps the budget decision independent of scheduler and timer jitter. The
+    // real elapsed-time deadline is far larger than the test runtime and never fires.
+    var nanoTime = new AtomicLong(1);
     var options =
         AlpacaSseOptions.builder()
             .reconnectPolicy(
                 AlpacaSseReconnectPolicy.builder()
-                    .maxElapsedTime(Duration.ofMillis(150))
-                    .initialBackoff(Duration.ofMillis(80))
-                    .maxBackoff(Duration.ofMillis(80))
+                    .maxElapsedTime(Duration.ofSeconds(10))
+                    .initialBackoff(Duration.ofMillis(1))
+                    .maxBackoff(Duration.ofMillis(1))
                     .jitterRatio(0)
                     .build())
             .build();
 
     var subscription =
-        SseTransport.open(
+        SseTransport.openForTesting(
             httpClient,
             new Request.Builder().url(server.url("/events")).build(),
             options,
             false,
             data -> data,
-            new AlpacaSseListener<>() {});
+            new AlpacaSseListener<>() {
+              @Override
+              public void onReconnected() {
+                // The reconnect delivered no event, so the same cycle's budget keeps running.
+                nanoTime.addAndGet(Duration.ofSeconds(10).toNanos());
+              }
+            },
+            nanoTime::get);
 
     subscription.opened().get(1, TimeUnit.SECONDS);
     assertThrows(

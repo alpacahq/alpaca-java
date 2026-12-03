@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import markets.alpaca.client.openapi.broker.model.PortfolioWeights;
+import markets.alpaca.client.openapi.broker.model.RebalancingConditionsResponse;
 import java.io.Serializable;
 
 import com.google.gson.Gson;
@@ -82,10 +83,10 @@ public class Portfolio implements Serializable {
   @javax.annotation.Nullable
   private String name;
 
-  public static final String SERIALIZED_NAME_REBALANCING_CONDITIONS = "rebalancing_conditions";
-  @SerializedName(SERIALIZED_NAME_REBALANCING_CONDITIONS)
-  @javax.annotation.Nullable
-  private String rebalancingConditions;
+  public static final String SERIALIZED_NAME_REBALANCE_CONDITIONS = "rebalance_conditions";
+  @SerializedName(SERIALIZED_NAME_REBALANCE_CONDITIONS)
+  @javax.annotation.Nonnull
+  private List<RebalancingConditionsResponse> rebalanceConditions = new ArrayList<>();
 
   /**
    * Current status of portfolio
@@ -254,22 +255,30 @@ public class Portfolio implements Serializable {
   }
 
 
-  public Portfolio rebalancingConditions(@javax.annotation.Nullable String rebalancingConditions) {
-    this.rebalancingConditions = rebalancingConditions;
+  public Portfolio rebalanceConditions(@javax.annotation.Nonnull List<RebalancingConditionsResponse> rebalanceConditions) {
+    this.rebalanceConditions = rebalanceConditions;
+    return this;
+  }
+
+  public Portfolio addRebalanceConditionsItem(RebalancingConditionsResponse rebalanceConditionsItem) {
+    if (this.rebalanceConditions == null) {
+      this.rebalanceConditions = new ArrayList<>();
+    }
+    this.rebalanceConditions.add(rebalanceConditionsItem);
     return this;
   }
 
   /**
-   * Rebalancing conditions for portfolio
-   * @return rebalancingConditions
+   * Conditions that trigger automatic rebalancing. Always returned as an array; an empty array means the portfolio has no conditions.
+   * @return rebalanceConditions
    */
-  @javax.annotation.Nullable
-  public String getRebalancingConditions() {
-    return rebalancingConditions;
+  @javax.annotation.Nonnull
+  public List<RebalancingConditionsResponse> getRebalanceConditions() {
+    return rebalanceConditions;
   }
 
-  public void setRebalancingConditions(@javax.annotation.Nullable String rebalancingConditions) {
-    this.rebalancingConditions = rebalancingConditions;
+  public void setRebalanceConditions(@javax.annotation.Nonnull List<RebalancingConditionsResponse> rebalanceConditions) {
+    this.rebalanceConditions = rebalanceConditions;
   }
 
 
@@ -397,7 +406,7 @@ public class Portfolio implements Serializable {
         Objects.equals(this.description, portfolio.description) &&
         Objects.equals(this.id, portfolio.id) &&
         Objects.equals(this.name, portfolio.name) &&
-        Objects.equals(this.rebalancingConditions, portfolio.rebalancingConditions) &&
+        Objects.equals(this.rebalanceConditions, portfolio.rebalanceConditions) &&
         Objects.equals(this.status, portfolio.status) &&
         Objects.equals(this.updatedAt, portfolio.updatedAt) &&
         Objects.equals(this.weights, portfolio.weights)&&
@@ -406,7 +415,7 @@ public class Portfolio implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cooldownDays, createdAt, description, id, name, rebalancingConditions, status, updatedAt, weights, additionalProperties);
+    return Objects.hash(cooldownDays, createdAt, description, id, name, rebalanceConditions, status, updatedAt, weights, additionalProperties);
   }
 
   @Override
@@ -418,7 +427,7 @@ public class Portfolio implements Serializable {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    rebalancingConditions: ").append(toIndentedString(rebalancingConditions)).append("\n");
+    sb.append("    rebalanceConditions: ").append(toIndentedString(rebalanceConditions)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    weights: ").append(toIndentedString(weights)).append("\n");
@@ -441,10 +450,10 @@ public class Portfolio implements Serializable {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cooldown_days", "created_at", "description", "id", "name", "rebalancing_conditions", "status", "updated_at", "weights"));
+    openapiFields = new HashSet<String>(Arrays.asList("cooldown_days", "created_at", "description", "id", "name", "rebalance_conditions", "status", "updated_at", "weights"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("cooldown_days"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("cooldown_days", "rebalance_conditions"));
   }
 
   /**
@@ -479,8 +488,15 @@ public class Portfolio implements Serializable {
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
-      if ((jsonObj.get("rebalancing_conditions") != null && !jsonObj.get("rebalancing_conditions").isJsonNull()) && !jsonObj.get("rebalancing_conditions").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rebalancing_conditions` to be a primitive type in the JSON string but got `%s`", jsonObj.get("rebalancing_conditions").toString()));
+      if (jsonObj.get("rebalance_conditions") != null) {
+        if (!jsonObj.get("rebalance_conditions").isJsonArray()) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rebalance_conditions` to be an array in the JSON string but got `%s`", jsonObj.get("rebalance_conditions").toString()));
+        }
+        JsonArray jsonArrayrebalanceConditions = jsonObj.getAsJsonArray("rebalance_conditions");
+        // validate the required field `rebalance_conditions` (array)
+        for (int i = 0; i < jsonArrayrebalanceConditions.size(); i++) {
+          RebalancingConditionsResponse.validateJsonElement(jsonArrayrebalanceConditions.get(i));
+        }
       }
       if ((jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) && !jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));

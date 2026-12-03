@@ -167,7 +167,7 @@ public final class BrokerApiExample {
             .relationshipId(relationship.getId())
             .amount(new BigDecimal("10.00"));
 
-    var deposit = funding.createTransferForAccount(accountId, transfer);
+    var deposit = funding.createTransferForAccount(accountId, transfer, null);
     System.out.printf("created transfer=%s status=%s%n", deposit.getId(), deposit.getStatus());
   }
 

@@ -39,8 +39,8 @@ public final class AlpacaStocks {
   /**
    * Returns historical stock trades for one or more symbols.
    *
-   * <p>Use {@link StockTradesRequest#builder()} to set symbols, time range, feed, currency,
-   * pagination token, and sort order without depending on generated parameter ordering.
+   * <p>Use {@link StockTradesRequest#builder()} to set symbols, time range, feed, end user id,
+   * currency, pagination token, and sort order without depending on generated parameter ordering.
    */
   public StockTradesResp trades(StockTradesRequest request) throws ApiException {
     Objects.requireNonNull(request, "request must not be null");
@@ -51,6 +51,7 @@ public final class AlpacaStocks {
         request.limit(),
         request.asof(),
         request.feed(),
+        request.endUserId(),
         request.currency(),
         request.pageToken(),
         request.sort());
@@ -71,6 +72,7 @@ public final class AlpacaStocks {
         request.limit(),
         request.asof(),
         request.feed(),
+        request.endUserId(),
         request.currency(),
         request.pageToken(),
         request.sort());
@@ -91,6 +93,7 @@ public final class AlpacaStocks {
         request.limit(),
         request.asof(),
         request.feed(),
+        request.endUserId(),
         request.currency(),
         request.pageToken(),
         request.sort());
@@ -107,6 +110,7 @@ public final class AlpacaStocks {
         request.limit(),
         request.asof(),
         request.feed(),
+        request.endUserId(),
         request.currency(),
         request.pageToken(),
         request.sort());
