@@ -24,11 +24,85 @@ remain covered regardless of an `.internal` package-name segment unless document
 
 ## [Unreleased]
 
+### Breaking
+
+Market Data:
+
+- `StockApi` methods take a new optional `UUID endUserId` argument, sent as the `End-User-Id`
+  header. Broker partners use it to report usage per end user. Existing calls need the extra
+  argument; pass `null` to keep the previous behavior.
+- `StockTradesRequest` gained an `endUserId` component. Code that calls its canonical constructor
+  must be updated. The builder is unaffected.
+- `CryptoTrade` and `StockTrade` take `CryptoTakerSide` and `StockTradeUpdate` enums instead of
+  `String` for `tks` and `u`.
+
+Trading:
+
+- `ClockApi` is removed. Use `CalendarApi` for `clock` and `legacyClock`.
+- `AccountConfigurations.tradeConfirmEmail` and `TradingActivities.side` are enums instead of
+  `String`.
+
+Broker:
+
+- `createTransferForAccount` on `AccountsApi` and `FundingApi` takes a third argument,
+  `idempotencyKey` (`String`). Pass a unique UUID per transfer so retries don't create duplicates,
+  or `null` to omit it. This applies to the `Async`, `Call`, and `WithHttpInfo` variants too.
+- `FPSLInterest` (`customer`, `partner`) and `FPSLLoan` (`collateral`, `marketValue`) use
+  `BigDecimal` instead of `Double`.
+- `Portfolio.rebalancingConditions` is renamed to `rebalanceConditions` and is now a
+  `List<RebalancingConditionsResponse>`. The portfolio update request is renamed the same way.
+- Several `String` fields are now enums. Code that passes strings or compares them with `equals`
+  must be updated:
+  - CIP check results and statuses on `CIPDocument`, `CIPIdentity`, `CIPPhoto`, and `CIPWatchlist`
+  - `AccountExtended.custodialAccountType`
+  - `AccountCashInterestProgram.status` and `AccountFPSLItem.status`
+  - `CreateTransferRequest.feePaymentMethod`
+  - `KYCResults.summary`
+  - `OwnerDocumentUploadRequest.mimeType`
+  - `PatchV1AccountsAccountIdOnfidoSdkRequest.outcome`
+  - `RebalancingConditions.type` and `subType`
+  - `SkippedOrder.side`
+- JSON validation now requires `account_id`, `created_at`, `id`, `portfolio_id`, and `trade_marker`
+  on `PortfolioSubscription`, `interest` on `FPSLAnalyticsLoansResponse`, and
+  `rebalance_conditions` on `Portfolio`.
+
+### Added
+
+Market Data:
+
+- Generated `StockV3Api` for the v3 stock endpoints: bars, quotes, trades, snapshots, and their
+  latest-value variants.
+- `StockV3HistoricalFeed` and `StockV3LatestFeed` gain `euroctp`, `xetr`, `xhkg`, `xlon`, and
+  `xsau`.
+
+Broker:
+
+- `FundingApi.createIncomingWire` simulates an incoming wire (`POST /v1/testing/incoming_wires`).
+- `TradeMarker` (`discretionary`, `unsolicited`), exposed as `PortfolioSubscription.tradeMarker`.
+- `Identification` model and `Identity.identifications`.
+- `TradeUpdateEventV2Leg.commission`.
+- `RebalancingConditionsResponse` model, returned by `Portfolio.getRebalanceConditions()`.
+- `TokenizationRequest` accepts `account` and `issuerAccount` again. Both are `@Deprecated`; use
+  `clientAccountId` and `clientExternalAccountId`. `TokenizationMintCallback` and
+  `TokenizationRedeemRequest` accept `clientId` again.
+- New enum values, including six `AgreementType` values and new `TaxIdType` values.
+- `TokenizationIssuer` `bitget` and `robinhood`, on Broker and Trading.
+
+Trading:
+
+- `OrderStatus.PENDING_REVIEW` (`pending_review`).
+- `AccountConfigurations` trade-confirm-email options `all` and `none`.
+
+### Changed
+
+- Generated nested enums implement `Serializable`.
+- Updated `commons-lang3` to 3.22.0.
+
 ## [0.2.0] - 2026-11-10
 
 ### Breaking
 
-Adopting upstream Broker and Trading specs ([#90](https://github.com/alpacahq/alpaca-java/pull/90)):
+Broker and Trading API updates ([#90](https://github.com/alpacahq/alpaca-java/pull/90)):
 
 - Broker `EventsApi.suscribeToAccountStatusSSE` is now `subscribeToAccountStatusSSE`, including
   the `Call`, `WithHttpInfo`, and `Async` variants.
@@ -49,7 +123,7 @@ Adopting upstream Broker and Trading specs ([#90](https://github.com/alpacahq/al
   completion is independent from terminal listener delivery. Review callback-heavy applications
   before upgrading.
 
-Adopting the upstream OpenAPI specs on `bot/openapi-adopt`
+Broker, Trading, and Market Data API updates
 ([#120](https://github.com/alpacahq/alpaca-java/pull/120)):
 
 - Broker `AccountsApi.getAccountActivities` and `getAccountActivitiesByType`, and Trading
@@ -65,7 +139,7 @@ Adopting the upstream OpenAPI specs on `bot/openapi-adopt`
 - `ActivityType.MISC` and `ActivityType.TRANS` are removed from Trading `ActivityType` and
   `NonTradeActivities`.
 
-Adopting later upstream Broker, Trading, and Market Data specs
+Further Broker, Trading, and Market Data API updates
 ([#99](https://github.com/alpacahq/alpaca-java/pull/99),
 [#115](https://github.com/alpacahq/alpaca-java/pull/115)):
 
@@ -110,8 +184,6 @@ Adopting later upstream Broker, Trading, and Market Data specs
 
 ### Changed
 
-- Broker `FundingWalletTransfer.getOriginalAmount()` is deprecated. Use `getTotalAmount()` for the
-  amount debited from the account.
 - Broker SSE now uses the shared bounded transport while preserving its existing method signatures,
   one-connection default, and per-event malformed-payload handling. Applications can opt into
   reconnect through `AlpacaSseOptions`.
@@ -124,6 +196,11 @@ Adopting later upstream Broker, Trading, and Market Data specs
 - The pinned Broker NTA operation now declares its actual `text/event-stream` media type, and
   generation checks verify every pinned SSE operation has an explicit handwritten support decision.
 - `FEEActivityV2` no longer requires `parent_id`.
+
+### Deprecated
+
+- Broker `FundingWalletTransfer.getOriginalAmount()`. Use `getTotalAmount()` for the amount
+  debited from the account.
 
 ### Fixed
 
@@ -149,43 +226,6 @@ Adopting upstream Broker account-creation schemas ([#83](https://github.com/alpa
   account creation and `enabled_assets` on `AccountUpdateRequest`
   ([#83](https://github.com/alpacahq/alpaca-java/pull/83)).
 
-### Fixed
-- The semantic diff no longer classifies added enum values as breaking. A widened enum keeps every
-  value callers already compile against, so `adoptOpenApi` adopts it without `--allow-breaking`.
-  Enum value removals stay breaking.
-
-### Changed
-- A failed `generateApis` or `compileJava` after an adopt pin write now restores the previous pins
-  and regenerates/recompiles from them, so a partly synced or uncompilable generation cannot leave
-  `specs/` and the generated sources out of step. The pin backup is dropped by
-  `clearOpenApiPinBackup` after a successful compile (including when compile is UP-TO-DATE), so
-  failing tests afterward cannot rewind adopted pins.
-- Failed adopt output is preserved for diagnosis, and the weekly job no longer treats an empty
-  additive drift report as failure.
-- `spotbugsMain` now analyses every handwritten class except `markets.alpaca.client.openapi`,
-  instead of an allowlist that silently skipped new packages.
-- The semantic diff also treats OAS 3.1 `nullable` equivalents (`type: [T, null]`,
-  `anyOf`/`oneOf` with a `type: null` member — including `$ref` siblings) and
-  `format: binary` / binary `contentMediaType` spellings as non-breaking, alongside
-  the enum-value handling above and additive `oneOf` / `anyOf` composition members.
-  Added `allOf` members remain breaking because an intersection can tighten the
-  generated model. Operation `security` is compared after document-level inheritance:
-  adding OR alternatives while keeping every previously accepted scheme set is
-  additive; removing or replacing scheme sets, AND-tightening within an alternative,
-  and optional/empty → required auth stay breaking.
-- Adopt now updates the pins whenever the preprocessed upstream document differs from the
-  committed one (structural YAML compare), not only when the semantic diff is non-empty.
-  Changes the classifier treats as equivalent (`nullable` spellings, binary media types,
-  inherit-vs-explicit security with the same effective requirements) previously left the
-  pins stale forever when only the spelling moved. Key-order-only churn does not count as
-  drift.
-- The weekly drift workflow always opens a single adopt PR on `bot/openapi-adopt` (force-pushed),
-  draft when the classifier finds breaking changes and ready otherwise; it no longer files a
-  separate breaking-drift issue. A breaking adopt is expected to fail its nested
-  `generateApis test` run, so the workflow still publishes the resulting pins and generated
-  sources as a draft PR and only then fails the run.
-- Pre-commit now runs the CI Gradle code checks on every commit.
-
 ## [0.1.3] - 2026-08-06
 
 ### Breaking
@@ -201,9 +241,7 @@ changed two parts of the generated API surface.
   documentation that legs are never nested beyond one level.
 
 ### Fixed
-- Preprocessing now normalizes the OpenAPI 3.1 constructs that the Java generator renders into
-  uncompilable or under-typed code, so adopting a 3.1 document no longer silently degrades the
-  generated clients:
+- Generated clients for OpenAPI 3.1 documents now compile and keep precise types:
   - A standalone `type: 'null'` schema became a `ModelNull` class the generator never emitted,
     breaking compilation. Null-only subschemas of `anyOf` / `oneOf` are left alone, since those
     are the idiomatic 3.1 spelling of "nullable" and already generate correctly.
@@ -214,13 +252,6 @@ changed two parts of the generated API surface.
   - Path-item parameters are inlined into each operation ahead of the operation's own parameters,
     which had otherwise duplicated Broker `createTransferForAccount`'s `account_id` into a second
     `accountId2` argument and reordered `getOrderByClientOrderIdForAccount`'s arguments.
-
-### Changed
-- GitHub Releases now use the curated `CHANGELOG.md` section for the tag (with a
-  non-empty `[Unreleased]` fallback), then append GitHub’s compare link for the
-  tag range. The release workflow fails before Maven Central if neither section
-  has content, and the post-release bump PR promotes `[Unreleased]` to a dated
-  version section when needed.
 
 ## [0.1.2] - 2026-08-05
 
@@ -246,23 +277,12 @@ surface relative to `0.1.1` (which generated from live specs at build time).
   `getAccountActivitiesByActivityType` overload, which widens the generated method signatures.
 
 ### Added
-- Committed OpenAPI pins under `specs/` and generated clients under
-  `src/main/java/markets/alpaca/client/openapi/`, with
-  `checkGenerated` CI verification, semantic adopt reports (`scripts/adopt_openapi.py`), and a
-  weekly drift workflow (additive adopt PRs; breaking changes open an issue).
 - Market Data corporate-action event models (`CorporateActionEvent` and its per-event variants).
 - Broker and Trading activity models `FixedIncomeInterestActivityV2`,
   `CommonFixedIncomeInterestActivityV2`, `DIVWHActivityV2`, `MEMActivityV2`, and `OCTActivityV2`,
   plus Broker `JournalStatusFrom` / `TransferStatusFrom`.
 - Broker `DailyTradingLimit` properties `cash_held`, `correspondent`, `executed_buys`,
   `executed_sells`, `open_buys`, and `open_sells`.
-
-### Changed
-- `adoptOpenApi` and `adoptOpenApiBreaking` now regenerate the clients in the same invocation, so
-  adopted pins and generated sources can no longer land out of sync.
-- The semantic OpenAPI diff now separates additive schema and operation changes from breaking ones,
-  ignores documentation-only differences (descriptions, summaries, examples) when classifying
-  severity, and reports which properties, parameters, or responses changed.
 
 ## [0.1.1] - 2026-07-16
 
@@ -273,5 +293,5 @@ surface relative to `0.1.1` (which generated from live specs at build time).
 - WebSocket streaming clients for stocks, crypto, news, and trading updates.
 - Broker trade-event SSE support.
 - Type-safe monetary values using `BigDecimal` in handwritten streaming models.
-- Examples and read-only integration tests for REST, streaming, and broker workflows.
+- Examples for REST, streaming, and broker workflows.
 - Maven Central publishing with source and Javadoc artifacts.
