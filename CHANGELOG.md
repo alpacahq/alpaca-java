@@ -102,6 +102,11 @@ Trading:
 
 ### Breaking
 
+Market Data API update ([#122](https://github.com/alpacahq/alpaca-java/pull/122)):
+
+- The generated `sort` parameter on `StockApi`, `CryptoApi`, `OptionApi`, and `CorporateActionsApi`
+  changed from `String` to `Sort`. Pass `Sort.ASC` or `Sort.DESC`.
+
 Broker and Trading API updates ([#90](https://github.com/alpacahq/alpaca-java/pull/90)):
 
 - Broker `EventsApi.suscribeToAccountStatusSSE` is now `subscribeToAccountStatusSSE`, including
