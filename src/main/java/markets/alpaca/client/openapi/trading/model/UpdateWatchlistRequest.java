@@ -52,7 +52,7 @@ import markets.alpaca.client.openapi.trading.http.JSON;
 /**
  * Request format used for updating an existing watchlist with a set of assets and/or a name.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class UpdateWatchlistRequest implements Serializable {
   private static final long serialVersionUID = 1L;
 
@@ -102,7 +102,7 @@ public class UpdateWatchlistRequest implements Serializable {
   }
 
   /**
-   * List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list.
+   * List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added. 
    * @return symbols
    */
   @javax.annotation.Nullable

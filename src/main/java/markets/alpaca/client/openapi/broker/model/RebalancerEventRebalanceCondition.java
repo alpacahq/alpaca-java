@@ -50,7 +50,7 @@ import markets.alpaca.client.openapi.broker.http.JSON;
 /**
  * Rebalance condition on a &#x60;portfolio.status_changed&#x60; event. Empty &#x60;sub_type&#x60;, &#x60;percent&#x60;, and &#x60;day&#x60; are omitted.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class RebalancerEventRebalanceCondition implements Serializable {
   private static final long serialVersionUID = 1L;
 

@@ -5,6 +5,7 @@ components:
       value:
         asset_class: us_equity
         asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
+        broker_reason: null
         canceled_at: null
         client_order_id: 5c2e8f1a-9d4b-4a7e-8c3f-6b1d0e9a2f47
         created_at: '2026-09-28T14:30:12.418372Z'
@@ -21,6 +22,7 @@ components:
         legs:
           - asset_class: us_equity
             asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
+            broker_reason: null
             canceled_at: null
             client_order_id: 2d7e9b41-5f3a-4c8e-a1b6-9e0d3c7f2a58
             created_at: '2026-09-28T14:30:12.418372Z'
@@ -39,6 +41,7 @@ components:
             notional: null
             order_class: bracket
             order_type: limit
+            origin: client
             position_intent: sell_to_close
             qty: '10'
             replaced_at: null
@@ -58,6 +61,7 @@ components:
             updated_at: '2026-09-28T14:30:12.418372Z'
           - asset_class: us_equity
             asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
+            broker_reason: null
             canceled_at: null
             client_order_id: 8a4c1f6e-3b9d-4e2a-b7c5-1f0e9d8a6b34
             created_at: '2026-09-28T14:30:12.418372Z'
@@ -76,6 +80,7 @@ components:
             notional: null
             order_class: bracket
             order_type: stop
+            origin: client
             position_intent: sell_to_close
             qty: '10'
             replaced_at: null
@@ -97,6 +102,7 @@ components:
         notional: null
         order_class: bracket
         order_type: limit
+        origin: client
         position_intent: buy_to_open
         qty: '10'
         replaced_at: null
@@ -118,6 +124,7 @@ components:
       value:
         asset_class: crypto
         asset_id: a1733398-6acc-4e92-af24-0d0667f78713
+        broker_reason: null
         canceled_at: null
         client_order_id: 5b5d3d67-06ad-4ffa-af65-a117d0fc5a59
         created_at: '2023-12-12T22:36:51.337711497Z'
@@ -134,6 +141,7 @@ components:
         notional: null
         order_class: ''
         order_type: limit
+        origin: client
         qty: '0.02'
         replaced_at: null
         replaced_by: null
@@ -154,6 +162,7 @@ components:
       value:
         asset_class: us_equity
         asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
+        broker_reason: null
         canceled_at: null
         client_order_id: 5680c4bc-9ac1-4a12-a44c-df427ba53032
         created_at: '2023-12-12T22:31:24.668464435Z'
@@ -170,6 +179,7 @@ components:
         notional: null
         order_class: ''
         order_type: limit
+        origin: client
         qty: '2'
         replaced_at: null
         replaced_by: null
@@ -186,10 +196,50 @@ components:
         trail_price: null
         type: limit
         updated_at: '2023-12-12T22:31:24.668464435Z'
+    EventContractOrderResponse:
+      description: A limit order to buy Yes on an event contract.
+      value:
+        asset_class: event_contract
+        asset_id: c3d91a07-5e42-4b88-a1f6-7e0b2c4d8a90
+        canceled_at: null
+        client_order_id: 4f2c9a10-8e7b-4d61-a3c5-91b0e6d27f48
+        created_at: '2026-11-24T15:04:12.418372Z'
+        event_outcome: 'yes'
+        expired_at: null
+        extended_hours: false
+        failed_at: null
+        filled_at: null
+        filled_avg_price: null
+        filled_qty: '0'
+        hwm: null
+        id: a1c4e8b2-6d3f-4a90-9c17-2b8e5f0d4a61
+        legs: null
+        limit_price: '0.65'
+        notional: null
+        order_class: ''
+        order_type: limit
+        position_intent: buy_to_open
+        qty: '10'
+        replaced_at: null
+        replaced_by: null
+        replaces: null
+        side: buy
+        source: null
+        status: accepted
+        stop_price: null
+        submitted_at: '2026-11-24T15:04:12.402119Z'
+        subtag: null
+        symbol: KXFED-26DEC-T4.00
+        time_in_force: day
+        trail_percent: null
+        trail_price: null
+        type: limit
+        updated_at: '2026-11-24T15:04:12.418372Z'
     IPOOrderResponse:
       value:
         asset_class: ipo
         asset_id: 9b6c7c1a-9eb2-4d4a-8a3a-1bf4c1d5cbaa
+        broker_reason: null
         canceled_at: null
         client_order_id: 0b3a90b6-6b5c-4d83-8c0e-9b3eaf4a8d11
         created_at: '2025-09-15T13:30:42.117344821Z'
@@ -206,6 +256,7 @@ components:
         notional: '500'
         order_class: ''
         order_type: market
+        origin: client
         qty: null
         replaced_at: null
         replaced_by: null
@@ -226,6 +277,7 @@ components:
       value:
         asset_class: ''
         asset_id: ''
+        broker_reason: null
         canceled_at: null
         client_order_id: 646b1fe6-b212-4f54-94c6-429e7bcdee04
         created_at: '2024-12-10T16:15:53.677230742Z'
@@ -240,6 +292,7 @@ components:
         legs:
           - asset_class: us_option
             asset_id: f0ea14b2-8a49-4e9b-89d1-894c6e518a76
+            broker_reason: null
             canceled_at: null
             client_order_id: cc8cc104-fe43-476c-b25c-f62650fb73f9
             created_at: '2024-12-10T16:15:53.677230742Z'
@@ -257,6 +310,7 @@ components:
             notional: null
             order_class: mleg
             order_type: ''
+            origin: client
             position_intent: buy_to_open
             qty: '3'
             ratio_qty: '3'
@@ -277,6 +331,7 @@ components:
             updated_at: '2024-12-10T16:15:53.725091158Z'
           - asset_class: us_option
             asset_id: f89940db-eeb1-46e6-8f9b-bb1f27a0b395
+            broker_reason: null
             canceled_at: null
             client_order_id: 0bd2d36d-4af2-4dfb-8418-333a5d5026fa
             created_at: '2024-12-10T16:15:53.677230742Z'
@@ -294,6 +349,7 @@ components:
             notional: null
             order_class: mleg
             order_type: ''
+            origin: client
             position_intent: sell_to_open
             qty: '1'
             ratio_qty: '1'
@@ -316,6 +372,7 @@ components:
         notional: null
         order_class: mleg
         order_type: limit
+        origin: client
         qty: '1'
         replaced_at: null
         replaced_by: null
@@ -336,6 +393,7 @@ components:
       value:
         asset_class: us_option
         asset_id: 98359ef7-5124-49f3-85ea-5cf02df6defa
+        broker_reason: null
         canceled_at: null
         client_order_id: 58cd43a7-029e-457e-b77f-cd4f61f00f2a
         created_at: '2023-12-12T21:35:49.102449524Z'
@@ -352,6 +410,7 @@ components:
         notional: null
         order_class: simple
         order_type: limit
+        origin: client
         qty: '2'
         replaced_at: null
         replaced_by: null
@@ -488,6 +547,8 @@ components:
         - `BMO`: Bank of Montreal. US banking calendar (US operations).
         - `BNYM`: The Bank of New York Mellon. US banking calendar.
         - `BOATS`: Blue Ocean Alternative Trading System. US overnight trading.
+        - `BOSS`: Bruce ATS. US overnight and weekend trading.
+        - `BRUCE`: Bruce ATS. US overnight and weekend trading.
         - `IEX`: Investors Exchange. US equities.
         - `IEXG`: Investors Exchange. US equities.
         - `NASDAQ`: National Association of Securities Dealers Automated Quotations. US equities.
@@ -506,23 +567,35 @@ components:
         - `ISE`: Euronext Dublin. Irish equities.
         - `LSE`: London Stock Exchange. UK equities.
         - `MTA`: Euronext Milan. Italian equities.
-        - `MTAA`: Euronext Milan. Italian equities.
+        - `MTAA`: Euronext Milan. Italian equities (segment MIC of `XMIL`).
         - `XAMS`: Euronext Amsterdam. Dutch equities.
         - `XBRU`: Euronext Brussels. Belgian equities.
+        - `XCSE`: Nasdaq Copenhagen. Danish equities.
         - `XDUB`: Euronext Dublin. Irish equities.
         - `XETR`: Frankfurt Stock Exchange. German equities.
         - `XETRA`: Frankfurt Stock Exchange. German equities.
+        - `XHEL`: Nasdaq Helsinki. Finnish equities.
         - `XLIS`: Euronext Lisbon. Portuguese equities.
         - `XLON`: London Stock Exchange. UK equities.
+        - `XMIL`: Borsa Italiana. Italian equities (operating MIC, same calendar as `MTAA`).
+        - `XOSL`: Oslo Børs. Norwegian equities.
         - `XPAR`: Euronext Paris. French equities.
+        - `XSTO`: Nasdaq Stockholm. Swedish equities.
 
         **Asia & Middle East**
         - `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.
         - `JPX`: Japan Exchange Group. Japanese equities.
+        - `KRX`: Korea Exchange. South Korean equities.
         - `TADAWUL`: Saudi Stock Exchange. Saudi equities.
+        - `XADS`: Abu Dhabi Securities Exchange. UAE equities.
+        - `XDFM`: Dubai Financial Market. UAE equities.
         - `XHKG`: Hong Kong Stock Exchange. Hong Kong equities.
+        - `XKRX`: Korea Exchange. South Korean equities.
         - `XSAU`: Saudi Stock Exchange. Saudi equities.
         - `XTKS`: Japan Exchange Group. Japanese equities.
+
+        **Global**
+        - `FX`: Foreign exchange. 24/5 interbank FX (Sun 17:00 - Fri 17:00 New York).
       in: path
       name: market
       required: true
@@ -536,6 +609,8 @@ components:
         - `BMO`: Bank of Montreal. US banking calendar (US operations).
         - `BNYM`: The Bank of New York Mellon. US banking calendar.
         - `BOATS`: Blue Ocean Alternative Trading System. US overnight trading.
+        - `BOSS`: Bruce ATS. US overnight and weekend trading.
+        - `BRUCE`: Bruce ATS. US overnight and weekend trading.
         - `IEX`: Investors Exchange. US equities.
         - `IEXG`: Investors Exchange. US equities.
         - `NASDAQ`: National Association of Securities Dealers Automated Quotations. US equities.
@@ -554,23 +629,35 @@ components:
         - `ISE`: Euronext Dublin. Irish equities.
         - `LSE`: London Stock Exchange. UK equities.
         - `MTA`: Euronext Milan. Italian equities.
-        - `MTAA`: Euronext Milan. Italian equities.
+        - `MTAA`: Euronext Milan. Italian equities (segment MIC of `XMIL`).
         - `XAMS`: Euronext Amsterdam. Dutch equities.
         - `XBRU`: Euronext Brussels. Belgian equities.
+        - `XCSE`: Nasdaq Copenhagen. Danish equities.
         - `XDUB`: Euronext Dublin. Irish equities.
         - `XETR`: Frankfurt Stock Exchange. German equities.
         - `XETRA`: Frankfurt Stock Exchange. German equities.
+        - `XHEL`: Nasdaq Helsinki. Finnish equities.
         - `XLIS`: Euronext Lisbon. Portuguese equities.
         - `XLON`: London Stock Exchange. UK equities.
+        - `XMIL`: Borsa Italiana. Italian equities (operating MIC, same calendar as `MTAA`).
+        - `XOSL`: Oslo Børs. Norwegian equities.
         - `XPAR`: Euronext Paris. French equities.
+        - `XSTO`: Nasdaq Stockholm. Swedish equities.
 
         **Asia & Middle East**
         - `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.
         - `JPX`: Japan Exchange Group. Japanese equities.
+        - `KRX`: Korea Exchange. South Korean equities.
         - `TADAWUL`: Saudi Stock Exchange. Saudi equities.
+        - `XADS`: Abu Dhabi Securities Exchange. UAE equities.
+        - `XDFM`: Dubai Financial Market. UAE equities.
         - `XHKG`: Hong Kong Stock Exchange. Hong Kong equities.
+        - `XKRX`: Korea Exchange. South Korean equities.
         - `XSAU`: Saudi Stock Exchange. Saudi equities.
         - `XTKS`: Japan Exchange Group. Japanese equities.
+
+        **Global**
+        - `FX`: Foreign exchange. 24/5 interbank FX (Sun 17:00 - Fri 17:00 New York).
       example: NYSE,LSE
       in: query
       name: markets
@@ -1553,7 +1640,8 @@ components:
       description: Request format used for appending an asset to an existing watchlist.
       properties:
         symbol:
-          description: the symbol name to add to the watchlist
+          description: |
+            the symbol name to add to the watchlist. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.
           example: AAPL
           type: string
       title: AddAssetToWatchlistRequest
@@ -1637,13 +1725,15 @@ components:
       type: string
     AssetClass:
       description: 'This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including "us_equity" for U.S. equities, "us_option"
-        for U.S. options, "crypto" for cryptocurrencies, and "ipo" for IPO indications of interest/orders. This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.'
+        for U.S. options, "crypto" for cryptocurrencies, "event_contract" for prediction-market event contracts (currently available for paper trading only), and "ipo" for IPO indications of interest/orders.
+        This `asset_class: ipo` value is distinct from the assets API `attributes: ["ipo"]` flag.'
       enum:
         - us_equity
         - us_option
         - crypto
         - crypto_perp
         - treasury
+        - event_contract
         - corporate
         - global_equity
         - us_index
@@ -1700,7 +1790,8 @@ components:
           description: Asset is fractionable or not
           type: boolean
         id:
-          description: Asset ID
+          description: |
+            Asset ID. In a watchlist, an item with class `us_option` is an option contract and this is the contract ID; look it up with `GET /v2/options/contracts/{symbol_or_id}`.
           format: uuid
           type: string
         maintenance_margin_requirement:
@@ -1768,6 +1859,19 @@ components:
         - fractionable
       title: Assets
       type: object
+    BrokerReason:
+      description: |-
+        Why Alpaca initiated the order.
+        - `options_expiration`: Alpaca automatically closed all or part of an expiring options position, which can include buying back the short leg of a spread, before the market close on its expiration day.
+        - `margin_call`: Alpaca liquidated positions to resolve a margin call.
+        - `manual`: Alpaca initiated the order without a more specific reason. Examples: an Alpaca operations team member placed the order, including at the request of the account holder, or Alpaca automatically sold fractional shares that can't be moved in an account transfer.
+      enum:
+        - options_expiration
+        - margin_call
+        - manual
+      example: margin_call
+      title: BrokerReason
+      type: string
     CDIVActivityV2:
       allOf:
         - $ref: '#/components/schemas/CommonCaActivityV2'
@@ -2531,9 +2635,16 @@ components:
           example: 5680c4bc-9ac1-4a12-a44c-df427ba53032
           maxLength: 128
           type: string
+        event_outcome:
+          $ref: '#/components/schemas/EventOutcome'
+        expires_at:
+          description: Required when `time_in_force` is `gtd`. Must be in the future. Rejected for every other time in force.
+          example: '2026-12-31T21:00:00Z'
+          format: date-time
+          type: string
         extended_hours:
           description: (default) false. If true, order will be eligible for execution in the pre-market, after-hours, and overnight sessions. Only works with type `limit` and time_in_force set to either
-            `day` or `gtc`
+            `day` or `gtc`. Event contracts do not support extended hours.
           example: false
           type: boolean
         legs:
@@ -2553,10 +2664,11 @@ components:
             In case of `mleg`, the limit_price parameter is expressed with the following notation:
             - A positive value indicates a debit, representing a cost or payment to be made.
             - A negative value signifies a credit, reflecting an amount to be received.
+            Event contract limit prices must be from 0.01 to 0.99.
           example: '150'
           type: string
         notional:
-          description: dollar amount to trade. Cannot work with `qty`. Can only work for market order types and day for time in force.
+          description: dollar amount to trade. Cannot work with `qty`. Can only work for market order types and day for time in force. Event contract orders do not accept `notional`.
           example: '500'
           type: string
         order_class:
@@ -2564,7 +2676,8 @@ components:
         position_intent:
           $ref: '#/components/schemas/PositionIntent'
         qty:
-          description: number of shares to trade. Can be fractionable for only market and day order types. Required for `mleg` order class, represents the number of units to trade of this strategy.
+          description: number of shares to trade. Can be fractionable for only market and day order types. Required for `mleg` order class, represents the number of units to trade of this strategy. Event
+            contract orders require a whole number of contracts.
           example: '2'
           type: string
         side:
@@ -2622,10 +2735,12 @@ components:
           example: Tech Stocks
           type: string
         symbols:
-          description: List of asset symbols to include in the watchlist.
+          description: |
+            List of asset symbols to include in the watchlist. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.
           example:
             - AAPL
             - TSLA
+            - AAPL250620C00100000
           items:
             type: string
           type: array
@@ -2867,6 +2982,20 @@ components:
           example: Internal Server Error
           type: string
       type: object
+    EventOutcome:
+      description: |-
+        Which side of an event contract this order or position is for. Required when placing an event contract order and rejected for other asset classes. Omitted from orders and positions for other asset classes. Use it with `side`:
+        - `buy` and `yes` buys Yes.
+        - `buy` and `no` buys No.
+        - `sell` and `yes` sells Yes contracts you hold.
+        - `sell` and `no` sells No contracts you hold.
+        Yes and No holdings are both returned as `long` positions. `event_outcome` is what tells them apart. You cannot hold Yes and No on the same contract at the same time: an order to buy one outcome is rejected while you hold the other or have an opening order for it, and an order to sell one outcome is rejected while you hold the other.
+      enum:
+        - 'yes'
+        - 'no'
+      example: 'yes'
+      title: EventOutcome
+      type: string
     Exchange:
       description: |-
         Represents the current exchanges Alpaca supports. List is currently:
@@ -2881,6 +3010,9 @@ components:
         - OTC
         - TXSE
 
+        Event contracts:
+        - kalshi
+
         Crypto:
         - CRYPTO
         - ERSX
@@ -2893,6 +3025,8 @@ components:
         - INDEX
 
         INDEX is the artificial exchange for index symbols such as SPX.
+
+        Can be empty if not applicable (e.g., for options contracts in a watchlist)
       enum:
         - AMEX
         - ARCA
@@ -2907,6 +3041,8 @@ components:
         - CRXL
         - ASCX
         - INDEX
+        - kalshi
+        - ''
       example: NYSE
       title: Exchange
       type: string
@@ -2923,6 +3059,9 @@ components:
         - NYSEARCA
         - OTC
         - TXSE
+
+        Event contracts:
+        - kalshi
 
         Crypto:
         - CRYPTO
@@ -2947,6 +3086,7 @@ components:
         - NYSEARCA
         - OTC
         - CRYPTO
+        - kalshi
         - TXSE
         - ERSX
         - CRXL
@@ -4011,6 +4151,11 @@ components:
           description: Asset ID (For options this represents the option contract ID)
           format: uuid
           type: string
+        broker_reason:
+          description: Why Alpaca initiated the order. Set only when `origin` is `broker`; otherwise `null`.
+          oneOf:
+            - $ref: '#/components/schemas/BrokerReason'
+            - type: 'null'
         canceled_at:
           format: date-time
           type:
@@ -4023,12 +4168,16 @@ components:
         created_at:
           format: date-time
           type: string
+        event_outcome:
+          $ref: '#/components/schemas/EventOutcome'
         expired_at:
           format: date-time
           type:
             - string
             - 'null'
         expires_at:
+          description: When the order expires. Set on every order. For `gtd`, this is the `expires_at` from the request. For other time in force values, Alpaca sets it from the time in force and the asset's
+            trading session.
           format: date-time
           type: string
         extended_hours:
@@ -4095,6 +4244,11 @@ components:
           deprecated: true
           description: Deprecated in favour of the field "type".
           type: string
+        origin:
+          description: Who initiated the order. `null` for orders created before this field was introduced.
+          oneOf:
+            - $ref: '#/components/schemas/Origin'
+            - type: 'null'
         position_intent:
           $ref: '#/components/schemas/PositionIntent'
         qty:
@@ -4173,6 +4327,7 @@ components:
             - simple (or "")
             - mleg (required for multi-leg complex option strategies)
           - Crypto trading: simple (or "").
+          - Event contract trading: simple (or "").
       enum:
         - simple
         - bracket
@@ -4207,6 +4362,11 @@ components:
           description: Asset ID (For options this represents the option contract ID)
           format: uuid
           type: string
+        broker_reason:
+          description: Why Alpaca initiated the order. Set only when `origin` is `broker`; otherwise `null`.
+          oneOf:
+            - $ref: '#/components/schemas/BrokerReason'
+            - type: 'null'
         canceled_at:
           format: date-time
           type:
@@ -4289,6 +4449,11 @@ components:
           deprecated: true
           description: Deprecated in favour of the field "type".
           type: string
+        origin:
+          description: Who initiated the order. `null` for orders created before this field was introduced.
+          oneOf:
+            - $ref: '#/components/schemas/Origin'
+            - type: 'null'
         position_intent:
           $ref: '#/components/schemas/PositionIntent'
         qty:
@@ -4456,6 +4621,7 @@ components:
          - Options trading: market, limit, stop, stop_limit.
          - Multileg Options trading: market, limit.
          - Crypto trading: market, limit, stop_limit.
+         - Event contract trading: limit.
       enum:
         - market
         - limit
@@ -4464,6 +4630,21 @@ components:
         - trailing_stop
       example: market
       title: OrderType
+      type: string
+    Origin:
+      description: |-
+        Who initiated the order. The value follows the account the order belongs to, not the application that submitted it.
+        - `client`: The order was placed by the account holder or by an application they authorized.
+        - `partner`: The order was placed on an account that belongs to a broker partner, by the partner or on its behalf.
+        - `broker`: Alpaca initiated the order. `broker_reason` says why.
+
+        Replacement orders and the other orders of a `bracket`, `oto`, or `oco` order carry the value of the original order.
+      enum:
+        - client
+        - partner
+        - broker
+      example: client
+      title: Origin
       type: string
     PatchOrderRequest:
       description: |-
@@ -4666,6 +4847,25 @@ components:
           unrealized_intraday_plpc: '-0.0028035244307129'
           unrealized_pl: '-0.98'
           unrealized_plpc: '-0.0028035244307129'
+        - asset_class: event_contract
+          asset_id: c3d91a07-5e42-4b88-a1f6-7e0b2c4d8a90
+          asset_marginable: false
+          avg_entry_price: '0.65'
+          change_today: '0.00'
+          cost_basis: '6.50'
+          current_price: '0.65'
+          event_outcome: 'yes'
+          exchange: kalshi
+          lastday_price: '0.65'
+          market_value: '6.50'
+          qty: '10'
+          qty_available: '10'
+          side: long
+          symbol: KXFED-26DEC-T4.00
+          unrealized_intraday_pl: '0.00'
+          unrealized_intraday_plpc: '0.00'
+          unrealized_pl: '0.00'
+          unrealized_plpc: '0.00'
       properties:
         asset_class:
           $ref: '#/components/schemas/AssetClass'
@@ -4695,6 +4895,8 @@ components:
           description: Current asset price per share
           minLength: 1
           type: string
+        event_outcome:
+          $ref: '#/components/schemas/EventOutcome'
         exchange:
           $ref: '#/components/schemas/ExchangeForPosition'
         lastday_price:
@@ -4778,6 +4980,7 @@ components:
         - body:
             asset_class: us_equity
             asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
+            broker_reason: null
             canceled_at: null
             client_order_id: 52f8574c-96d5-49b6-94c1-2570a268434e
             created_at: '2022-02-04T16:53:29.53427917Z'
@@ -4794,6 +4997,7 @@ components:
             notional: null
             order_class: ''
             order_type: market
+            origin: client
             qty: '2'
             replaced_at: null
             replaced_by: null
@@ -5000,6 +5204,7 @@ components:
         - Equity trading: day, gtc, opg, cls, ioc, fok.
         - Options trading: day, gtc.
         - Crypto trading: gtc, ioc.
+        - Event contract trading: day, gtc, ioc, fok, gtd. An event contract `day` order stays open until 12:05 a.m. ET the next day, including weekends and holidays.
 
         Below are the descriptions of each TIF:
         - day:
@@ -5019,6 +5224,9 @@ components:
 
         - fok:
           A Fill or Kill (FOK) order is only executed if the entire order quantity can be filled, otherwise the order is canceled. Only available with API v2.
+
+        - gtd:
+          A Good Till Date (GTD) order stays live until `expires_at`, then it is canceled. `expires_at` is required and must be in the future. Only available for event contracts, and only when placing the order. A replacement cannot set `gtd` or change `expires_at`. Cancel the order and submit a new one to use `gtd` or change its expiry.
       enum:
         - day
         - gtc
@@ -5026,6 +5234,7 @@ components:
         - cls
         - ioc
         - fok
+        - gtd
       example: day
       title: TimeInForce
       type: string
@@ -5645,7 +5854,8 @@ components:
           description: The new watchlist name.
           type: string
         symbols:
-          description: List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list.
+          description: |
+            List of asset symbols to include in the watchlist. The existing assets will be replaced with the new list. An option contract can be given by its OCC symbol, contract ID or name; only active, tradable contracts that have not expired can be added.
           items:
             type: string
           type: array
@@ -5746,7 +5956,9 @@ components:
       type: object
     Watchlist:
       description: |
-        The watchlist API provides CRUD operation for the account's watchlist. An account can have multiple watchlists and each is uniquely identified by id but can also be addressed by user-defined name. Each watchlist is an ordered list of assets.
+        The watchlist API provides CRUD operation for the account's watchlist. An account can have multiple watchlists and each is uniquely identified by id but can also be addressed by user-defined name. Each watchlist is an ordered list of assets and option contracts.
+
+        An option contract item has class `us_option`, its contract ID as `id`, and an empty `exchange`. Only `symbol`, `name`, `status` and `tradable` describe the contract; the other asset fields are either omitted or returned with placeholder values (`false`, `0`, `"0"` or `[]`) and do not apply to options. Expired contracts are left out of the list.
       examples:
         - account_id: abe25343-a7ba-4255-bdeb-f7e013e9ee5d
           assets:
@@ -5760,6 +5972,20 @@ components:
               shortable: true
               status: active
               symbol: TSLA
+              tradable: true
+            - attributes: []
+              class: us_option
+              exchange: ''
+              fractionable: false
+              id: 98359ef7-5124-49f3-85ea-5cf02df6defa
+              maintenance_margin_requirement: 0
+              margin_requirement_long: '0'
+              margin_requirement_short: '0'
+              marginable: false
+              name: AAPL Jun 20 2025 100 Call
+              shortable: false
+              status: active
+              symbol: AAPL250620C00100000
               tradable: true
           created_at: '2022-01-31T21:49:05.14628Z'
           id: 3174d6df-7726-44b4-a5bd-7fda5ae6e009
@@ -5894,6 +6120,16 @@ components:
           type: string
         lunch_start:
           description: The start time of the lunch session.
+          format: date-time
+          type: string
+        overnight_end:
+          description: The end time of the overnight session.
+          example: '2025-01-02T04:00:00-05:00'
+          format: date-time
+          type: string
+        overnight_start:
+          description: The start time of the overnight session, on the previous calendar day.
+          example: '2025-01-01T21:00:00-05:00'
           format: date-time
           type: string
         post_end:
@@ -6041,17 +6277,22 @@ components:
         $ref: '#/components/schemas/legacy_calendar_day'
       type: array
     market:
-      description: The market identifier (MIC, BIC, or acronym).
+      description: The market identifier. MIC, BIC or acronym.
       enum:
         - BMO
         - BNYM
         - BOATS
+        - BOSS
+        - BRUCE
         - CEUX
         - CHIX
+        - FX
         - HKEX
         - IEX
         - IEXG
         - ISE
+        - JPX
+        - KRX
         - LSE
         - MTA
         - MTAA
@@ -6063,18 +6304,27 @@ components:
         - OTCM
         - SIFMA
         - TADAWUL
+        - XADS
         - XAMS
         - XBRU
+        - XCSE
         - XDUB
+        - XDFM
         - XETR
         - XETRA
+        - XHEL
         - XHKG
+        - XKRX
         - XLIS
         - XLON
+        - XMIL
         - XNAS
         - XNYS
+        - XOSL
         - XPAR
         - XSAU
+        - XSTO
+        - XTKS
       type: string
     market_acronym:
       description: The acronym of the market.
@@ -6098,6 +6348,7 @@ components:
     phase:
       enum:
         - closed
+        - overnight
         - pre
         - core
         - lunch
@@ -6802,11 +7053,13 @@ paths:
       parameters:
         - description: |
             The total duration of history being requested defined as `number` + `unit`.
-            Valid units are: `D`, `W`, `M`, and `A` (annum).
+            Valid units are: `D`, `W`, `M`, `Y` and `A` (annum).
 
             The following restrictions apply:
             - MUST NOT be included if both `start` and `end` are provided.
             - Default value is `1M` when `start` or `end` is omitted.
+            - "all" always returns `1D` intervals and ignores `timeframe`, `start`, `end`, and `cashflow_types`.
+            - "intraday" returns `5Min` intervals from the most recent market or session open until now (the last 24 hours when `intraday_reporting=continuous`), and ignores `timeframe` and `cashflow_types`.
           in: query
           name: period
           schema:
@@ -6815,6 +7068,9 @@ paths:
               - 4W
               - 1M
               - 1A
+              - all
+              - intraday
+            pattern: ^((INTRADAY|intraday)|(ALL|all|All)|[1-9][0-9]*[DdWwMmAaYy])$
             type: string
         - description: |
             The resolution of time window. 1Min, 5Min, 15Min, 1H, or 1D. If omitted, 1Min for less than 7 days period,
@@ -6943,15 +7199,36 @@ paths:
               - '2021-03-16T18:38:01-04:00'
               - '2021-03-16'
             type: string
-        - description: |
-            **deprecated**: Users are strongly advised to **rely on the `intraday_reporting` query parameter** for better control
-            of the reporting range.
+        - deprecated: true
+          description: |-
+            **Deprecation notice:**
+            Superseded by `intraday_reporting`.
 
-            If true, include extended hours in the result. This is effective only for timeframe less than 1D.
+            Replace:
+            - `extended_hours=true` with `intraday_reporting=extended_hours`
+            - `extended_hours=false` with `intraday_reporting=market_hours`
+
+
+            Since: 2026-01-15
+            Sunset: 2027-05-31
+
+            ---
+
+            Compute equity for extended market hours (e.g. 04:00-09:30 and 16:00-20:00 ET).
+            Accepts `true` or `false`. Has no effect when the effective timeframe is `1D`.
           in: query
           name: extended_hours
           schema:
             type: string
+          x-deprecation:
+            reason: |
+              Superseded by `intraday_reporting`.
+
+              Replace:
+              - `extended_hours=true` with `intraday_reporting=extended_hours`
+              - `extended_hours=false` with `intraday_reporting=market_hours`
+            since: '2026-01-15'
+            sunset: '2027-05-31'
         - description: The cashflow activities to include in the report. One of 'ALL', 'NONE', or a comma-separated list of activity types.
           examples:
             all:
@@ -6965,6 +7242,50 @@ paths:
           name: cashflow_types
           schema:
             type: string
+        - deprecated: true
+          description: |-
+            **Deprecation notice:**
+            Use `start` with an explicit UTC offset. To match `date_start=2026-03-16`, send New York midnight: `start=2026-03-16T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `start` is parsed as midnight UTC instead.
+
+
+            Since: 2026-01-15
+            Sunset: 2027-05-31
+
+            ---
+
+            Legacy date-only start parameter, parsed as midnight in `America/New_York`.
+          in: query
+          name: date_start
+          schema:
+            format: date
+            type: string
+          x-deprecation:
+            reason: |
+              Use `start` with an explicit UTC offset. To match `date_start=2026-03-16`, send New York midnight: `start=2026-03-16T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `start` is parsed as midnight UTC instead.
+            since: '2026-01-15'
+            sunset: '2027-05-31'
+        - deprecated: true
+          description: |-
+            **Deprecation notice:**
+            Use `end` with an explicit UTC offset. To match `date_end=2026-03-17`, send New York midnight: `end=2026-03-17T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `end` is parsed as midnight UTC instead.
+
+
+            Since: 2026-01-15
+            Sunset: 2027-05-31
+
+            ---
+
+            Legacy date-only end parameter, parsed as midnight in `America/New_York`.
+          in: query
+          name: date_end
+          schema:
+            format: date
+            type: string
+          x-deprecation:
+            reason: |
+              Use `end` with an explicit UTC offset. To match `date_end=2026-03-17`, send New York midnight: `end=2026-03-17T00:00:00-04:00` (`-05:00` outside US daylight saving time). A bare date in `end` is parsed as midnight UTC instead.
+            since: '2026-01-15'
+            sunset: '2027-05-31'
       responses:
         '200':
           content:
@@ -7770,6 +8091,7 @@ paths:
                 - crypto
                 - crypto_perp
                 - treasury
+                - event_contract
                 - corporate
                 - global_equity
                 - us_index
@@ -7801,6 +8123,44 @@ paths:
                   $ref: '#/components/examples/CryptoOrderResponse'
                 Equity:
                   $ref: '#/components/examples/EquityOrderResponse'
+                Event Contract:
+                  value:
+                    - asset_class: event_contract
+                      asset_id: c3d91a07-5e42-4b88-a1f6-7e0b2c4d8a90
+                      canceled_at: null
+                      client_order_id: 4f2c9a10-8e7b-4d61-a3c5-91b0e6d27f48
+                      created_at: '2026-11-24T15:04:12.418372Z'
+                      event_outcome: 'yes'
+                      expired_at: null
+                      extended_hours: false
+                      failed_at: null
+                      filled_at: null
+                      filled_avg_price: null
+                      filled_qty: '0'
+                      hwm: null
+                      id: a1c4e8b2-6d3f-4a90-9c17-2b8e5f0d4a61
+                      legs: null
+                      limit_price: '0.65'
+                      notional: null
+                      order_class: ''
+                      order_type: limit
+                      position_intent: buy_to_open
+                      qty: '10'
+                      replaced_at: null
+                      replaced_by: null
+                      replaces: null
+                      side: buy
+                      source: null
+                      status: accepted
+                      stop_price: null
+                      submitted_at: '2026-11-24T15:04:12.402119Z'
+                      subtag: null
+                      symbol: KXFED-26DEC-T4.00
+                      time_in_force: day
+                      trail_percent: null
+                      trail_price: null
+                      type: limit
+                      updated_at: '2026-11-24T15:04:12.418372Z'
                 IPO:
                   $ref: '#/components/examples/IPOOrderResponse'
                 MultilegOptions:
@@ -7842,6 +8202,16 @@ paths:
                   side: buy
                   symbol: AAPL
                   time_in_force: gtc
+                  type: limit
+              Event Contract:
+                summary: Buy an event contract
+                value:
+                  event_outcome: 'yes'
+                  limit_price: '0.65'
+                  qty: '10'
+                  side: buy
+                  symbol: KXFED-26DEC-T4.00
+                  time_in_force: day
                   type: limit
               IPO:
                 summary: Submit an IPO indication of interest
@@ -7892,6 +8262,8 @@ paths:
                   $ref: '#/components/examples/CryptoOrderResponse'
                 Equity:
                   $ref: '#/components/examples/EquityOrderResponse'
+                Event Contract:
+                  $ref: '#/components/examples/EventContractOrderResponse'
                 IPO:
                   $ref: '#/components/examples/IPOOrderResponse'
                 MultilegOptions:
@@ -7902,10 +8274,37 @@ paths:
                 $ref: '#/components/schemas/Order'
           description: Successful response
         '403':
+          content:
+            application/json:
+              examples:
+                Insufficient Buying Power:
+                  value:
+                    code: 40310000
+                    message: insufficient buying power
+                Opposite Opening Order Active:
+                  value:
+                    code: 40310000
+                    message: cannot open no while an opening yes order is active for this market
+                Opposite Outcome Held:
+                  value:
+                    code: 40310000
+                    message: cannot open no while yes is held for this market
+                Opposite Outcome Sell:
+                  value:
+                    code: 40310000
+                    message: cannot sell no while yes is held for this market
+                Potential Wash Trade:
+                  value:
+                    code: 40310000
+                    message: potential wash trade detected. use complex orders
+              schema:
+                $ref: '#/components/schemas/Error'
           description: |-
             Forbidden
 
-            Buying power or shares is not sufficient.
+            Buying power or shares is not sufficient, a new limit would cross an open order on the other side of the same symbol (a potential wash trade), or the order conflicts with an existing position or open order on the other outcome of the same event contract.
+
+            The wash-trade message says to use a complex order. Event contracts cannot. Price the new order so it does not cross, or cancel the open order.
         '422':
           description: |-
             Unprocessable
@@ -7961,6 +8360,8 @@ paths:
                   $ref: '#/components/examples/CryptoOrderResponse'
                 Equity:
                   $ref: '#/components/examples/EquityOrderResponse'
+                Event Contract:
+                  $ref: '#/components/examples/EventContractOrderResponse'
                 IPO:
                   $ref: '#/components/examples/IPOOrderResponse'
                 MultilegOptions:
@@ -7997,6 +8398,11 @@ paths:
                   limit_price: '155'
                   qty: '4'
                   time_in_force: gtc
+              Event Contract:
+                summary: Adjust an event contract's limit price
+                value:
+                  limit_price: '0.70'
+                  time_in_force: day
               IPO:
                 summary: Update notional on an IPO indication of interest
                 value:
@@ -8016,6 +8422,8 @@ paths:
               examples:
                 Equity:
                   $ref: '#/components/examples/EquityOrderResponse'
+                Event Contract:
+                  $ref: '#/components/examples/EventContractOrderResponse'
                 IPO:
                   $ref: '#/components/examples/IPOOrderResponse'
                 Options:
@@ -8079,6 +8487,7 @@ paths:
                     - body:
                         asset_class: us_equity
                         asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
+                        broker_reason: null
                         canceled_at: null
                         client_order_id: 52f8574c-96d5-49b6-94c1-2570a268434e
                         created_at: '2022-02-04T16:53:29.53427917Z'
@@ -8095,6 +8504,7 @@ paths:
                         notional: null
                         order_class: ''
                         order_type: market
+                        origin: client
                         qty: '2'
                         replaced_at: null
                         replaced_by: null
@@ -8116,6 +8526,7 @@ paths:
                     - body:
                         asset_class: us_equity
                         asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
+                        broker_reason: null
                         canceled_at: null
                         client_order_id: 52f8574c-96d5-49b6-94c1-2570a268434e
                         created_at: '2022-02-04T16:53:29.53427917Z'
@@ -8132,6 +8543,7 @@ paths:
                         notional: null
                         order_class: ''
                         order_type: market
+                        origin: client
                         qty: '2'
                         replaced_at: null
                         replaced_by: null
@@ -9030,6 +9442,20 @@ paths:
               schema:
                 $ref: '#/components/schemas/Watchlist'
           description: Successful response
+        '422':
+          content:
+            application/json:
+              examples:
+                Option Contract Not Addable:
+                  value:
+                    code: 40010001
+                    message: 'option contract is not active or tradable: AAPL250620C00100000'
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: |-
+            Invalid Parameters.
+
+            The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), an option contract is not active or tradable, or a symbol is repeated.
       summary: Create Watchlist
       tags:
         - Watchlists
@@ -9089,6 +9515,20 @@ paths:
               schema:
                 $ref: '#/components/schemas/Watchlist'
           description: Successful response
+        '422':
+          content:
+            application/json:
+              examples:
+                Option Contract Not Addable:
+                  value:
+                    code: 40010001
+                    message: 'option contract is not active or tradable: AAPL250620C00100000'
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: |-
+            Invalid Parameters.
+
+            The symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist.
       summary: Add Asset to Watchlist
       tags:
         - Watchlists
@@ -9115,6 +9555,20 @@ paths:
               schema:
                 $ref: '#/components/schemas/Watchlist'
           description: Successful response
+        '422':
+          content:
+            application/json:
+              examples:
+                Option Contract Not Addable:
+                  value:
+                    code: 40010001
+                    message: 'option contract is not active or tradable: AAPL250620C00100000'
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: |-
+            Invalid Parameters.
+
+            The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable.
       summary: Update Watchlist By Id
       tags:
         - Watchlists
@@ -9148,7 +9602,7 @@ paths:
           schema:
             format: uuid
             type: string
-        - description: symbol name to remove from the watchlist content
+        - description: symbol name to remove from the watchlist content. For an option contract, use its OCC symbol, contract ID or name.
           in: path
           name: symbol
           required: true
@@ -9216,6 +9670,20 @@ paths:
               schema:
                 $ref: '#/components/schemas/Watchlist'
           description: Successful response
+        '422':
+          content:
+            application/json:
+              examples:
+                Option Contract Not Addable:
+                  value:
+                    code: 40010001
+                    message: 'option contract is not active or tradable: AAPL250620C00100000'
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: |-
+            Invalid Parameters.
+
+            The symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist.
       summary: Add Asset to Watchlist By Name
       tags:
         - Watchlists
@@ -9241,6 +9709,20 @@ paths:
               schema:
                 $ref: '#/components/schemas/Watchlist'
           description: Successful response
+        '422':
+          content:
+            application/json:
+              examples:
+                Option Contract Not Addable:
+                  value:
+                    code: 40010001
+                    message: 'option contract is not active or tradable: AAPL250620C00100000'
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: |-
+            Invalid Parameters.
+
+            The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable.
       summary: Update Watchlist By Name
       tags:
         - Watchlists
@@ -9325,7 +9807,8 @@ tags:
   - name: Watchlists
   - name: Account Configurations
   - name: Account Activities
-  - name: Calendar
+  - description: Market calendars and clocks. Trading days, session times, and the current market phase for each supported market.
+    name: Calendar
   - name: Crypto Funding
   - description: Request minting of tokenized assets and list tokenization requests on the Instant Tokenization Network (ITN).
     name: Tokenization

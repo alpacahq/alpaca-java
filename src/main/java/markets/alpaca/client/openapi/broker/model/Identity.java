@@ -56,7 +56,7 @@ import markets.alpaca.client.openapi.broker.http.JSON;
 /**
  * Identity is the model to provide account owner&#39;s identity information. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class Identity implements Serializable {
   private static final long serialVersionUID = 1L;
 
@@ -1137,7 +1137,7 @@ public class Identity implements Serializable {
   }
 
   /**
-   * If this is provided, &#x60;tax_id_type&#x60; is required.
+   * If this is provided, &#x60;tax_id_type&#x60; is required. Not returned in responses; account responses include only &#x60;tax_id_type&#x60; and, for natural persons, an &#x60;identifications&#x60; entry typed with the tax ID type.
    * @return taxId
    */
   @javax.annotation.Nullable

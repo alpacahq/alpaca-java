@@ -25,7 +25,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * Represents the exchange where an asset is traded.  For Stocks: - AMEX - ARCA - BATS - NYSE - NASDAQ - NYSEARCA - OTC - TXSE  For Crypto: - CRYPTO - ERSX - CRXL  For crypto perpetuals: - ASCX  Index symbols: - INDEX  INDEX is the artificial exchange for index symbols such as SPX.
+ * Represents the exchange where an asset is traded.  For Stocks: - AMEX - ARCA - BATS - NYSE - NASDAQ - NYSEARCA - OTC - TXSE  For Crypto: - CRYPTO - ERSX - CRXL  For crypto perpetuals: - ASCX  Index symbols: - INDEX  INDEX is the artificial exchange for index symbols such as SPX.  Can be empty if not applicable (e.g., for options contracts in a watchlist)
  */
 @JsonAdapter(Exchange.Adapter.class)
 public enum Exchange implements Serializable {
@@ -54,7 +54,9 @@ public enum Exchange implements Serializable {
   
   ASCX("ASCX"),
   
-  INDEX("INDEX");
+  INDEX("INDEX"),
+  
+  EMPTY("");
 
   private String value;
 

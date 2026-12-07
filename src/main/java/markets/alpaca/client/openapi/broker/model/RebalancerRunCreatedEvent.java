@@ -52,7 +52,7 @@ import markets.alpaca.client.openapi.broker.http.JSON;
 /**
  * Emitted when a portfolio run is created. &#x60;run&#x60; is the full run snapshot, without order lists.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class RebalancerRunCreatedEvent implements Serializable {
   private static final long serialVersionUID = 1L;
 

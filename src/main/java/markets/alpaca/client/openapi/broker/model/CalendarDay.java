@@ -52,7 +52,7 @@ import markets.alpaca.client.openapi.broker.http.JSON;
 /**
  * A calendar day.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CalendarDay implements Serializable {
   private static final long serialVersionUID = 1L;
 
@@ -80,6 +80,16 @@ public class CalendarDay implements Serializable {
   @SerializedName(SERIALIZED_NAME_LUNCH_START)
   @javax.annotation.Nullable
   private OffsetDateTime lunchStart;
+
+  public static final String SERIALIZED_NAME_OVERNIGHT_END = "overnight_end";
+  @SerializedName(SERIALIZED_NAME_OVERNIGHT_END)
+  @javax.annotation.Nullable
+  private OffsetDateTime overnightEnd;
+
+  public static final String SERIALIZED_NAME_OVERNIGHT_START = "overnight_start";
+  @SerializedName(SERIALIZED_NAME_OVERNIGHT_START)
+  @javax.annotation.Nullable
+  private OffsetDateTime overnightStart;
 
   public static final String SERIALIZED_NAME_POST_END = "post_end";
   @SerializedName(SERIALIZED_NAME_POST_END)
@@ -201,6 +211,44 @@ public class CalendarDay implements Serializable {
 
   public void setLunchStart(@javax.annotation.Nullable OffsetDateTime lunchStart) {
     this.lunchStart = lunchStart;
+  }
+
+
+  public CalendarDay overnightEnd(@javax.annotation.Nullable OffsetDateTime overnightEnd) {
+    this.overnightEnd = overnightEnd;
+    return this;
+  }
+
+  /**
+   * The end time of the overnight session.
+   * @return overnightEnd
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getOvernightEnd() {
+    return overnightEnd;
+  }
+
+  public void setOvernightEnd(@javax.annotation.Nullable OffsetDateTime overnightEnd) {
+    this.overnightEnd = overnightEnd;
+  }
+
+
+  public CalendarDay overnightStart(@javax.annotation.Nullable OffsetDateTime overnightStart) {
+    this.overnightStart = overnightStart;
+    return this;
+  }
+
+  /**
+   * The start time of the overnight session, on the previous calendar day.
+   * @return overnightStart
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getOvernightStart() {
+    return overnightStart;
+  }
+
+  public void setOvernightStart(@javax.annotation.Nullable OffsetDateTime overnightStart) {
+    this.overnightStart = overnightStart;
   }
 
 
@@ -358,6 +406,8 @@ public class CalendarDay implements Serializable {
         Objects.equals(this.date, calendarDay.date) &&
         Objects.equals(this.lunchEnd, calendarDay.lunchEnd) &&
         Objects.equals(this.lunchStart, calendarDay.lunchStart) &&
+        Objects.equals(this.overnightEnd, calendarDay.overnightEnd) &&
+        Objects.equals(this.overnightStart, calendarDay.overnightStart) &&
         Objects.equals(this.postEnd, calendarDay.postEnd) &&
         Objects.equals(this.postStart, calendarDay.postStart) &&
         Objects.equals(this.preEnd, calendarDay.preEnd) &&
@@ -368,7 +418,7 @@ public class CalendarDay implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(coreEnd, coreStart, date, lunchEnd, lunchStart, postEnd, postStart, preEnd, preStart, settlementDate, additionalProperties);
+    return Objects.hash(coreEnd, coreStart, date, lunchEnd, lunchStart, overnightEnd, overnightStart, postEnd, postStart, preEnd, preStart, settlementDate, additionalProperties);
   }
 
   @Override
@@ -380,6 +430,8 @@ public class CalendarDay implements Serializable {
     sb.append("    date: ").append(toIndentedString(date)).append("\n");
     sb.append("    lunchEnd: ").append(toIndentedString(lunchEnd)).append("\n");
     sb.append("    lunchStart: ").append(toIndentedString(lunchStart)).append("\n");
+    sb.append("    overnightEnd: ").append(toIndentedString(overnightEnd)).append("\n");
+    sb.append("    overnightStart: ").append(toIndentedString(overnightStart)).append("\n");
     sb.append("    postEnd: ").append(toIndentedString(postEnd)).append("\n");
     sb.append("    postStart: ").append(toIndentedString(postStart)).append("\n");
     sb.append("    preEnd: ").append(toIndentedString(preEnd)).append("\n");
@@ -404,7 +456,7 @@ public class CalendarDay implements Serializable {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("core_end", "core_start", "date", "lunch_end", "lunch_start", "post_end", "post_start", "pre_end", "pre_start", "settlement_date"));
+    openapiFields = new HashSet<String>(Arrays.asList("core_end", "core_start", "date", "lunch_end", "lunch_start", "overnight_end", "overnight_start", "post_end", "post_start", "pre_end", "pre_start", "settlement_date"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("core_end", "core_start", "date"));

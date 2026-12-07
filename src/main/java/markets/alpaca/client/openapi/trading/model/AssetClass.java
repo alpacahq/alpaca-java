@@ -25,7 +25,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including \&quot;us_equity\&quot; for U.S. equities, \&quot;us_option\&quot; for U.S. options, \&quot;crypto\&quot; for cryptocurrencies, and \&quot;ipo\&quot; for IPO indications of interest/orders. This &#x60;asset_class: ipo&#x60; value is distinct from the assets API &#x60;attributes: [\&quot;ipo\&quot;]&#x60; flag.
+ * This represents the category to which the asset belongs to. It serves to identify the nature of the financial instrument, with options including \&quot;us_equity\&quot; for U.S. equities, \&quot;us_option\&quot; for U.S. options, \&quot;crypto\&quot; for cryptocurrencies, \&quot;event_contract\&quot; for prediction-market event contracts (currently available for paper trading only), and \&quot;ipo\&quot; for IPO indications of interest/orders. This &#x60;asset_class: ipo&#x60; value is distinct from the assets API &#x60;attributes: [\&quot;ipo\&quot;]&#x60; flag.
  */
 @JsonAdapter(AssetClass.Adapter.class)
 public enum AssetClass implements Serializable {
@@ -39,6 +39,8 @@ public enum AssetClass implements Serializable {
   CRYPTO_PERP("crypto_perp"),
   
   TREASURY("treasury"),
+  
+  EVENT_CONTRACT("event_contract"),
   
   CORPORATE("corporate"),
   

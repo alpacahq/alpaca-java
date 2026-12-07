@@ -25,7 +25,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * The market identifier (MIC, BIC, or acronym).
+ * The market identifier. MIC, BIC or acronym.
  */
 @JsonAdapter(Market.Adapter.class)
 public enum Market implements Serializable {
@@ -36,9 +36,15 @@ public enum Market implements Serializable {
   
   BOATS("BOATS"),
   
+  BOSS("BOSS"),
+  
+  BRUCE("BRUCE"),
+  
   CEUX("CEUX"),
   
   CHIX("CHIX"),
+  
+  FX("FX"),
   
   HKEX("HKEX"),
   
@@ -47,6 +53,10 @@ public enum Market implements Serializable {
   IEXG("IEXG"),
   
   ISE("ISE"),
+  
+  JPX("JPX"),
+  
+  KRX("KRX"),
   
   LSE("LSE"),
   
@@ -70,29 +80,47 @@ public enum Market implements Serializable {
   
   TADAWUL("TADAWUL"),
   
+  XADS("XADS"),
+  
   XAMS("XAMS"),
   
   XBRU("XBRU"),
   
+  XCSE("XCSE"),
+  
   XDUB("XDUB"),
+  
+  XDFM("XDFM"),
   
   XETR("XETR"),
   
   XETRA("XETRA"),
   
+  XHEL("XHEL"),
+  
   XHKG("XHKG"),
+  
+  XKRX("XKRX"),
   
   XLIS("XLIS"),
   
   XLON("XLON"),
   
+  XMIL("XMIL"),
+  
   XNAS("XNAS"),
   
   XNYS("XNYS"),
   
+  XOSL("XOSL"),
+  
   XPAR("XPAR"),
   
-  XSAU("XSAU");
+  XSAU("XSAU"),
+  
+  XSTO("XSTO"),
+  
+  XTKS("XTKS");
 
   private String value;
 
