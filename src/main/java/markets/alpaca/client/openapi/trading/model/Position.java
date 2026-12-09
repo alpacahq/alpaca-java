@@ -24,6 +24,7 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.UUID;
 import markets.alpaca.client.openapi.trading.model.AssetClass;
+import markets.alpaca.client.openapi.trading.model.EventOutcome;
 import markets.alpaca.client.openapi.trading.model.ExchangeForPosition;
 import markets.alpaca.client.openapi.trading.model.USDPositionValues;
 import java.io.Serializable;
@@ -55,7 +56,7 @@ import markets.alpaca.client.openapi.trading.http.JSON;
 /**
  * The positions API provides information about an account&#39;s current open positions. The response will include information such as cost basis, shares traded, and market value, which will be updated live as price information is updated. Once a position is closed, it will no longer be queryable through this API.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class Position implements Serializable {
   private static final long serialVersionUID = 1L;
 
@@ -98,6 +99,11 @@ public class Position implements Serializable {
   @SerializedName(SERIALIZED_NAME_CURRENT_PRICE)
   @javax.annotation.Nonnull
   private String currentPrice;
+
+  public static final String SERIALIZED_NAME_EVENT_OUTCOME = "event_outcome";
+  @SerializedName(SERIALIZED_NAME_EVENT_OUTCOME)
+  @javax.annotation.Nullable
+  private EventOutcome eventOutcome;
 
   public static final String SERIALIZED_NAME_EXCHANGE = "exchange";
   @SerializedName(SERIALIZED_NAME_EXCHANGE)
@@ -373,6 +379,25 @@ public class Position implements Serializable {
 
   public void setCurrentPrice(@javax.annotation.Nonnull String currentPrice) {
     this.currentPrice = currentPrice;
+  }
+
+
+  public Position eventOutcome(@javax.annotation.Nullable EventOutcome eventOutcome) {
+    this.eventOutcome = eventOutcome;
+    return this;
+  }
+
+  /**
+   * Get eventOutcome
+   * @return eventOutcome
+   */
+  @javax.annotation.Nullable
+  public EventOutcome getEventOutcome() {
+    return eventOutcome;
+  }
+
+  public void setEventOutcome(@javax.annotation.Nullable EventOutcome eventOutcome) {
+    this.eventOutcome = eventOutcome;
   }
 
 
@@ -704,6 +729,7 @@ public class Position implements Serializable {
         Objects.equals(this.changeToday, position.changeToday) &&
         Objects.equals(this.costBasis, position.costBasis) &&
         Objects.equals(this.currentPrice, position.currentPrice) &&
+        Objects.equals(this.eventOutcome, position.eventOutcome) &&
         Objects.equals(this.exchange, position.exchange) &&
         Objects.equals(this.lastdayPrice, position.lastdayPrice) &&
         Objects.equals(this.marketValue, position.marketValue) &&
@@ -723,7 +749,7 @@ public class Position implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(assetClass, assetId, assetMarginable, avgEntryPrice, avgEntrySwapRate, changeToday, costBasis, currentPrice, exchange, lastdayPrice, marketValue, prevSwapRate, qty, qtyAvailable, side, swapRate, symbol, unrealizedIntradayPl, unrealizedIntradayPlpc, unrealizedPl, unrealizedPlpc, usd, additionalProperties);
+    return Objects.hash(assetClass, assetId, assetMarginable, avgEntryPrice, avgEntrySwapRate, changeToday, costBasis, currentPrice, eventOutcome, exchange, lastdayPrice, marketValue, prevSwapRate, qty, qtyAvailable, side, swapRate, symbol, unrealizedIntradayPl, unrealizedIntradayPlpc, unrealizedPl, unrealizedPlpc, usd, additionalProperties);
   }
 
   @Override
@@ -738,6 +764,7 @@ public class Position implements Serializable {
     sb.append("    changeToday: ").append(toIndentedString(changeToday)).append("\n");
     sb.append("    costBasis: ").append(toIndentedString(costBasis)).append("\n");
     sb.append("    currentPrice: ").append(toIndentedString(currentPrice)).append("\n");
+    sb.append("    eventOutcome: ").append(toIndentedString(eventOutcome)).append("\n");
     sb.append("    exchange: ").append(toIndentedString(exchange)).append("\n");
     sb.append("    lastdayPrice: ").append(toIndentedString(lastdayPrice)).append("\n");
     sb.append("    marketValue: ").append(toIndentedString(marketValue)).append("\n");
@@ -771,7 +798,7 @@ public class Position implements Serializable {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("asset_class", "asset_id", "asset_marginable", "avg_entry_price", "avg_entry_swap_rate", "change_today", "cost_basis", "current_price", "exchange", "lastday_price", "market_value", "prev_swap_rate", "qty", "qty_available", "side", "swap_rate", "symbol", "unrealized_intraday_pl", "unrealized_intraday_plpc", "unrealized_pl", "unrealized_plpc", "usd"));
+    openapiFields = new HashSet<String>(Arrays.asList("asset_class", "asset_id", "asset_marginable", "avg_entry_price", "avg_entry_swap_rate", "change_today", "cost_basis", "current_price", "event_outcome", "exchange", "lastday_price", "market_value", "prev_swap_rate", "qty", "qty_available", "side", "swap_rate", "symbol", "unrealized_intraday_pl", "unrealized_intraday_plpc", "unrealized_pl", "unrealized_plpc", "usd"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("asset_class", "asset_id", "asset_marginable", "avg_entry_price", "change_today", "cost_basis", "current_price", "exchange", "lastday_price", "market_value", "qty", "side", "symbol", "unrealized_intraday_pl", "unrealized_intraday_plpc", "unrealized_pl", "unrealized_plpc"));
@@ -816,6 +843,10 @@ public class Position implements Serializable {
       }
       if (!jsonObj.get("current_price").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `current_price` to be a primitive type in the JSON string but got `%s`", jsonObj.get("current_price").toString()));
+      }
+      // validate the optional field `event_outcome`
+      if (jsonObj.get("event_outcome") != null && !jsonObj.get("event_outcome").isJsonNull()) {
+        EventOutcome.validateJsonElement(jsonObj.get("event_outcome"));
       }
       // validate the required field `exchange`
       ExchangeForPosition.validateJsonElement(jsonObj.get("exchange"));

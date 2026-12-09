@@ -29,6 +29,7 @@ import java.io.IOException;
 
 import markets.alpaca.client.openapi.trading.model.CanceledOrderResponse;
 import markets.alpaca.client.openapi.trading.model.CreateOrderRequest;
+import markets.alpaca.client.openapi.trading.model.Error;
 import markets.alpaca.client.openapi.trading.model.Order;
 import markets.alpaca.client.openapi.trading.model.PatchOrderRequest;
 import java.util.UUID;
@@ -968,7 +969,7 @@ public class OrdersApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden  Buying power or shares is not sufficient. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden  Buying power or shares is not sufficient, a new limit would cross an open order on the other side of the same symbol (a potential wash trade), or the order conflicts with an existing position or open order on the other outcome of the same event contract.  The wash-trade message says to use a complex order. Event contracts cannot. Price the new order so it does not cross, or cancel the open order. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable  Input parameters are not recognized. </td><td>  -  </td></tr>
      </table>
      */
@@ -1039,7 +1040,7 @@ public class OrdersApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden  Buying power or shares is not sufficient. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden  Buying power or shares is not sufficient, a new limit would cross an open order on the other side of the same symbol (a potential wash trade), or the order conflicts with an existing position or open order on the other outcome of the same event contract.  The wash-trade message says to use a complex order. Event contracts cannot. Price the new order so it does not cross, or cancel the open order. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable  Input parameters are not recognized. </td><td>  -  </td></tr>
      </table>
      */
@@ -1059,7 +1060,7 @@ public class OrdersApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden  Buying power or shares is not sufficient. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden  Buying power or shares is not sufficient, a new limit would cross an open order on the other side of the same symbol (a potential wash trade), or the order conflicts with an existing position or open order on the other outcome of the same event contract.  The wash-trade message says to use a complex order. Event contracts cannot. Price the new order so it does not cross, or cancel the open order. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable  Input parameters are not recognized. </td><td>  -  </td></tr>
      </table>
      */
@@ -1081,7 +1082,7 @@ public class OrdersApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Successful response </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Forbidden  Buying power or shares is not sufficient. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Forbidden  Buying power or shares is not sufficient, a new limit would cross an open order on the other side of the same symbol (a potential wash trade), or the order conflicts with an existing position or open order on the other outcome of the same event contract.  The wash-trade message says to use a complex order. Event contracts cannot. Price the new order so it does not cross, or cancel the open order. </td><td>  -  </td></tr>
         <tr><td> 422 </td><td> Unprocessable  Input parameters are not recognized. </td><td>  -  </td></tr>
      </table>
      */

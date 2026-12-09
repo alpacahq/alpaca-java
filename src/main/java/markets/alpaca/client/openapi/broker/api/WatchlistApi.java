@@ -28,6 +28,7 @@ import java.io.IOException;
 
 
 import markets.alpaca.client.openapi.broker.model.CreateWatchlistRequest;
+import markets.alpaca.client.openapi.broker.model.Error;
 import markets.alpaca.client.openapi.broker.model.PostV1TradingAccountsAccountIdWatchlistsWatchlistIdRequest;
 import java.util.UUID;
 import markets.alpaca.client.openapi.broker.model.Watchlist;
@@ -115,6 +116,7 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Newly created watchlist </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), an option contract is not active or tradable, or a symbol is repeated. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createWatchlistForAccountCall(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nullable CreateWatchlistRequest createWatchlistRequest, final ApiCallback _callback) throws ApiException {
@@ -186,6 +188,7 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Newly created watchlist </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), an option contract is not active or tradable, or a symbol is repeated. </td><td>  -  </td></tr>
      </table>
      */
     public Watchlist createWatchlistForAccount(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nullable CreateWatchlistRequest createWatchlistRequest) throws ApiException {
@@ -205,6 +208,7 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Newly created watchlist </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), an option contract is not active or tradable, or a symbol is repeated. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<Watchlist> createWatchlistForAccountWithHttpInfo(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nullable CreateWatchlistRequest createWatchlistRequest) throws ApiException {
@@ -226,6 +230,7 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Newly created watchlist </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), an option contract is not active or tradable, or a symbol is repeated. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createWatchlistForAccountAsync(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nullable CreateWatchlistRequest createWatchlistRequest, final ApiCallback<Watchlist> _callback) throws ApiException {
@@ -239,7 +244,7 @@ public class WatchlistApi {
      * Build call for deleteDELETEV1TradingAccountsAccountIdWatchlistsWatchlistIdSymbol
      * @param accountId Account identifier. (required)
      * @param watchlistId The Watchlist ID (required)
-     * @param symbol The symbol  (required)
+     * @param symbol The symbol to remove. For an option contract, use its OCC symbol, contract ID or name. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -323,7 +328,7 @@ public class WatchlistApi {
      * Delete one entry for an asset by symbol name
      * @param accountId Account identifier. (required)
      * @param watchlistId The Watchlist ID (required)
-     * @param symbol The symbol  (required)
+     * @param symbol The symbol to remove. For an option contract, use its OCC symbol, contract ID or name. (required)
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -342,7 +347,7 @@ public class WatchlistApi {
      * Delete one entry for an asset by symbol name
      * @param accountId Account identifier. (required)
      * @param watchlistId The Watchlist ID (required)
-     * @param symbol The symbol  (required)
+     * @param symbol The symbol to remove. For an option contract, use its OCC symbol, contract ID or name. (required)
      * @return ApiResponse&lt;Void&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -363,7 +368,7 @@ public class WatchlistApi {
      * Delete one entry for an asset by symbol name
      * @param accountId Account identifier. (required)
      * @param watchlistId The Watchlist ID (required)
-     * @param symbol The symbol  (required)
+     * @param symbol The symbol to remove. For an option contract, use its OCC symbol, contract ID or name. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -790,8 +795,8 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> The requested watchlist is not found, or one of the symbols is not found in the assets </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Some parameters are not valid </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The requested watchlist is not found. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call postV1TradingAccountsAccountIdWatchlistsWatchlistIdCall(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nonnull UUID watchlistId, @javax.annotation.Nullable PostV1TradingAccountsAccountIdWatchlistsWatchlistIdRequest postV1TradingAccountsAccountIdWatchlistsWatchlistIdRequest, final ApiCallback _callback) throws ApiException {
@@ -870,8 +875,8 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> The requested watchlist is not found, or one of the symbols is not found in the assets </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Some parameters are not valid </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The requested watchlist is not found. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist. </td><td>  -  </td></tr>
      </table>
      */
     public Watchlist postV1TradingAccountsAccountIdWatchlistsWatchlistId(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nonnull UUID watchlistId, @javax.annotation.Nullable PostV1TradingAccountsAccountIdWatchlistsWatchlistIdRequest postV1TradingAccountsAccountIdWatchlistsWatchlistIdRequest) throws ApiException {
@@ -892,8 +897,8 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> The requested watchlist is not found, or one of the symbols is not found in the assets </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Some parameters are not valid </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The requested watchlist is not found. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<Watchlist> postV1TradingAccountsAccountIdWatchlistsWatchlistIdWithHttpInfo(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nonnull UUID watchlistId, @javax.annotation.Nullable PostV1TradingAccountsAccountIdWatchlistsWatchlistIdRequest postV1TradingAccountsAccountIdWatchlistsWatchlistIdRequest) throws ApiException {
@@ -916,8 +921,8 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> OK </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> The requested watchlist is not found, or one of the symbols is not found in the assets </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> Some parameters are not valid </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> The requested watchlist is not found. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The symbol or option contract is not found (expired contracts count as not found), the option contract is not active or tradable, or the symbol is already in the watchlist. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call postV1TradingAccountsAccountIdWatchlistsWatchlistIdAsync(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nonnull UUID watchlistId, @javax.annotation.Nullable PostV1TradingAccountsAccountIdWatchlistsWatchlistIdRequest postV1TradingAccountsAccountIdWatchlistsWatchlistIdRequest, final ApiCallback<Watchlist> _callback) throws ApiException {
@@ -940,6 +945,7 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Updated watchlist. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call replaceWatchlistForAccountByIdCall(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nonnull UUID watchlistId, @javax.annotation.Nullable CreateWatchlistRequest createWatchlistRequest, final ApiCallback _callback) throws ApiException {
@@ -1018,6 +1024,7 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Updated watchlist. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable. </td><td>  -  </td></tr>
      </table>
      */
     public Watchlist replaceWatchlistForAccountById(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nonnull UUID watchlistId, @javax.annotation.Nullable CreateWatchlistRequest createWatchlistRequest) throws ApiException {
@@ -1038,6 +1045,7 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Updated watchlist. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable. </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<Watchlist> replaceWatchlistForAccountByIdWithHttpInfo(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nonnull UUID watchlistId, @javax.annotation.Nullable CreateWatchlistRequest createWatchlistRequest) throws ApiException {
@@ -1060,6 +1068,7 @@ public class WatchlistApi {
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
         <tr><td> 200 </td><td> Updated watchlist. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> Invalid Parameters.  The name is longer than 64 characters or already used, a symbol or option contract is not found (expired contracts count as not found), or an option contract that is not already in the watchlist is not active or tradable. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call replaceWatchlistForAccountByIdAsync(@javax.annotation.Nonnull UUID accountId, @javax.annotation.Nonnull UUID watchlistId, @javax.annotation.Nullable CreateWatchlistRequest createWatchlistRequest, final ApiCallback<Watchlist> _callback) throws ApiException {

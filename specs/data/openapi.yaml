@@ -264,12 +264,9 @@ components:
         type: string
     end_user_id:
       description: |
-        For Broker API partners that make requests on behalf of their end users. It
-        identifies the end user so usage can be reported per end user. It is not used
-        for authentication or authorization.
+        For Broker API partners that make requests on behalf of their end users. It identifies the end user so usage can be reported per end user. It is not used for authentication or authorization.
 
-        The value must be a UUID. Requests with a malformed value are rejected with
-        `400`.
+        The value must be a UUID. Requests with a malformed value are rejected with `400`.
       example: 6f1c3a52-8d4e-4b7a-9c21-3e8f0d4b6a17
       in: header
       name: End-User-Id
@@ -576,6 +573,7 @@ components:
     stock_v3_latest_feed:
       description: |
         The source feed of the data. All feeds require a subscription.
+         - `delayed_xlon`: London Stock Exchange (LSE) with a 15 minute delay
          - `euroctp`: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues
          - `xetr`: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)
          - `xhkg`: Hong Kong Stock Exchange (HKEX)
@@ -4308,6 +4306,7 @@ components:
       type: object
     stock_v3_latest_feed:
       enum:
+        - delayed_xlon
         - euroctp
         - xetr
         - xhkg
@@ -5203,27 +5202,7 @@ paths:
                           - SPCX
                         updated_at: '2026-10-21T15:02:10Z'
                         url: https://www.moomoo.com/stock/SPCX-US/news?chain_id=Name1K9-3FXPhg.1lcj000&global_content=%7B%22promote_id%22%3A13764,%22sub_promote_id%22%3A64,%22f%22%3A%22www.moomoo.com%2Fcommunity%2Fprofile%2F105275796%2Fpost%2Fall%22%7D
-                      - author: Badar Shaikh
-                        content: <p>It was yet another eventful week for <strong>Tesla Inc</strong> (NASDAQ:TSLA) and CEO <strong>Elon Musk</strong> amid the Roadster's high-flying debut, questions about
-                          a possible SpaceX merger and more.</p>
-                        created_at: '2026-10-18T12:51:02Z'
-                        headline: 'This Week in TSLA: Roadster''s Flying Debut, Cybercab Speeding in School Zones, SpaceX Merger and More'
-                        id: 62429279
-                        images:
-                          - size: large
-                            url: https://cdn.benzinga.com/files/images/story/2026/10/18/Kaunas--Lithuania-2022---April-14-Tesla-.jpg?width=2048&height=1536
-                          - size: small
-                            url: https://cdn.benzinga.com/files/images/story/2026/10/18/Kaunas--Lithuania-2022---April-14-Tesla-.jpg?width=1024&height=768
-                          - size: thumb
-                            url: https://cdn.benzinga.com/files/images/story/2026/10/18/Kaunas--Lithuania-2022---April-14-Tesla-.jpg?width=250&height=187
-                        source: benzinga
-                        summary: This week, Tesla unveiled its flying Roadster, faced Cybercab questions and merger speculation with SpaceX.
-                        symbols:
-                          - SPCX
-                          - TSLA
-                        updated_at: '2026-10-18T12:51:02Z'
-                        url: https://www.benzinga.com/markets/tech/26/10/62429279/this-week-in-tsla-roadsters-flying-debut-cybercab-speeding-in-school-zones-spacex-merger-and-more
-                    next_page_token: MTc5MjMyNzg2MjAwMDAwMDAwMHw2MjQyOTI3OQ==
+                    next_page_token: MTc5MjU5NDkzMDAwMDAwMDAwMHwxMDA1MzYxNDU=
               schema:
                 $ref: '#/components/schemas/news_resp'
           description: OK

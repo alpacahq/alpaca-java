@@ -26,11 +26,13 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import markets.alpaca.client.openapi.trading.model.AssetClass;
+import markets.alpaca.client.openapi.trading.model.BrokerReason;
 import markets.alpaca.client.openapi.trading.model.OrderClass;
 import markets.alpaca.client.openapi.trading.model.OrderGroupRole;
 import markets.alpaca.client.openapi.trading.model.OrderSide;
 import markets.alpaca.client.openapi.trading.model.OrderStatus;
 import markets.alpaca.client.openapi.trading.model.OrderType;
+import markets.alpaca.client.openapi.trading.model.Origin;
 import markets.alpaca.client.openapi.trading.model.PositionIntent;
 import markets.alpaca.client.openapi.trading.model.TimeInForce;
 import java.io.Serializable;
@@ -62,7 +64,7 @@ import markets.alpaca.client.openapi.trading.http.JSON;
 /**
  * This is copy of Order response schemas as a workaround of displaying issue of nested Order recursively for legs
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class OrderLeg implements Serializable {
   private static final long serialVersionUID = 1L;
 
@@ -75,6 +77,11 @@ public class OrderLeg implements Serializable {
   @SerializedName(SERIALIZED_NAME_ASSET_ID)
   @javax.annotation.Nullable
   private UUID assetId;
+
+  public static final String SERIALIZED_NAME_BROKER_REASON = "broker_reason";
+  @SerializedName(SERIALIZED_NAME_BROKER_REASON)
+  @javax.annotation.Nullable
+  private BrokerReason brokerReason;
 
   public static final String SERIALIZED_NAME_CANCELED_AT = "canceled_at";
   @SerializedName(SERIALIZED_NAME_CANCELED_AT)
@@ -166,6 +173,11 @@ public class OrderLeg implements Serializable {
   @SerializedName(SERIALIZED_NAME_ORDER_TYPE)
   @javax.annotation.Nullable
   private String orderType;
+
+  public static final String SERIALIZED_NAME_ORIGIN = "origin";
+  @SerializedName(SERIALIZED_NAME_ORIGIN)
+  @javax.annotation.Nullable
+  private Origin origin;
 
   public static final String SERIALIZED_NAME_POSITION_INTENT = "position_intent";
   @SerializedName(SERIALIZED_NAME_POSITION_INTENT)
@@ -280,6 +292,25 @@ public class OrderLeg implements Serializable {
 
   public void setAssetId(@javax.annotation.Nullable UUID assetId) {
     this.assetId = assetId;
+  }
+
+
+  public OrderLeg brokerReason(@javax.annotation.Nullable BrokerReason brokerReason) {
+    this.brokerReason = brokerReason;
+    return this;
+  }
+
+  /**
+   * Why Alpaca initiated the order. Set only when &#x60;origin&#x60; is &#x60;broker&#x60;; otherwise &#x60;null&#x60;.
+   * @return brokerReason
+   */
+  @javax.annotation.Nullable
+  public BrokerReason getBrokerReason() {
+    return brokerReason;
+  }
+
+  public void setBrokerReason(@javax.annotation.Nullable BrokerReason brokerReason) {
+    this.brokerReason = brokerReason;
   }
 
 
@@ -637,6 +668,25 @@ public class OrderLeg implements Serializable {
   }
 
 
+  public OrderLeg origin(@javax.annotation.Nullable Origin origin) {
+    this.origin = origin;
+    return this;
+  }
+
+  /**
+   * Who initiated the order. &#x60;null&#x60; for orders created before this field was introduced.
+   * @return origin
+   */
+  @javax.annotation.Nullable
+  public Origin getOrigin() {
+    return origin;
+  }
+
+  public void setOrigin(@javax.annotation.Nullable Origin origin) {
+    this.origin = origin;
+  }
+
+
   public OrderLeg positionIntent(@javax.annotation.Nullable PositionIntent positionIntent) {
     this.positionIntent = positionIntent;
     return this;
@@ -978,6 +1028,7 @@ public class OrderLeg implements Serializable {
     OrderLeg orderLeg = (OrderLeg) o;
     return Objects.equals(this.assetClass, orderLeg.assetClass) &&
         Objects.equals(this.assetId, orderLeg.assetId) &&
+        Objects.equals(this.brokerReason, orderLeg.brokerReason) &&
         Objects.equals(this.canceledAt, orderLeg.canceledAt) &&
         Objects.equals(this.clientOrderId, orderLeg.clientOrderId) &&
         Objects.equals(this.createdAt, orderLeg.createdAt) &&
@@ -996,6 +1047,7 @@ public class OrderLeg implements Serializable {
         Objects.equals(this.notional, orderLeg.notional) &&
         Objects.equals(this.orderClass, orderLeg.orderClass) &&
         Objects.equals(this.orderType, orderLeg.orderType) &&
+        Objects.equals(this.origin, orderLeg.origin) &&
         Objects.equals(this.positionIntent, orderLeg.positionIntent) &&
         Objects.equals(this.qty, orderLeg.qty) &&
         Objects.equals(this.replacedAt, orderLeg.replacedAt) &&
@@ -1016,7 +1068,7 @@ public class OrderLeg implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(assetClass, assetId, canceledAt, clientOrderId, createdAt, expiredAt, extendedHours, failedAt, filledAt, filledAvgPrice, filledQty, groupId, groupRole, hwm, id, legs, limitPrice, notional, orderClass, orderType, positionIntent, qty, replacedAt, replacedBy, replaces, side, status, stopPrice, submittedAt, symbol, timeInForce, trailPercent, trailPrice, type, updatedAt, additionalProperties);
+    return Objects.hash(assetClass, assetId, brokerReason, canceledAt, clientOrderId, createdAt, expiredAt, extendedHours, failedAt, filledAt, filledAvgPrice, filledQty, groupId, groupRole, hwm, id, legs, limitPrice, notional, orderClass, orderType, origin, positionIntent, qty, replacedAt, replacedBy, replaces, side, status, stopPrice, submittedAt, symbol, timeInForce, trailPercent, trailPrice, type, updatedAt, additionalProperties);
   }
 
   @Override
@@ -1025,6 +1077,7 @@ public class OrderLeg implements Serializable {
     sb.append("class OrderLeg {\n");
     sb.append("    assetClass: ").append(toIndentedString(assetClass)).append("\n");
     sb.append("    assetId: ").append(toIndentedString(assetId)).append("\n");
+    sb.append("    brokerReason: ").append(toIndentedString(brokerReason)).append("\n");
     sb.append("    canceledAt: ").append(toIndentedString(canceledAt)).append("\n");
     sb.append("    clientOrderId: ").append(toIndentedString(clientOrderId)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
@@ -1043,6 +1096,7 @@ public class OrderLeg implements Serializable {
     sb.append("    notional: ").append(toIndentedString(notional)).append("\n");
     sb.append("    orderClass: ").append(toIndentedString(orderClass)).append("\n");
     sb.append("    orderType: ").append(toIndentedString(orderType)).append("\n");
+    sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    positionIntent: ").append(toIndentedString(positionIntent)).append("\n");
     sb.append("    qty: ").append(toIndentedString(qty)).append("\n");
     sb.append("    replacedAt: ").append(toIndentedString(replacedAt)).append("\n");
@@ -1077,7 +1131,7 @@ public class OrderLeg implements Serializable {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("asset_class", "asset_id", "canceled_at", "client_order_id", "created_at", "expired_at", "extended_hours", "failed_at", "filled_at", "filled_avg_price", "filled_qty", "group_id", "group_role", "hwm", "id", "legs", "limit_price", "notional", "order_class", "order_type", "position_intent", "qty", "replaced_at", "replaced_by", "replaces", "side", "status", "stop_price", "submitted_at", "symbol", "time_in_force", "trail_percent", "trail_price", "type", "updated_at"));
+    openapiFields = new HashSet<String>(Arrays.asList("asset_class", "asset_id", "broker_reason", "canceled_at", "client_order_id", "created_at", "expired_at", "extended_hours", "failed_at", "filled_at", "filled_avg_price", "filled_qty", "group_id", "group_role", "hwm", "id", "legs", "limit_price", "notional", "order_class", "order_type", "origin", "position_intent", "qty", "replaced_at", "replaced_by", "replaces", "side", "status", "stop_price", "submitted_at", "symbol", "time_in_force", "trail_percent", "trail_price", "type", "updated_at"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("notional", "qty", "side", "symbol", "time_in_force", "type"));
@@ -1109,6 +1163,10 @@ public class OrderLeg implements Serializable {
       }
       if ((jsonObj.get("asset_id") != null && !jsonObj.get("asset_id").isJsonNull()) && !jsonObj.get("asset_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `asset_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("asset_id").toString()));
+      }
+      // validate the optional field `broker_reason`
+      if (jsonObj.get("broker_reason") != null && !jsonObj.get("broker_reason").isJsonNull()) {
+        BrokerReason.validateJsonElement(jsonObj.get("broker_reason"));
       }
       if ((jsonObj.get("client_order_id") != null && !jsonObj.get("client_order_id").isJsonNull()) && !jsonObj.get("client_order_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `client_order_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("client_order_id").toString()));
@@ -1148,6 +1206,10 @@ public class OrderLeg implements Serializable {
       }
       if ((jsonObj.get("order_type") != null && !jsonObj.get("order_type").isJsonNull()) && !jsonObj.get("order_type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `order_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("order_type").toString()));
+      }
+      // validate the optional field `origin`
+      if (jsonObj.get("origin") != null && !jsonObj.get("origin").isJsonNull()) {
+        Origin.validateJsonElement(jsonObj.get("origin"));
       }
       // validate the optional field `position_intent`
       if (jsonObj.get("position_intent") != null && !jsonObj.get("position_intent").isJsonNull()) {

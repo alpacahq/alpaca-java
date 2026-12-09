@@ -25,7 +25,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * The order classes supported by Alpaca vary based on the order&#39;s security type. The following provides a comprehensive breakdown of the supported order classes for each category:   - Equity trading: simple (or \&quot;\&quot;), oco, oto, bracket.   - Options trading:     - simple (or \&quot;\&quot;)     - mleg (required for multi-leg complex option strategies)   - Crypto trading: simple (or \&quot;\&quot;).
+ * The order classes supported by Alpaca vary based on the order&#39;s security type. The following provides a comprehensive breakdown of the supported order classes for each category:   - Equity trading: simple (or \&quot;\&quot;), oco, oto, bracket.   - Options trading:     - simple (or \&quot;\&quot;)     - mleg (required for multi-leg complex option strategies)   - Crypto trading: simple (or \&quot;\&quot;).   - Event contract trading: simple (or \&quot;\&quot;).
  */
 @JsonAdapter(OrderClass.Adapter.class)
 public enum OrderClass implements Serializable {

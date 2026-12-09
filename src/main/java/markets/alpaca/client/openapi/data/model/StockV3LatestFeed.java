@@ -30,6 +30,8 @@ import com.google.gson.stream.JsonWriter;
 @JsonAdapter(StockV3LatestFeed.Adapter.class)
 public enum StockV3LatestFeed implements Serializable {
   
+  DELAYED_XLON("delayed_xlon"),
+  
   EUROCTP("euroctp"),
   
   XETR("xetr"),

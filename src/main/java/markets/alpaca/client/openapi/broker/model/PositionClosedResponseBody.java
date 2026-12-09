@@ -27,6 +27,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import markets.alpaca.client.openapi.broker.model.AssetClass;
+import markets.alpaca.client.openapi.broker.model.BrokerReason;
 import markets.alpaca.client.openapi.broker.model.ClosePositionError;
 import markets.alpaca.client.openapi.broker.model.CommissionType;
 import markets.alpaca.client.openapi.broker.model.Order;
@@ -36,6 +37,7 @@ import markets.alpaca.client.openapi.broker.model.OrderLeg;
 import markets.alpaca.client.openapi.broker.model.OrderSide;
 import markets.alpaca.client.openapi.broker.model.OrderStatus;
 import markets.alpaca.client.openapi.broker.model.OrderType;
+import markets.alpaca.client.openapi.broker.model.Origin;
 import markets.alpaca.client.openapi.broker.model.PositionIntent;
 import markets.alpaca.client.openapi.broker.model.TimeInForce;
 import java.io.Serializable;
@@ -75,7 +77,7 @@ import com.google.gson.JsonParseException;
 
 import markets.alpaca.client.openapi.broker.http.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class PositionClosedResponseBody extends AbstractOpenApiSchema implements Serializable {
     private static final Logger log = Logger.getLogger(PositionClosedResponseBody.class.getName());
 

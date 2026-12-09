@@ -86,7 +86,7 @@ public final class TradingApiExample {
     ExampleSupport.printSection("Portfolio History");
     var history =
         portfolio.getAccountPortfolioHistory(
-            "1M", PortfolioHistoryTimeframe._1_D, null, null, null, null, null, null);
+            "1M", PortfolioHistoryTimeframe._1_D, null, null, null, null, null, null, null, null);
     System.out.printf(
         "equity points=%d%n", history.getEquity() == null ? 0 : history.getEquity().size());
 

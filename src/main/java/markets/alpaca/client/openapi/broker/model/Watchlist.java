@@ -53,9 +53,9 @@ import java.util.Set;
 import markets.alpaca.client.openapi.broker.http.JSON;
 
 /**
- * Represents a set of securities observed by a user.
+ * Represents a set of securities observed by a user.  An option contract item has class &#x60;us_option&#x60;, its contract ID as &#x60;id&#x60;, and an empty &#x60;exchange&#x60;. Only &#x60;symbol&#x60;, &#x60;name&#x60;, &#x60;status&#x60; and &#x60;tradable&#x60; describe the contract; the other asset fields are either omitted or returned with placeholder values (&#x60;false&#x60;, &#x60;0&#x60;, &#x60;\&quot;0\&quot;&#x60; or &#x60;[]&#x60;) and do not apply to options. Expired contracts are left out of the list. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class Watchlist implements Serializable {
   private static final long serialVersionUID = 1L;
 

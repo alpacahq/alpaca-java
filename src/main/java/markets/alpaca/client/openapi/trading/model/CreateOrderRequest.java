@@ -20,12 +20,14 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import markets.alpaca.client.openapi.trading.model.AdvancedInstructions;
 import markets.alpaca.client.openapi.trading.model.CreateOrderRequestStopLoss;
 import markets.alpaca.client.openapi.trading.model.CreateOrderRequestTakeProfit;
+import markets.alpaca.client.openapi.trading.model.EventOutcome;
 import markets.alpaca.client.openapi.trading.model.MLegOrderLeg;
 import markets.alpaca.client.openapi.trading.model.OrderClass;
 import markets.alpaca.client.openapi.trading.model.OrderSide;
@@ -61,7 +63,7 @@ import markets.alpaca.client.openapi.trading.http.JSON;
 /**
  * Represents a request to create an order.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CreateOrderRequest implements Serializable {
   private static final long serialVersionUID = 1L;
 
@@ -74,6 +76,16 @@ public class CreateOrderRequest implements Serializable {
   @SerializedName(SERIALIZED_NAME_CLIENT_ORDER_ID)
   @javax.annotation.Nullable
   private String clientOrderId;
+
+  public static final String SERIALIZED_NAME_EVENT_OUTCOME = "event_outcome";
+  @SerializedName(SERIALIZED_NAME_EVENT_OUTCOME)
+  @javax.annotation.Nullable
+  private EventOutcome eventOutcome;
+
+  public static final String SERIALIZED_NAME_EXPIRES_AT = "expires_at";
+  @SerializedName(SERIALIZED_NAME_EXPIRES_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime expiresAt;
 
   public static final String SERIALIZED_NAME_EXTENDED_HOURS = "extended_hours";
   @SerializedName(SERIALIZED_NAME_EXTENDED_HOURS)
@@ -196,13 +208,51 @@ public class CreateOrderRequest implements Serializable {
   }
 
 
+  public CreateOrderRequest eventOutcome(@javax.annotation.Nullable EventOutcome eventOutcome) {
+    this.eventOutcome = eventOutcome;
+    return this;
+  }
+
+  /**
+   * Get eventOutcome
+   * @return eventOutcome
+   */
+  @javax.annotation.Nullable
+  public EventOutcome getEventOutcome() {
+    return eventOutcome;
+  }
+
+  public void setEventOutcome(@javax.annotation.Nullable EventOutcome eventOutcome) {
+    this.eventOutcome = eventOutcome;
+  }
+
+
+  public CreateOrderRequest expiresAt(@javax.annotation.Nullable OffsetDateTime expiresAt) {
+    this.expiresAt = expiresAt;
+    return this;
+  }
+
+  /**
+   * Required when &#x60;time_in_force&#x60; is &#x60;gtd&#x60;. Must be in the future. Rejected for every other time in force.
+   * @return expiresAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getExpiresAt() {
+    return expiresAt;
+  }
+
+  public void setExpiresAt(@javax.annotation.Nullable OffsetDateTime expiresAt) {
+    this.expiresAt = expiresAt;
+  }
+
+
   public CreateOrderRequest extendedHours(@javax.annotation.Nullable Boolean extendedHours) {
     this.extendedHours = extendedHours;
     return this;
   }
 
   /**
-   * (default) false. If true, order will be eligible for execution in the pre-market, after-hours, and overnight sessions. Only works with type &#x60;limit&#x60; and time_in_force set to either &#x60;day&#x60; or &#x60;gtc&#x60;
+   * (default) false. If true, order will be eligible for execution in the pre-market, after-hours, and overnight sessions. Only works with type &#x60;limit&#x60; and time_in_force set to either &#x60;day&#x60; or &#x60;gtc&#x60;. Event contracts do not support extended hours.
    * @return extendedHours
    */
   @javax.annotation.Nullable
@@ -248,7 +298,7 @@ public class CreateOrderRequest implements Serializable {
   }
 
   /**
-   * Required if type is &#x60;limit&#x60; or &#x60;stop_limit&#x60;. In case of &#x60;mleg&#x60;, the limit_price parameter is expressed with the following notation: - A positive value indicates a debit, representing a cost or payment to be made. - A negative value signifies a credit, reflecting an amount to be received.
+   * Required if type is &#x60;limit&#x60; or &#x60;stop_limit&#x60;. In case of &#x60;mleg&#x60;, the limit_price parameter is expressed with the following notation: - A positive value indicates a debit, representing a cost or payment to be made. - A negative value signifies a credit, reflecting an amount to be received. Event contract limit prices must be from 0.01 to 0.99.
    * @return limitPrice
    */
   @javax.annotation.Nullable
@@ -267,7 +317,7 @@ public class CreateOrderRequest implements Serializable {
   }
 
   /**
-   * dollar amount to trade. Cannot work with &#x60;qty&#x60;. Can only work for market order types and day for time in force.
+   * dollar amount to trade. Cannot work with &#x60;qty&#x60;. Can only work for market order types and day for time in force. Event contract orders do not accept &#x60;notional&#x60;.
    * @return notional
    */
   @javax.annotation.Nullable
@@ -324,7 +374,7 @@ public class CreateOrderRequest implements Serializable {
   }
 
   /**
-   * number of shares to trade. Can be fractionable for only market and day order types. Required for &#x60;mleg&#x60; order class, represents the number of units to trade of this strategy.
+   * number of shares to trade. Can be fractionable for only market and day order types. Required for &#x60;mleg&#x60; order class, represents the number of units to trade of this strategy. Event contract orders require a whole number of contracts.
    * @return qty
    */
   @javax.annotation.Nullable
@@ -564,6 +614,8 @@ public class CreateOrderRequest implements Serializable {
     CreateOrderRequest createOrderRequest = (CreateOrderRequest) o;
     return Objects.equals(this.advancedInstructions, createOrderRequest.advancedInstructions) &&
         Objects.equals(this.clientOrderId, createOrderRequest.clientOrderId) &&
+        Objects.equals(this.eventOutcome, createOrderRequest.eventOutcome) &&
+        Objects.equals(this.expiresAt, createOrderRequest.expiresAt) &&
         Objects.equals(this.extendedHours, createOrderRequest.extendedHours) &&
         Objects.equals(this.legs, createOrderRequest.legs) &&
         Objects.equals(this.limitPrice, createOrderRequest.limitPrice) &&
@@ -585,7 +637,7 @@ public class CreateOrderRequest implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(advancedInstructions, clientOrderId, extendedHours, legs, limitPrice, notional, orderClass, positionIntent, qty, side, stopLoss, stopPrice, symbol, takeProfit, timeInForce, trailPercent, trailPrice, type, additionalProperties);
+    return Objects.hash(advancedInstructions, clientOrderId, eventOutcome, expiresAt, extendedHours, legs, limitPrice, notional, orderClass, positionIntent, qty, side, stopLoss, stopPrice, symbol, takeProfit, timeInForce, trailPercent, trailPrice, type, additionalProperties);
   }
 
   @Override
@@ -594,6 +646,8 @@ public class CreateOrderRequest implements Serializable {
     sb.append("class CreateOrderRequest {\n");
     sb.append("    advancedInstructions: ").append(toIndentedString(advancedInstructions)).append("\n");
     sb.append("    clientOrderId: ").append(toIndentedString(clientOrderId)).append("\n");
+    sb.append("    eventOutcome: ").append(toIndentedString(eventOutcome)).append("\n");
+    sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
     sb.append("    extendedHours: ").append(toIndentedString(extendedHours)).append("\n");
     sb.append("    legs: ").append(toIndentedString(legs)).append("\n");
     sb.append("    limitPrice: ").append(toIndentedString(limitPrice)).append("\n");
@@ -629,7 +683,7 @@ public class CreateOrderRequest implements Serializable {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("advanced_instructions", "client_order_id", "extended_hours", "legs", "limit_price", "notional", "order_class", "position_intent", "qty", "side", "stop_loss", "stop_price", "symbol", "take_profit", "time_in_force", "trail_percent", "trail_price", "type"));
+    openapiFields = new HashSet<String>(Arrays.asList("advanced_instructions", "client_order_id", "event_outcome", "expires_at", "extended_hours", "legs", "limit_price", "notional", "order_class", "position_intent", "qty", "side", "stop_loss", "stop_price", "symbol", "take_profit", "time_in_force", "trail_percent", "trail_price", "type"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("time_in_force", "type"));
@@ -661,6 +715,10 @@ public class CreateOrderRequest implements Serializable {
       }
       if ((jsonObj.get("client_order_id") != null && !jsonObj.get("client_order_id").isJsonNull()) && !jsonObj.get("client_order_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `client_order_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("client_order_id").toString()));
+      }
+      // validate the optional field `event_outcome`
+      if (jsonObj.get("event_outcome") != null && !jsonObj.get("event_outcome").isJsonNull()) {
+        EventOutcome.validateJsonElement(jsonObj.get("event_outcome"));
       }
       if (jsonObj.get("legs") != null && !jsonObj.get("legs").isJsonNull()) {
         JsonArray jsonArraylegs = jsonObj.getAsJsonArray("legs");

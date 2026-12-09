@@ -329,7 +329,7 @@ class IntegrationIT {
     var api = new PortfolioHistoryApi(tradingClient);
     var history =
         api.getAccountPortfolioHistory(
-            "1M", PortfolioHistoryTimeframe._1_D, null, null, null, null, null, null);
+            "1M", PortfolioHistoryTimeframe._1_D, null, null, null, null, null, null, null, null);
 
     assertNotNull(history, "portfolio history must not be null");
     assertNotNull(history.getEquity(), "portfolio history equity series must not be null");

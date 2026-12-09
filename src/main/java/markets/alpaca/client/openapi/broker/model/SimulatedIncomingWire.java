@@ -54,7 +54,7 @@ import markets.alpaca.client.openapi.broker.http.JSON;
 /**
  * A simulated incoming wire transfer created with &#x60;POST /v1/testing/incoming_wires&#x60;.  Available in the sandbox environment only.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class SimulatedIncomingWire implements Serializable {
   private static final long serialVersionUID = 1L;
 

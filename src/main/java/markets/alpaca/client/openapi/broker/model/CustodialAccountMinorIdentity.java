@@ -52,7 +52,7 @@ import markets.alpaca.client.openapi.broker.http.JSON;
 /**
  * Represents Identity information for a minor that an account of type \&quot;custodial\&quot; is for
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CustodialAccountMinorIdentity implements Serializable {
   private static final long serialVersionUID = 1L;
 
@@ -115,7 +115,7 @@ public class CustodialAccountMinorIdentity implements Serializable {
   }
 
   /**
-   * Get countryOfBirth
+   * [ISO 3166-1 alpha-3](https://www.iso.org/iso-3166-country-codes.html). 
    * @return countryOfBirth
    */
   @javax.annotation.Nullable
@@ -134,7 +134,7 @@ public class CustodialAccountMinorIdentity implements Serializable {
   }
 
   /**
-   * Get countryOfCitizenship
+   * [ISO 3166-1 alpha-3](https://www.iso.org/iso-3166-country-codes.html). 
    * @return countryOfCitizenship
    */
   @javax.annotation.Nullable
@@ -153,7 +153,7 @@ public class CustodialAccountMinorIdentity implements Serializable {
   }
 
   /**
-   * Get countryOfTaxResidence
+   * [ISO 3166-1 alpha-3](https://www.iso.org/iso-3166-country-codes.html). 
    * @return countryOfTaxResidence
    */
   @javax.annotation.Nonnull
@@ -172,7 +172,7 @@ public class CustodialAccountMinorIdentity implements Serializable {
   }
 
   /**
-   * Get dateOfBirth
+   * The date of birth in \&quot;YYYY-MM-DD\&quot; format.
    * @return dateOfBirth
    */
   @javax.annotation.Nonnull
@@ -191,7 +191,7 @@ public class CustodialAccountMinorIdentity implements Serializable {
   }
 
   /**
-   * Get email
+   * Contact email address for the minor.
    * @return email
    */
   @javax.annotation.Nonnull
@@ -210,7 +210,7 @@ public class CustodialAccountMinorIdentity implements Serializable {
   }
 
   /**
-   * Get familyName
+   * The last name (surname) of the minor.
    * @return familyName
    */
   @javax.annotation.Nonnull
@@ -229,7 +229,7 @@ public class CustodialAccountMinorIdentity implements Serializable {
   }
 
   /**
-   * Get givenName
+   * The first/given name of the minor.
    * @return givenName
    */
   @javax.annotation.Nonnull
@@ -248,7 +248,7 @@ public class CustodialAccountMinorIdentity implements Serializable {
   }
 
   /**
-   * Get state
+   * State abbreviation, for example &#x60;CA&#x60;.
    * @return state
    */
   @javax.annotation.Nonnull
@@ -267,7 +267,7 @@ public class CustodialAccountMinorIdentity implements Serializable {
   }
 
   /**
-   * Get taxId
+   * Not returned in responses; account responses include only &#x60;tax_id_type&#x60;.
    * @return taxId
    */
   @javax.annotation.Nullable

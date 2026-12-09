@@ -57,7 +57,7 @@ import markets.alpaca.client.openapi.trading.http.JSON;
 /**
  * The assets API serves as the master list of assets available for trade and data consumption from Alpaca. Assets are sorted by asset class, exchange and symbol. Some assets are only available for data consumption via Polygon, and are not tradable with Alpaca. These assets will be marked with the flag tradable&#x3D;false. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class Assets implements Serializable {
   private static final long serialVersionUID = 1L;
 
@@ -392,7 +392,7 @@ public class Assets implements Serializable {
   }
 
   /**
-   * Asset ID
+   * Asset ID. In a watchlist, an item with class &#x60;us_option&#x60; is an option contract and this is the contract ID; look it up with &#x60;GET /v2/options/contracts/{symbol_or_id}&#x60;. 
    * @return id
    */
   @javax.annotation.Nonnull

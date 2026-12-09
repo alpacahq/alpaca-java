@@ -53,7 +53,7 @@ import markets.alpaca.client.openapi.data.http.JSON;
 /**
  * The latest trade, latest quote, minute bar, current daily bar, and previous daily bar for one symbol. Bars are not adjusted after splits or dividends. Symbol mapping is also not supported: in case of a name change the symbol active at the time must be used. Trades and bars may include prints that were later corrected or cancelled. Corrections and cancel/error events are not applied. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class StockV3Snapshot implements Serializable {
   private static final long serialVersionUID = 1L;
 

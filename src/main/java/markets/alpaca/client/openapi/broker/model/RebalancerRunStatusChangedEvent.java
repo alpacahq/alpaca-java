@@ -52,7 +52,7 @@ import markets.alpaca.client.openapi.broker.http.JSON;
 /**
  * Emitted when a portfolio run status changes. &#x60;run&#x60; is the same full snapshot sent on &#x60;run.created&#x60;.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class RebalancerRunStatusChangedEvent implements Serializable {
   private static final long serialVersionUID = 1L;
 

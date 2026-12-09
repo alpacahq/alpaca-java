@@ -55,7 +55,7 @@ import markets.alpaca.client.openapi.data.http.JSON;
 /**
  * A stock trade.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class StockTrade implements Serializable {
   private static final long serialVersionUID = 1L;
 

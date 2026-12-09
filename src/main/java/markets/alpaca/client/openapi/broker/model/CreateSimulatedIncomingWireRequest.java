@@ -52,7 +52,7 @@ import markets.alpaca.client.openapi.broker.http.JSON;
 /**
  * Request body for simulating an incoming wire transfer in the sandbox environment.  &#x60;currency&#x60; defaults to &#x60;USD&#x60; when omitted and must match the base currency of the destination account. Supported currencies are &#x60;AUD&#x60;, &#x60;CAD&#x60;, &#x60;CHF&#x60;, &#x60;EUR&#x60;, &#x60;GBP&#x60;, &#x60;JPY&#x60;, &#x60;NZD&#x60;, &#x60;SGD&#x60;, &#x60;TRY&#x60;, and &#x60;USD&#x60;. Other currencies are rejected with &#x60;422&#x60;.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class CreateSimulatedIncomingWireRequest implements Serializable {
   private static final long serialVersionUID = 1L;
 

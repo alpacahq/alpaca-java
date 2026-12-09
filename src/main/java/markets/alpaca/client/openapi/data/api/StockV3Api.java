@@ -333,7 +333,7 @@ public class StockV3Api {
     }
     /**
      * Build call for stockV3LatestBars
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -419,7 +419,7 @@ public class StockV3Api {
     /**
      * Latest bars
      * The latest bars endpoint provides the latest minute bar for the given symbols.  Bars are not adjusted after splits or dividends. Symbol mapping is also not supported: in case of a name change the symbol active at the time must be used. Latest bars may include prints that were later corrected or cancelled. Corrections and cancel/error events are not applied. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @return StockV3LatestBarsResp
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -444,7 +444,7 @@ public class StockV3Api {
     /**
      * Latest bars
      * The latest bars endpoint provides the latest minute bar for the given symbols.  Bars are not adjusted after splits or dividends. Symbol mapping is also not supported: in case of a name change the symbol active at the time must be used. Latest bars may include prints that were later corrected or cancelled. Corrections and cancel/error events are not applied. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @return ApiResponse&lt;StockV3LatestBarsResp&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -470,7 +470,7 @@ public class StockV3Api {
     /**
      * Latest bars (asynchronously)
      * The latest bars endpoint provides the latest minute bar for the given symbols.  Bars are not adjusted after splits or dividends. Symbol mapping is also not supported: in case of a name change the symbol active at the time must be used. Latest bars may include prints that were later corrected or cancelled. Corrections and cancel/error events are not applied. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -497,7 +497,7 @@ public class StockV3Api {
     }
     /**
      * Build call for stockV3LatestQuotes
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -583,7 +583,7 @@ public class StockV3Api {
     /**
      * Latest quotes
      * The latest quotes endpoint provides the latest best bid and ask prices for the given symbols. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @return StockV3LatestQuotesResp
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -608,7 +608,7 @@ public class StockV3Api {
     /**
      * Latest quotes
      * The latest quotes endpoint provides the latest best bid and ask prices for the given symbols. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @return ApiResponse&lt;StockV3LatestQuotesResp&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -634,7 +634,7 @@ public class StockV3Api {
     /**
      * Latest quotes (asynchronously)
      * The latest quotes endpoint provides the latest best bid and ask prices for the given symbols. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -661,7 +661,7 @@ public class StockV3Api {
     }
     /**
      * Build call for stockV3LatestTrades
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -747,7 +747,7 @@ public class StockV3Api {
     /**
      * Latest trades
      * The latest trades endpoint provides the latest trade for the given symbols. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @return StockV3LatestTradesResp
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -772,7 +772,7 @@ public class StockV3Api {
     /**
      * Latest trades
      * The latest trades endpoint provides the latest trade for the given symbols. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @return ApiResponse&lt;StockV3LatestTradesResp&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -798,7 +798,7 @@ public class StockV3Api {
     /**
      * Latest trades (asynchronously)
      * The latest trades endpoint provides the latest trade for the given symbols. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1034,7 +1034,7 @@ public class StockV3Api {
     }
     /**
      * Build call for stockV3Snapshots
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1120,7 +1120,7 @@ public class StockV3Api {
     /**
      * Snapshots
      * The snapshot endpoint provides the latest trade, latest quote, minute bar, daily bar, and previous daily bar for each requested symbol.  Bars are not adjusted after splits or dividends. Symbol mapping is also not supported: in case of a name change the symbol active at the time must be used. Trades, bars, and snapshots may include prints that were later corrected or cancelled. Corrections and cancel/error events are not applied. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @return StockV3SnapshotsResp
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1145,7 +1145,7 @@ public class StockV3Api {
     /**
      * Snapshots
      * The snapshot endpoint provides the latest trade, latest quote, minute bar, daily bar, and previous daily bar for each requested symbol.  Bars are not adjusted after splits or dividends. Symbol mapping is also not supported: in case of a name change the symbol active at the time must be used. Trades, bars, and snapshots may include prints that were later corrected or cancelled. Corrections and cancel/error events are not applied. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @return ApiResponse&lt;StockV3SnapshotsResp&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1171,7 +1171,7 @@ public class StockV3Api {
     /**
      * Snapshots (asynchronously)
      * The snapshot endpoint provides the latest trade, latest quote, minute bar, daily bar, and previous daily bar for each requested symbol.  Bars are not adjusted after splits or dividends. Symbol mapping is also not supported: in case of a name change the symbol active at the time must be used. Trades, bars, and snapshots may include prints that were later corrected or cancelled. Corrections and cancel/error events are not applied. 
-     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
+     * @param feed The source feed of the data. All feeds require a subscription.  - &#x60;delayed_xlon&#x60;: London Stock Exchange (LSE) with a 15 minute delay  - &#x60;euroctp&#x60;: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues  - &#x60;xetr&#x60;: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)  - &#x60;xhkg&#x60;: Hong Kong Stock Exchange (HKEX)  - &#x60;xlon&#x60;: London Stock Exchange (LSE)  - &#x60;xsau&#x60;: Saudi Exchange (Tadawul)  (required)
      * @param symbols A comma-separated list of symbols with a limit of 1000. Each symbol must be in &#x60;TICKER:MIC&#x60; format, where MIC is the ISO 10383 defined code of the symbol&#39;s primary market. The market must be one the feed covers, e.g. &#x60;XETR&#x60; on &#x60;xetr&#x60;; &#x60;euroctp&#x60; accepts any market.  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

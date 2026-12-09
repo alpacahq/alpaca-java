@@ -32,6 +32,8 @@ public enum Phase implements Serializable {
   
   CLOSED("closed"),
   
+  OVERNIGHT("overnight"),
+  
   PRE("pre"),
   
   CORE("core"),
