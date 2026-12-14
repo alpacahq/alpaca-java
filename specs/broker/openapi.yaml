@@ -1,5 +1,43 @@
 components:
   examples:
+    ActivityEventV2FeeACATSOUT:
+      description: The event sent when the account is charged the fee for an ACATS transfer out.
+      summary: Fee for an ACATS transfer out
+      value:
+        - account_id: 529248ad-c4cc-4a50-bea4-6bfd2953f83a
+          activity_subtype: ACATSOUT
+          activity_type: FEE
+          at: '2026-12-07T21:04:00.512126Z'
+          currency: USD
+          details:
+            system_date: '2026-12-07'
+          event_id: 01M99545003M7W8X2R4N6HJD1E
+          executed_at: '2026-12-07T21:04:00.512126Z'
+          net_amount: '-100'
+          price: '0'
+          qty: '0'
+          ref_id: 62cad0d5-7f4a-40d6-9f50-926675571a3d
+          settle_date: '2026-12-07'
+          status: executed
+    ActivityEventV2FeeDTCCOUT:
+      description: The event sent when the account is charged the fee for a DTC transfer out.
+      summary: Fee for a DTC transfer out
+      value:
+        - account_id: 529248ad-c4cc-4a50-bea4-6bfd2953f83a
+          activity_subtype: DTCCOUT
+          activity_type: FEE
+          at: '2026-12-07T21:06:30.118274Z'
+          currency: USD
+          details:
+            system_date: '2026-12-07'
+          event_id: 01M9958Q368K2P6S9T3Q7MBC5F
+          executed_at: '2026-12-07T21:06:30.118274Z'
+          net_amount: '-50'
+          price: '0'
+          qty: '0'
+          ref_id: 8f14e45f-ceea-4c67-9a3b-2f0a1c9d7e21
+          settle_date: '2026-12-07'
+          status: executed
     BracketOrderResponse:
       description: A `bracket` order returned with its legs. The entry order and both legs share one `group_id`, and `group_role` identifies each order.
       value:
@@ -202,7 +240,7 @@ components:
         account_id: 6221407b-32b2-3e6b-a7fe-cd79e1b68ba3
         at: '2026-03-20T00:15:42.318901Z'
         correspondent: COR1
-        event_id: 01J9RTPZGHKVB8M3X4F5J7LCQ9
+        event_id: 01J9RTPZGHKVB8M3X4F5J7KCQ9
         offering_reference: FI111225
         payload:
           allocated_amount: '1764'
@@ -265,7 +303,7 @@ components:
       summary: 60-minute pricing window opened (no new orders accepted)
       value:
         at: '2026-03-19T22:50:11.729329Z'
-        event_id: 01J9RT9P3WYH8KCJM2LFQX5ZRD
+        event_id: 01J9RT9P3WYH8KCJM2KFQX5ZRD
         offering_reference: FI111225
         payload:
           sixty_minute_expiration_time: '2026-03-19T23:50:11.729329Z'
@@ -700,100 +738,100 @@ components:
       description: A `new` event for the take-profit leg of a bracket order, sent when the leg is routed after the entry order fills. `legs` is null on stream events, so `group_id` and `group_role` identify
         the order's group and role.
       value:
-        - account_id: 529248ad-c4cc-4a50-bea4-6bfd2953f83a
-          at: '2026-09-28T14:41:05.287316Z'
-          event: new
-          event_id: 01K66Z3M4X8Q2R7T9V1W3Y5A6B
-          order:
-            asset_class: us_equity
-            asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
-            broker_reason: null
-            cancel_requested_at: null
-            canceled_at: null
-            client_order_id: 2d7e9b41-5f3a-4c8e-a1b6-9e0d3c7f2a58
-            created_at: '2026-09-28T14:30:12.418372Z'
-            expired_at: null
-            extended_hours: false
-            failed_at: null
-            filled_at: null
-            filled_avg_price: null
-            filled_qty: '0'
-            group_id: 3f1c2b7e-8d4a-4c6e-9f2a-5b7d1e0c9a84
-            group_role: take_profit
-            hwm: null
-            id: c4a9f3e8-1b2d-4e6f-8a7c-5d3e2f1b0a96
-            legs: null
-            limit_price: '170'
-            notional: null
-            order_class: bracket
-            order_type: limit
-            origin: partner
-            position_intent: sell_to_close
-            qty: '10'
-            replaced_at: null
-            replaced_by: null
-            replaces: null
-            side: sell
-            status: new
-            stop_price: null
-            submitted_at: '2026-09-28T14:30:12.402119Z'
-            symbol: AAPL
-            time_in_force: gtc
-            trail_percent: null
-            trail_price: null
-            type: limit
-            updated_at: '2026-09-28T14:41:05.263904Z'
-          timestamp: '2026-09-28T14:41:05.263904Z'
+        account_id: 529248ad-c4cc-4a50-bea4-6bfd2953f83a
+        at: '2026-09-28T14:41:05.287316Z'
+        event: new
+        event_id: 01K66Z3M4X8Q2R7T9V1W3Y5A6B
+        order:
+          asset_class: us_equity
+          asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
+          broker_reason: null
+          cancel_requested_at: null
+          canceled_at: null
+          client_order_id: 2d7e9b41-5f3a-4c8e-a1b6-9e0d3c7f2a58
+          created_at: '2026-09-28T14:30:12.418372Z'
+          expired_at: null
+          extended_hours: false
+          failed_at: null
+          filled_at: null
+          filled_avg_price: null
+          filled_qty: '0'
+          group_id: 3f1c2b7e-8d4a-4c6e-9f2a-5b7d1e0c9a84
+          group_role: take_profit
+          hwm: null
+          id: c4a9f3e8-1b2d-4e6f-8a7c-5d3e2f1b0a96
+          legs: null
+          limit_price: '170'
+          notional: null
+          order_class: bracket
+          order_type: limit
+          origin: partner
+          position_intent: sell_to_close
+          qty: '10'
+          replaced_at: null
+          replaced_by: null
+          replaces: null
+          side: sell
+          status: new
+          stop_price: null
+          submitted_at: '2026-09-28T14:30:12.402119Z'
+          symbol: AAPL
+          time_in_force: gtc
+          trail_percent: null
+          trail_price: null
+          type: limit
+          updated_at: '2026-09-28T14:41:05.263904Z'
+        timestamp: '2026-09-28T14:41:05.263904Z'
     TradeUpdateEventV2MarginCallFill:
       description: A `fill` event for an order Alpaca placed to resolve a margin call. `origin` is `broker` and `broker_reason` is `margin_call`.
       value:
-        - account_id: 529248ad-c4cc-4a50-bea4-6bfd2953f83a
-          at: '2026-11-16T15:30:02.481935Z'
-          event: fill
-          event_id: 01KA7Q2W9N4R6T8V0X2Z4B6D8F
-          execution_id: 5b8e1f3a-9c2d-4e7b-a6f1-0d3c8b2e4a97
-          order:
-            asset_class: us_equity
-            asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
-            broker_reason: margin_call
-            cancel_requested_at: null
-            canceled_at: null
-            client_order_id: 0f4c2a9e-6b1d-4f3a-8e7c-2d5b9a1c6e30
-            created_at: '2026-11-16T15:30:01.918274Z'
-            expired_at: null
-            extended_hours: false
-            failed_at: null
-            filled_at: '2026-11-16T15:30:02.476512Z'
-            filled_avg_price: '228.41'
-            filled_qty: '12'
-            hwm: null
-            id: 9a3e7c1b-4d2f-4b8a-9e6c-1f0d5a3b7c82
-            legs: null
-            limit_price: null
-            notional: null
-            order_class: ''
-            order_type: market
-            origin: broker
-            position_intent: sell_to_close
-            qty: '12'
-            replaced_at: null
-            replaced_by: null
-            replaces: null
-            side: sell
-            status: filled
-            stop_price: null
-            submitted_at: '2026-11-16T15:30:01.927105Z'
-            symbol: AAPL
-            time_in_force: day
-            trail_percent: null
-            trail_price: null
-            type: market
-            updated_at: '2026-11-16T15:30:02.479861Z'
-          position_qty: '0'
-          price: '228.41'
+        account_id: 529248ad-c4cc-4a50-bea4-6bfd2953f83a
+        at: '2026-11-16T15:30:02.481935Z'
+        event: fill
+        event_id: 01KA7Q2W9N4R6T8V0X2Z4B6D8F
+        execution_id: 5b8e1f3a-9c2d-4e7b-a6f1-0d3c8b2e4a97
+        order:
+          asset_class: us_equity
+          asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
+          broker_reason: margin_call
+          cancel_requested_at: null
+          canceled_at: null
+          client_order_id: 0f4c2a9e-6b1d-4f3a-8e7c-2d5b9a1c6e30
+          created_at: '2026-11-16T15:30:01.918274Z'
+          expired_at: null
+          extended_hours: false
+          failed_at: null
+          filled_at: '2026-11-16T15:30:02.476512Z'
+          filled_avg_price: '228.41'
+          filled_qty: '12'
+          hwm: null
+          id: 9a3e7c1b-4d2f-4b8a-9e6c-1f0d5a3b7c82
+          legs: null
+          limit_price: null
+          notional: null
+          order_class: ''
+          order_type: market
+          origin: broker
+          position_intent: sell_to_close
           qty: '12'
-          settle_date: '2026-11-17'
-          timestamp: '2026-11-16T15:30:02.476512Z'
+          replaced_at: null
+          replaced_by: null
+          replaces: null
+          side: sell
+          status: filled
+          stop_price: null
+          submitted_at: '2026-11-16T15:30:01.927105Z'
+          symbol: AAPL
+          time_in_force: day
+          trail_percent: null
+          trail_price: null
+          type: market
+          updated_at: '2026-11-16T15:30:02.479861Z'
+        position_qty: '0'
+        price: '228.41'
+        qty: '12'
+        settle_date: '2026-11-17'
+        timestamp: '2026-11-16T15:30:02.476512Z'
     TradeUpdateEventV2MultilegOptionsFill:
       value:
         account_id: 529248ad-c4cc-4a50-bea4-6bfd2953f83a
@@ -3634,7 +3672,8 @@ components:
           format: uuid
           type: string
         activity_subtype:
-          description: Sub category for activity type, if any
+          description: Sub category for activity type, if any. For `FEE` activities, `ACATSOUT` marks the fee for an ACATS transfer out of the account and `DTCCOUT` the fee for a DTC transfer out. Older
+            transfer fees can have no `activity_subtype`, and a fee booked manually can carry a sub-type that does not match its transfer.
           type: string
         activity_type:
           description: The type of the activity, which can be trade or any of the non trade activities
@@ -3741,6 +3780,11 @@ components:
           - **CAT**: Consolidated Audit Trail Fee
           - **ICF**: Index Contract Fee
           - **EPI**: Exchange Proprietary Fee
+          - **ACATSOUT**: ACATS Transfer Out Fee
+          - **DTCCOUT**: DTC Transfer Out Fee
+
+          Older transfer fees can have no sub-type, and a fee booked manually
+          can carry a transfer sub-type that does not match its transfer.
 
         - **INT**: Interest-related activity sub-types:
           - **MGN**: Margin Interest
@@ -5830,7 +5874,6 @@ components:
           date_of_birth: '1970-12-01'
           email_address: johndoe@example.com
           id: CBDAD1C4-1047-450E-BAE5-B6C406F509B4
-          id_number: jd0000123456789
           ip_address: 127.0.0.1
           kyc_completed_at: '2021-06-10T15:37:03Z'
           nationality: American
@@ -6448,6 +6491,14 @@ components:
       type: object
     CommonSDIVActivityV2:
       properties:
+        additional_rate:
+          description: |
+            Additional shares received per share held, as a decimal string. A 5%
+            stock dividend is "0.05". Equal to `rate` minus 1. Omitted when `rate`
+            is unavailable.
+          example: '0.05'
+          format: decimal
+          type: string
         cusip:
           description: The CUSIP of the security involved with the activity
           type: string
@@ -6465,7 +6516,10 @@ components:
           minLength: 1
           type: string
         rate:
-          description: Dividend rate per share
+          description: |
+            Post-distribution share ratio. A 5% stock dividend is "1.05"
+            (one share held plus the additional shares).
+          format: decimal
           type: string
         record_date:
           description: The record_date for this corporate action
@@ -7904,7 +7958,7 @@ components:
               type: string
             parent_id:
               description: The parent transaction's ID. Present for fees with a one-to-one relationship to a parent trade (e.g. COM). Omitted for volume-based or bulk fees charged across multiple trades
-                for a period (e.g. REG, TAF, CAT, ORF, NRV, NRC, BSWP) and for LOC fees that are not linked to a parent transaction.
+                for a period (e.g. REG, TAF, CAT, ORF, NRV, NRC, BSWP), for transfer fees (ACATSOUT, DTCCOUT), and for LOC fees that are not linked to a parent transaction.
               format: uuid
               type: string
             swap_rate:
@@ -8527,7 +8581,7 @@ components:
           received_at: '2026-03-19T23:26:46.612880Z'
           verb: Prospectus
         - at: '2026-03-19T22:50:11.729329Z'
-          event_id: 01J9RT9P3WYH8KCJM2LFQX5ZRD
+          event_id: 01J9RT9P3WYH8KCJM2KFQX5ZRD
           offering_reference: FI111225
           payload:
             sixty_minute_expiration_time: '2026-03-19T23:50:11.729329Z'
@@ -8537,7 +8591,7 @@ components:
         - account_id: 6221407b-32b2-3e6b-a7fe-cd79e1b68ba3
           at: '2026-03-20T00:15:42.318901Z'
           correspondent: COR1
-          event_id: 01J9RTPZGHKVB8M3X4F5J7LCQ9
+          event_id: 01J9RTPZGHKVB8M3X4F5J7KCQ9
           offering_reference: FI111225
           payload:
             allocated_amount: '1764'
@@ -12979,6 +13033,7 @@ components:
         - **CRI_PIN**: Costa Rica Personal Identification Number (PIN), for individuals
         - **CUW_CRIB**: Curaçao CRIB (Centraal Registratie Informatie Belastingplichtige), for individuals and entities
         - **CYP_TIC**: Cyprus TIC (Tax Identification Code), for individuals and entities
+        - **CZE_RC**: Czech Republic Rodné číslo (Birth Identification Number), for individuals
         - **CZE_TIN**: Czech Republic TIN (Tax Identification Number), for individuals and entities
         - **DEU_TAX_ID**: Germany Tax ID (Identifikationsnummer), for individuals
         - **DEU_UST_ID**: Germany USt-IdNr (Umsatzsteuer-Identifikationsnummer), for entities
@@ -13009,6 +13064,7 @@ components:
         - **GEO_TIN**: Georgia TIN (Tax Identification Number), for entities
         - **GHA_TIN**: Ghana TIN (Tax Identification Number), for individuals and entities
         - **GRC_AFM**: Greece AFM (Arithmos Forologikou Mitroou), for individuals and entities
+        - **GRC_DSS**: Greece DSS (Dematerialised Securities System Investor Share), for individuals and entities
         - **GTM_NIT**: Guatemala NIT (Número de Identificación Tributaria), for individuals and entities
         - **HKG_BRN**: Hong Kong BRN (Business Registration Number), for entities
         - **HKG_HKID**: Hong Kong HKID (Hong Kong Identity Card), for individuals
@@ -13042,6 +13098,7 @@ components:
         - **KOR_RRN**: South Korea RRN (Resident Registration Number), for individuals
         - **KWT_CID**: Kuwait Civil ID Number, for individuals
         - **LBN_TIN**: Lebanon TIN (Tax Identification Number), for individuals and entities
+        - **LIE_NIC**: Liechtenstein NIC (National Identity Card), for individuals
         - **LKA_NIC**: Sri Lanka NIC (National Identity Card), for individuals
         - **LKA_TIN**: Sri Lanka TIN (Tax Identification Number), for entities
         - **LTU_AK**: Lithuania Asmens Kodas (Personal Code), for individuals
@@ -13079,6 +13136,7 @@ components:
         - **NIC_RUC**: Nicaragua RUC (Registro Unico de Contribuyentes), for individuals and entities
         - **NLD_BTW**: Netherlands Btw-identificatienummer (btw-id), for entities
         - **NLD_KVK**: Netherlands KVK (Kamer van Koophandel), for entities
+        - **NLD_NIC**: Netherlands NIC (National Identity Card), for individuals
         - **NLD_OBN**: Netherlands Omzetbelastingnummer (ob-nummer), for entities
         - **NLD_TIN**: Netherlands BSN (Burgerservicenummer), for individuals
         - **NOR_FNR**: Norway Fødselsnummer (National Identity Number), for individuals
@@ -13092,7 +13150,7 @@ components:
         - **PAN_RUC**: Panama RUC (Registro Unico de Contribuyentes), for individuals and entities
         - **PER_RUC**: Peru RUC (Registro Unico de Contribuyentes), for individuals and entities
         - **PHL_TIN**: Philippines TIN (Tax Identification Number), for individuals and entities
-        - **POL_NIP**: Poland NIP (Numer Identyfikacji Podatkowej), for entities
+        - **POL_NIP**: Poland NIP (Numer Identyfikacji Podatkowej), for individuals and entities
         - **POL_PESEL**: Poland PESEL (Polish National Identification Number), for individuals
         - **PRT_NIF**: Portugal NIF (Número de Identificação Fiscal), for individuals and entities
         - **PRY_RUC**: Paraguay RUC (Registro Unico de Contribuyentes), for individuals and entities
@@ -13114,8 +13172,10 @@ components:
         - **SRB_JMBG**: Serbia JMBG (Unique Master Citizen Number), for individuals
         - **SRB_PIB**: Serbia PIB (Tax Identification Number), for entities
         - **SVK_ICO**: Slovakia IČO (Identification Number of Organisation), for entities
+        - **SVK_RC**: Slovakia Rodné číslo (Birth Identification Number), for individuals
         - **SVK_TIN**: Slovakia TIN (Tax Identification Number), for individuals
         - **SVN_DAS**: Slovenia Davčna Številka (Tax Number), for individuals and entities
+        - **SVN_EMSO**: Slovenia EMŠO (Enotna Matična Številka Občana), for individuals
         - **SVN_MS**: Slovenia Matična Številka (Registration Number), for entities
         - **SWE_ORG**: Sweden Organisationsnummer (Organisation Number), for entities
         - **SWE_TAX_ID**: Sweden Tax ID (Personnummer), for individuals
@@ -13216,6 +13276,7 @@ components:
         - CRI_PIN
         - CUW_CRIB
         - CYP_TIC
+        - CZE_RC
         - CZE_TIN
         - DEU_TAX_ID
         - DEU_UST_ID
@@ -13246,6 +13307,7 @@ components:
         - GEO_TIN
         - GHA_TIN
         - GRC_AFM
+        - GRC_DSS
         - GTM_NIT
         - HKG_BRN
         - HKG_HKID
@@ -13279,6 +13341,7 @@ components:
         - KOR_RRN
         - KWT_CID
         - LBN_TIN
+        - LIE_NIC
         - LKA_NIC
         - LKA_TIN
         - LTU_AK
@@ -13316,6 +13379,7 @@ components:
         - NIC_RUC
         - NLD_BTW
         - NLD_KVK
+        - NLD_NIC
         - NLD_OBN
         - NLD_TIN
         - NOR_FNR
@@ -13351,8 +13415,10 @@ components:
         - SRB_JMBG
         - SRB_PIB
         - SVK_ICO
+        - SVK_RC
         - SVK_TIN
         - SVN_DAS
+        - SVN_EMSO
         - SVN_MS
         - SWE_ORG
         - SWE_TAX_ID
@@ -14487,25 +14553,34 @@ components:
         [Main docs here](https://alpaca.markets/docs/api-references/broker-api/funding/transfers/#the-transfer-object)
       examples:
         - account_id: 449e7a5c-69d3-4b8a-aaaf-5c9b713ebc65
-          additional_information: string
-          amount: string
-          bank_id: f1ae96de-94c1-468e-93a3-6b7213930ca8
-          created_at: '2019-08-24T14:15:22Z'
+          amount: '1000'
+          created_at: '2026-04-01T10:00:00Z'
           direction: INCOMING
-          expires_at: '2019-08-24T14:15:22Z'
           id: 497f6eca-6276-4993-bfeb-53cbbbba6f08
+          instant_amount: '0'
           ira:
-            distribution_reason: normal
-            fed_withholding_amount: '102.5'
-            fed_withholding_pct: '10.25'
-            state_withholding_amount: '97.5'
-            state_withholding_pct: '9.75'
-            tax_year: '2024'
-          reason: string
+            tax_year: '2025'
+          reason: Insufficient funds
           relationship_id: 81412018-ffa2-43f9-a3eb-d39f1c5e0f87
-          status: QUEUED
+          status: RETURNED
           type: ach
-          updated_at: '2019-08-24T14:15:22Z'
+          updated_at: '2026-04-03T09:15:00Z'
+        - account_id: 449e7a5c-69d3-4b8a-aaaf-5c9b713ebc65
+          additional_information: 'Memo: invoice 1234'
+          amount: '2500'
+          bank_id: f1ae96de-94c1-468e-93a3-6b7213930ca8
+          created_at: '2026-04-01T10:00:00Z'
+          direction: OUTGOING
+          expires_at: '2026-04-08T10:00:00Z'
+          fee: '15'
+          fee_payment_method: user
+          id: 7c9e4b2a-3f1d-4a68-b5e0-2d8f6a1c9e47
+          instant_amount: '0'
+          reason: null
+          requested_amount: '2515'
+          status: QUEUED
+          type: wire
+          updated_at: '2026-04-01T10:05:00Z'
       properties:
         account_id:
           description: The account ID
@@ -18394,49 +18469,40 @@ paths:
             application/json:
               examples:
                 example-1:
+                  summary: Returned ACH transfer
                   value:
                     - account_id: 449e7a5c-69d3-4b8a-aaaf-5c9b713ebc65
-                      additional_information: string
-                      amount: string
-                      bank_id: f1ae96de-94c1-468e-93a3-6b7213930ca8
-                      created_at: '2019-08-24T14:15:22Z'
+                      amount: '1000'
+                      created_at: '2026-04-01T10:00:00Z'
                       direction: INCOMING
-                      expires_at: '2019-08-24T14:15:22Z'
                       id: 497f6eca-6276-4993-bfeb-53cbbbba6f08
+                      instant_amount: '0'
                       ira:
-                        distribution_reason: normal
-                        fed_withholding_amount: '102.5'
-                        fed_withholding_pct: '10.25'
-                        state_withholding_amount: '97.5'
-                        state_withholding_pct: '9.75'
-                        tax_year: '2024'
-                      reason: string
+                        tax_year: '2025'
+                      reason: Insufficient funds
                       relationship_id: 81412018-ffa2-43f9-a3eb-d39f1c5e0f87
-                      status: QUEUED
+                      status: RETURNED
                       type: ach
-                      updated_at: '2019-08-24T14:15:22Z'
+                      updated_at: '2026-04-03T09:15:00Z'
                 example-2:
+                  summary: Queued wire transfer
                   value:
                     - account_id: 449e7a5c-69d3-4b8a-aaaf-5c9b713ebc65
-                      additional_information: string
-                      amount: string
+                      additional_information: 'Memo: invoice 1234'
+                      amount: '2500'
                       bank_id: f1ae96de-94c1-468e-93a3-6b7213930ca8
-                      created_at: '2019-08-24T14:15:22Z'
-                      direction: INCOMING
-                      expires_at: '2019-08-24T14:15:22Z'
-                      id: 497f6eca-6276-4993-bfeb-53cbbbba6f08
-                      ira:
-                        distribution_reason: normal
-                        fed_withholding_amount: '102.5'
-                        fed_withholding_pct: '10.25'
-                        state_withholding_amount: '97.5'
-                        state_withholding_pct: '9.75'
-                        tax_year: '2024'
-                      reason: string
-                      relationship_id: 81412018-ffa2-43f9-a3eb-d39f1c5e0f87
+                      created_at: '2026-04-01T10:00:00Z'
+                      direction: OUTGOING
+                      expires_at: '2026-04-08T10:00:00Z'
+                      fee: '15'
+                      fee_payment_method: user
+                      id: 7c9e4b2a-3f1d-4a68-b5e0-2d8f6a1c9e47
+                      instant_amount: '0'
+                      reason: null
+                      requested_amount: '2515'
                       status: QUEUED
-                      type: ach
-                      updated_at: '2019-08-24T14:15:22Z'
+                      type: wire
+                      updated_at: '2026-04-01T10:05:00Z'
               schema:
                 items:
                   $ref: '#/components/schemas/Transfer'
@@ -25109,6 +25175,11 @@ paths:
         '200':
           content:
             text/event-stream:
+              examples:
+                FeeACATSOUT:
+                  $ref: '#/components/examples/ActivityEventV2FeeACATSOUT'
+                FeeDTCCOUT:
+                  $ref: '#/components/examples/ActivityEventV2FeeDTCCOUT'
               schema:
                 items:
                   $ref: '#/components/schemas/ActivityEventV2'

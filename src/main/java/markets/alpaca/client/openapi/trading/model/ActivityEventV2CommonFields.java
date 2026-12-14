@@ -148,7 +148,7 @@ public class ActivityEventV2CommonFields implements Serializable {
   }
 
   /**
-   * Sub category for activity type, if any
+   * Sub category for activity type, if any. For &#x60;FEE&#x60; activities, &#x60;ACATSOUT&#x60; marks the fee for an ACATS transfer out of the account and &#x60;DTCCOUT&#x60; the fee for a DTC transfer out. Older transfer fees can have no &#x60;activity_subtype&#x60;, and a fee booked manually can carry a sub-type that does not match its transfer.
    * @return activitySubtype
    */
   @javax.annotation.Nullable

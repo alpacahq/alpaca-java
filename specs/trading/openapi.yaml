@@ -1,5 +1,41 @@
 components:
   examples:
+    ActivityEventV2FeeACATSOUT:
+      description: The event sent when the account is charged the fee for an ACATS transfer out.
+      summary: Fee for an ACATS transfer out
+      value:
+        - activity_subtype: ACATSOUT
+          activity_type: FEE
+          at: '2026-12-07T21:04:00.512126Z'
+          currency: USD
+          details:
+            system_date: '2026-12-07'
+          event_id: 01M99545003M7W8X2R4N6HJD1E
+          executed_at: '2026-12-07T21:04:00.512126Z'
+          net_amount: '-100'
+          price: '0'
+          qty: '0'
+          ref_id: 62cad0d5-7f4a-40d6-9f50-926675571a3d
+          settle_date: '2026-12-07'
+          status: executed
+    ActivityEventV2FeeDTCCOUT:
+      description: The event sent when the account is charged the fee for a DTC transfer out.
+      summary: Fee for a DTC transfer out
+      value:
+        - activity_subtype: DTCCOUT
+          activity_type: FEE
+          at: '2026-12-07T21:06:30.118274Z'
+          currency: USD
+          details:
+            system_date: '2026-12-07'
+          event_id: 01M9958Q368K2P6S9T3Q7MBC5F
+          executed_at: '2026-12-07T21:06:30.118274Z'
+          net_amount: '-50'
+          price: '0'
+          qty: '0'
+          ref_id: 8f14e45f-ceea-4c67-9a3b-2f0a1c9d7e21
+          settle_date: '2026-12-07'
+          status: executed
     BracketOrderResponse:
       description: A `bracket` order returned with its legs. The entry order and both legs share one `group_id`, and `group_role` identifies each order.
       value:
@@ -120,6 +156,45 @@ components:
         trail_price: null
         type: limit
         updated_at: '2026-09-28T14:30:12.418372Z'
+    CryptoOrderListResponse:
+      description: A list with one open limit order for a crypto pair.
+      value:
+        - asset_class: crypto
+          asset_id: a1733398-6acc-4e92-af24-0d0667f78713
+          broker_reason: null
+          canceled_at: null
+          client_order_id: 5b5d3d67-06ad-4ffa-af65-a117d0fc5a59
+          created_at: '2023-12-12T22:36:51.337711497Z'
+          expired_at: null
+          extended_hours: false
+          failed_at: null
+          filled_at: null
+          filled_avg_price: null
+          filled_qty: '0'
+          hwm: null
+          id: 38e482f3-79a8-4f75-a057-f07a1ec6a397
+          legs: null
+          limit_price: '2100'
+          notional: null
+          order_class: ''
+          order_type: limit
+          origin: client
+          qty: '0.02'
+          replaced_at: null
+          replaced_by: null
+          replaces: null
+          side: buy
+          source: null
+          status: pending_new
+          stop_price: null
+          submitted_at: '2023-12-12T22:36:51.313261061Z'
+          subtag: null
+          symbol: ETH/USD
+          time_in_force: gtc
+          trail_percent: null
+          trail_price: null
+          type: limit
+          updated_at: '2023-12-12T22:36:51.337754768Z'
     CryptoOrderResponse:
       value:
         asset_class: crypto
@@ -158,6 +233,45 @@ components:
         trail_price: null
         type: limit
         updated_at: '2023-12-12T22:36:51.337754768Z'
+    EquityOrderListResponse:
+      description: A list with one open limit order for a stock.
+      value:
+        - asset_class: us_equity
+          asset_id: b0b6dd9d-8b9b-48a9-ba46-b9d54906e415
+          broker_reason: null
+          canceled_at: null
+          client_order_id: 5680c4bc-9ac1-4a12-a44c-df427ba53032
+          created_at: '2023-12-12T22:31:24.668464435Z'
+          expired_at: null
+          extended_hours: false
+          failed_at: null
+          filled_at: null
+          filled_avg_price: null
+          filled_qty: '0'
+          hwm: null
+          id: 7b08df51-c1ac-453c-99f9-323a5f075f0d
+          legs: null
+          limit_price: '150'
+          notional: null
+          order_class: ''
+          order_type: limit
+          origin: client
+          qty: '2'
+          replaced_at: null
+          replaced_by: null
+          replaces: null
+          side: buy
+          source: null
+          status: accepted
+          stop_price: null
+          submitted_at: '2023-12-12T22:31:24.577215743Z'
+          subtag: null
+          symbol: AAPL
+          time_in_force: gtc
+          trail_percent: null
+          trail_price: null
+          type: limit
+          updated_at: '2023-12-12T22:31:24.668464435Z'
     EquityOrderResponse:
       value:
         asset_class: us_equity
@@ -235,6 +349,45 @@ components:
         trail_price: null
         type: limit
         updated_at: '2026-11-24T15:04:12.418372Z'
+    IPOOrderListResponse:
+      description: A list with one notional market order for an IPO.
+      value:
+        - asset_class: ipo
+          asset_id: 9b6c7c1a-9eb2-4d4a-8a3a-1bf4c1d5cbaa
+          broker_reason: null
+          canceled_at: null
+          client_order_id: 0b3a90b6-6b5c-4d83-8c0e-9b3eaf4a8d11
+          created_at: '2025-09-15T13:30:42.117344821Z'
+          expired_at: null
+          extended_hours: false
+          failed_at: null
+          filled_at: null
+          filled_avg_price: null
+          filled_qty: '0'
+          hwm: null
+          id: 5e2a8f1a-9c10-4d3a-8c64-7f59c1d18c11
+          legs: null
+          limit_price: null
+          notional: '500'
+          order_class: ''
+          order_type: market
+          origin: client
+          qty: null
+          replaced_at: null
+          replaced_by: null
+          replaces: null
+          side: buy
+          source: null
+          status: accepted
+          stop_price: null
+          submitted_at: '2025-09-15T13:30:42.094518219Z'
+          subtag: null
+          symbol: FI111225
+          time_in_force: gtc
+          trail_percent: null
+          trail_price: null
+          type: market
+          updated_at: '2025-09-15T13:30:42.117344821Z'
     IPOOrderResponse:
       value:
         asset_class: ipo
@@ -273,6 +426,124 @@ components:
         trail_price: null
         type: market
         updated_at: '2025-09-15T13:30:42.117344821Z'
+    MultilegOptionsOrderListResponse:
+      description: A list with one filled multi-leg (`mleg`) options order and its legs. The parent order has no single asset or side, so its `asset_id`, `symbol`, `asset_class` and `side` are empty strings.
+        Each leg carries its own. The legs' `type` is an empty string, because the legs use the parent's `type`.
+      value:
+        - asset_class: ''
+          asset_id: ''
+          broker_reason: null
+          canceled_at: null
+          client_order_id: 646b1fe6-b212-4f54-94c6-429e7bcdee04
+          created_at: '2024-12-10T16:15:53.677230742Z'
+          expired_at: null
+          extended_hours: false
+          failed_at: null
+          filled_at: '2024-12-10T16:15:53.694Z'
+          filled_avg_price: '1.28'
+          filled_qty: '1'
+          hwm: null
+          id: 83f37e9f-6b1f-49ed-8fc6-3e6af716323f
+          legs:
+            - asset_class: us_option
+              asset_id: f0ea14b2-8a49-4e9b-89d1-894c6e518a76
+              broker_reason: null
+              canceled_at: null
+              client_order_id: cc8cc104-fe43-476c-b25c-f62650fb73f9
+              created_at: '2024-12-10T16:15:53.677230742Z'
+              expired_at: null
+              expires_at: '2024-12-10T21:00:00Z'
+              extended_hours: false
+              failed_at: null
+              filled_at: '2024-12-10T16:15:53.694Z'
+              filled_avg_price: '0.43'
+              filled_qty: '3'
+              hwm: null
+              id: df4ff24a-c58a-4e37-8b9f-ef32b83a11f2
+              legs: null
+              limit_price: null
+              notional: null
+              order_class: mleg
+              order_type: ''
+              origin: client
+              position_intent: buy_to_open
+              qty: '3'
+              ratio_qty: '3'
+              replaced_at: null
+              replaced_by: null
+              replaces: null
+              side: buy
+              source: null
+              status: filled
+              stop_price: null
+              submitted_at: '2024-12-10T16:15:53.684952901Z'
+              subtag: null
+              symbol: AAPL241213C00250000
+              time_in_force: day
+              trail_percent: null
+              trail_price: null
+              type: ''
+              updated_at: '2024-12-10T16:15:53.725091158Z'
+            - asset_class: us_option
+              asset_id: f89940db-eeb1-46e6-8f9b-bb1f27a0b395
+              broker_reason: null
+              canceled_at: null
+              client_order_id: 0bd2d36d-4af2-4dfb-8418-333a5d5026fa
+              created_at: '2024-12-10T16:15:53.677230742Z'
+              expired_at: null
+              expires_at: '2024-12-10T21:00:00Z'
+              extended_hours: false
+              failed_at: null
+              filled_at: '2024-12-10T16:15:53.694Z'
+              filled_avg_price: '0.01'
+              filled_qty: '1'
+              hwm: null
+              id: ecd91110-c34d-4e9d-a7bf-a9c27c40f8b5
+              legs: null
+              limit_price: null
+              notional: null
+              order_class: mleg
+              order_type: ''
+              origin: client
+              position_intent: sell_to_open
+              qty: '1'
+              ratio_qty: '1'
+              replaced_at: null
+              replaced_by: null
+              replaces: null
+              side: sell
+              source: null
+              status: filled
+              stop_price: null
+              submitted_at: '2024-12-10T16:15:53.684952901Z'
+              subtag: null
+              symbol: AAPL241213C00260000
+              time_in_force: day
+              trail_percent: null
+              trail_price: null
+              type: ''
+              updated_at: '2024-12-10T16:15:53.708983759Z'
+          limit_price: '10'
+          notional: null
+          order_class: mleg
+          order_type: limit
+          origin: client
+          qty: '1'
+          replaced_at: null
+          replaced_by: null
+          replaces: null
+          side: ''
+          source: null
+          status: filled
+          stop_price: null
+          submitted_at: '2024-12-10T16:15:53.684952901Z'
+          subtag: null
+          symbol: ''
+          time_in_force: day
+          trail_percent: null
+          trail_price: null
+          type: limit
+          updated_at: '2024-12-10T16:15:53.725139688Z'
     MultilegOptionsOrderResponse:
       value:
         asset_class: ''
@@ -389,6 +660,45 @@ components:
         trail_price: null
         type: limit
         updated_at: '2024-12-10T16:15:53.725139688Z'
+    OptionOrderListResponse:
+      description: A list with one open limit order for an option contract.
+      value:
+        - asset_class: us_option
+          asset_id: 98359ef7-5124-49f3-85ea-5cf02df6defa
+          broker_reason: null
+          canceled_at: null
+          client_order_id: 58cd43a7-029e-457e-b77f-cd4f61f00f2a
+          created_at: '2023-12-12T21:35:49.102449524Z'
+          expired_at: null
+          extended_hours: false
+          failed_at: null
+          filled_at: null
+          filled_avg_price: null
+          filled_qty: '0'
+          hwm: null
+          id: 30a077fa-96f6-4f20-a052-4b921ee2f243
+          legs: null
+          limit_price: '10'
+          notional: null
+          order_class: simple
+          order_type: limit
+          origin: client
+          qty: '2'
+          replaced_at: null
+          replaced_by: null
+          replaces: null
+          side: buy
+          source: null
+          status: pending_new
+          stop_price: null
+          submitted_at: '2023-12-12T21:35:49.056332248Z'
+          subtag: null
+          symbol: AAPL250620C00100000
+          time_in_force: day
+          trail_percent: null
+          trail_price: null
+          type: limit
+          updated_at: '2023-12-12T21:35:49.102504673Z'
     OptionOrderResponse:
       value:
         asset_class: us_option
@@ -1042,7 +1352,8 @@ components:
       description: Represents the common fields for all Activity V2 Events
       properties:
         activity_subtype:
-          description: Sub category for activity type, if any
+          description: Sub category for activity type, if any. For `FEE` activities, `ACATSOUT` marks the fee for an ACATS transfer out of the account and `DTCCOUT` the fee for a DTC transfer out. Older
+            transfer fees can have no `activity_subtype`, and a fee booked manually can carry a sub-type that does not match its transfer.
           type: string
         activity_type:
           description: The type of the activity, which can be trade or any of the non trade activities
@@ -1148,6 +1459,11 @@ components:
           - **CAT**: Consolidated Audit Trail Fee
           - **ICF**: Index Contract Fee
           - **EPI**: Exchange Proprietary Fee
+          - **ACATSOUT**: ACATS Transfer Out Fee
+          - **DTCCOUT**: DTC Transfer Out Fee
+
+          Older transfer fees can have no sub-type, and a fee booked manually
+          can carry a transfer sub-type that does not match its transfer.
 
         - **INT**: Interest-related activity sub-types:
           - **MGN**: Margin Interest
@@ -2358,6 +2674,14 @@ components:
       type: object
     CommonSDIVActivityV2:
       properties:
+        additional_rate:
+          description: |
+            Additional shares received per share held, as a decimal string. A 5%
+            stock dividend is "0.05". Equal to `rate` minus 1. Omitted when `rate`
+            is unavailable.
+          example: '0.05'
+          format: decimal
+          type: string
         cusip:
           description: The CUSIP of the security involved with the activity
           type: string
@@ -2375,7 +2699,10 @@ components:
           minLength: 1
           type: string
         rate:
-          description: Dividend rate per share
+          description: |
+            Post-distribution share ratio. A 5% stock dividend is "1.05"
+            (one share held plus the additional shares).
+          format: decimal
           type: string
         record_date:
           description: The record_date for this corporate action
@@ -3115,7 +3442,7 @@ components:
               type: string
             parent_id:
               description: The parent transaction's ID. Present for fees with a one-to-one relationship to a parent trade (e.g. COM). Omitted for volume-based or bulk fees charged across multiple trades
-                for a period (e.g. REG, TAF, CAT, ORF, NRV, NRC, BSWP) and for LOC fees that are not linked to a parent transaction.
+                for a period (e.g. REG, TAF, CAT, ORF, NRV, NRC, BSWP), for transfer fees (ACATSOUT, DTCCOUT), and for LOC fees that are not linked to a parent transaction.
               format: uuid
               type: string
             swap_rate:
@@ -6787,6 +7114,11 @@ paths:
         '200':
           content:
             text/event-stream:
+              examples:
+                FeeACATSOUT:
+                  $ref: '#/components/examples/ActivityEventV2FeeACATSOUT'
+                FeeDTCCOUT:
+                  $ref: '#/components/examples/ActivityEventV2FeeDTCCOUT'
               schema:
                 items:
                   $ref: '#/components/schemas/ActivityEventV2'
@@ -7813,9 +8145,9 @@ paths:
                     - ca_sub_type: DIV
                       ca_type: Dividend
                       cash: '0.018'
-                      corporate_actions_id: F58684224_XY37
+                      corporate_action_id: F58684224_XY37
                       declaration_date: '2021-01-05'
-                      expiration_date: '2021-01-12'
+                      ex_date: '2021-01-12'
                       id: be3c368a-4c7c-4384-808e-f02c9f5a8afe
                       initiating_original_cusip: '55275E101'
                       initiating_symbol: MLLAX
@@ -8120,9 +8452,9 @@ paths:
             application/json:
               examples:
                 Crypto:
-                  $ref: '#/components/examples/CryptoOrderResponse'
+                  $ref: '#/components/examples/CryptoOrderListResponse'
                 Equity:
-                  $ref: '#/components/examples/EquityOrderResponse'
+                  $ref: '#/components/examples/EquityOrderListResponse'
                 Event Contract:
                   value:
                     - asset_class: event_contract
@@ -8162,11 +8494,11 @@ paths:
                       type: limit
                       updated_at: '2026-11-24T15:04:12.418372Z'
                 IPO:
-                  $ref: '#/components/examples/IPOOrderResponse'
+                  $ref: '#/components/examples/IPOOrderListResponse'
                 MultilegOptions:
-                  $ref: '#/components/examples/MultilegOptionsOrderResponse'
+                  $ref: '#/components/examples/MultilegOptionsOrderListResponse'
                 Options:
-                  $ref: '#/components/examples/OptionOrderResponse'
+                  $ref: '#/components/examples/OptionOrderListResponse'
               schema:
                 items:
                   $ref: '#/components/schemas/Order'

@@ -56,6 +56,11 @@ import markets.alpaca.client.openapi.data.http.JSON;
 public class StockDividend implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  public static final String SERIALIZED_NAME_ADDITIONAL_RATE = "additional_rate";
+  @SerializedName(SERIALIZED_NAME_ADDITIONAL_RATE)
+  @javax.annotation.Nullable
+  private Double additionalRate;
+
   public static final String SERIALIZED_NAME_CURRENCY = "currency";
   @SerializedName(SERIALIZED_NAME_CURRENCY)
   @javax.annotation.Nullable
@@ -108,6 +113,25 @@ public class StockDividend implements Serializable {
 
   public StockDividend() {
   }
+
+  public StockDividend additionalRate(@javax.annotation.Nullable Double additionalRate) {
+    this.additionalRate = additionalRate;
+    return this;
+  }
+
+  /**
+   * Additional shares received per share held. A 5% stock dividend is &#x60;0.05&#x60;. Equal to &#x60;rate&#x60; minus 1. 
+   * @return additionalRate
+   */
+  @javax.annotation.Nullable
+  public Double getAdditionalRate() {
+    return additionalRate;
+  }
+
+  public void setAdditionalRate(@javax.annotation.Nullable Double additionalRate) {
+    this.additionalRate = additionalRate;
+  }
+
 
   public StockDividend currency(@javax.annotation.Nullable String currency) {
     this.currency = currency;
@@ -248,7 +272,7 @@ public class StockDividend implements Serializable {
   }
 
   /**
-   * Get rate
+   * Post-distribution share ratio. A 5% stock dividend is &#x60;1.05&#x60; (one share held plus the additional shares). 
    * @return rate
    */
   @javax.annotation.Nonnull
@@ -353,7 +377,8 @@ public class StockDividend implements Serializable {
       return false;
     }
     StockDividend stockDividend = (StockDividend) o;
-    return Objects.equals(this.currency, stockDividend.currency) &&
+    return Objects.equals(this.additionalRate, stockDividend.additionalRate) &&
+        Objects.equals(this.currency, stockDividend.currency) &&
         Objects.equals(this.cusip, stockDividend.cusip) &&
         Objects.equals(this.exDate, stockDividend.exDate) &&
         Objects.equals(this.id, stockDividend.id) &&
@@ -368,13 +393,14 @@ public class StockDividend implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(currency, cusip, exDate, id, isin, payableDate, processDate, rate, recordDate, symbol, additionalProperties);
+    return Objects.hash(additionalRate, currency, cusip, exDate, id, isin, payableDate, processDate, rate, recordDate, symbol, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class StockDividend {\n");
+    sb.append("    additionalRate: ").append(toIndentedString(additionalRate)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    cusip: ").append(toIndentedString(cusip)).append("\n");
     sb.append("    exDate: ").append(toIndentedString(exDate)).append("\n");
@@ -404,7 +430,7 @@ public class StockDividend implements Serializable {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("currency", "cusip", "ex_date", "id", "isin", "payable_date", "process_date", "rate", "record_date", "symbol"));
+    openapiFields = new HashSet<String>(Arrays.asList("additional_rate", "currency", "cusip", "ex_date", "id", "isin", "payable_date", "process_date", "rate", "record_date", "symbol"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("cusip", "ex_date", "id", "process_date", "rate", "symbol"));
