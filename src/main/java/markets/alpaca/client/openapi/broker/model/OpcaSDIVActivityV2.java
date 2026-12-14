@@ -20,6 +20,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.UUID;
@@ -106,6 +107,11 @@ public class OpcaSDIVActivityV2 implements Serializable {
   @javax.annotation.Nullable
   private String qty;
 
+  public static final String SERIALIZED_NAME_ADDITIONAL_RATE = "additional_rate";
+  @SerializedName(SERIALIZED_NAME_ADDITIONAL_RATE)
+  @javax.annotation.Nullable
+  private BigDecimal additionalRate;
+
   public static final String SERIALIZED_NAME_CUSIP = "cusip";
   @SerializedName(SERIALIZED_NAME_CUSIP)
   @javax.annotation.Nonnull
@@ -129,7 +135,7 @@ public class OpcaSDIVActivityV2 implements Serializable {
   public static final String SERIALIZED_NAME_RATE = "rate";
   @SerializedName(SERIALIZED_NAME_RATE)
   @javax.annotation.Nonnull
-  private String rate;
+  private BigDecimal rate;
 
   public static final String SERIALIZED_NAME_RECORD_DATE = "record_date";
   @SerializedName(SERIALIZED_NAME_RECORD_DATE)
@@ -334,6 +340,25 @@ public class OpcaSDIVActivityV2 implements Serializable {
   }
 
 
+  public OpcaSDIVActivityV2 additionalRate(@javax.annotation.Nullable BigDecimal additionalRate) {
+    this.additionalRate = additionalRate;
+    return this;
+  }
+
+  /**
+   * Additional shares received per share held, as a decimal string. A 5% stock dividend is \&quot;0.05\&quot;. Equal to &#x60;rate&#x60; minus 1. Omitted when &#x60;rate&#x60; is unavailable. 
+   * @return additionalRate
+   */
+  @javax.annotation.Nullable
+  public BigDecimal getAdditionalRate() {
+    return additionalRate;
+  }
+
+  public void setAdditionalRate(@javax.annotation.Nullable BigDecimal additionalRate) {
+    this.additionalRate = additionalRate;
+  }
+
+
   public OpcaSDIVActivityV2 cusip(@javax.annotation.Nonnull String cusip) {
     this.cusip = cusip;
     return this;
@@ -410,21 +435,21 @@ public class OpcaSDIVActivityV2 implements Serializable {
   }
 
 
-  public OpcaSDIVActivityV2 rate(@javax.annotation.Nonnull String rate) {
+  public OpcaSDIVActivityV2 rate(@javax.annotation.Nonnull BigDecimal rate) {
     this.rate = rate;
     return this;
   }
 
   /**
-   * Dividend rate per share
+   * Post-distribution share ratio. A 5% stock dividend is \&quot;1.05\&quot; (one share held plus the additional shares). 
    * @return rate
    */
   @javax.annotation.Nonnull
-  public String getRate() {
+  public BigDecimal getRate() {
     return rate;
   }
 
-  public void setRate(@javax.annotation.Nonnull String rate) {
+  public void setRate(@javax.annotation.Nonnull BigDecimal rate) {
     this.rate = rate;
   }
 
@@ -531,6 +556,7 @@ public class OpcaSDIVActivityV2 implements Serializable {
         Objects.equals(this.oldContractSymbol, opcaSDIVActivityV2.oldContractSymbol) &&
         Objects.equals(this.oldQty, opcaSDIVActivityV2.oldQty) &&
         Objects.equals(this.qty, opcaSDIVActivityV2.qty) &&
+        Objects.equals(this.additionalRate, opcaSDIVActivityV2.additionalRate) &&
         Objects.equals(this.cusip, opcaSDIVActivityV2.cusip) &&
         Objects.equals(this.exDate, opcaSDIVActivityV2.exDate) &&
         Objects.equals(this.isin, opcaSDIVActivityV2.isin) &&
@@ -543,7 +569,7 @@ public class OpcaSDIVActivityV2 implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(groupId, systemDate, caId, positionDate, reorgId, newContractSymbol, newQty, oldContractSymbol, oldQty, qty, cusip, exDate, isin, payableDate, rate, recordDate, symbol, additionalProperties);
+    return Objects.hash(groupId, systemDate, caId, positionDate, reorgId, newContractSymbol, newQty, oldContractSymbol, oldQty, qty, additionalRate, cusip, exDate, isin, payableDate, rate, recordDate, symbol, additionalProperties);
   }
 
   @Override
@@ -560,6 +586,7 @@ public class OpcaSDIVActivityV2 implements Serializable {
     sb.append("    oldContractSymbol: ").append(toIndentedString(oldContractSymbol)).append("\n");
     sb.append("    oldQty: ").append(toIndentedString(oldQty)).append("\n");
     sb.append("    qty: ").append(toIndentedString(qty)).append("\n");
+    sb.append("    additionalRate: ").append(toIndentedString(additionalRate)).append("\n");
     sb.append("    cusip: ").append(toIndentedString(cusip)).append("\n");
     sb.append("    exDate: ").append(toIndentedString(exDate)).append("\n");
     sb.append("    isin: ").append(toIndentedString(isin)).append("\n");
@@ -586,7 +613,7 @@ public class OpcaSDIVActivityV2 implements Serializable {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("group_id", "system_date", "ca_id", "position_date", "reorg_id", "new_contract_symbol", "new_qty", "old_contract_symbol", "old_qty", "qty", "cusip", "ex_date", "isin", "payable_date", "rate", "record_date", "symbol"));
+    openapiFields = new HashSet<String>(Arrays.asList("group_id", "system_date", "ca_id", "position_date", "reorg_id", "new_contract_symbol", "new_qty", "old_contract_symbol", "old_qty", "qty", "additional_rate", "cusip", "ex_date", "isin", "payable_date", "rate", "record_date", "symbol"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("system_date", "position_date", "new_contract_symbol", "old_contract_symbol", "cusip", "rate", "symbol"));
@@ -635,6 +662,9 @@ public class OpcaSDIVActivityV2 implements Serializable {
       }
       if ((jsonObj.get("qty") != null && !jsonObj.get("qty").isJsonNull()) && !jsonObj.get("qty").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `qty` to be a primitive type in the JSON string but got `%s`", jsonObj.get("qty").toString()));
+      }
+      if ((jsonObj.get("additional_rate") != null && !jsonObj.get("additional_rate").isJsonNull()) && !jsonObj.get("additional_rate").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `additional_rate` to be a primitive type in the JSON string but got `%s`", jsonObj.get("additional_rate").toString()));
       }
       if (!jsonObj.get("cusip").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cusip` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cusip").toString()));

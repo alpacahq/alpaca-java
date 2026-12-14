@@ -172,7 +172,7 @@ public class FEEActivityV2 implements Serializable {
   }
 
   /**
-   * The parent transaction&#39;s ID. Present for fees with a one-to-one relationship to a parent trade (e.g. COM). Omitted for volume-based or bulk fees charged across multiple trades for a period (e.g. REG, TAF, CAT, ORF, NRV, NRC, BSWP) and for LOC fees that are not linked to a parent transaction.
+   * The parent transaction&#39;s ID. Present for fees with a one-to-one relationship to a parent trade (e.g. COM). Omitted for volume-based or bulk fees charged across multiple trades for a period (e.g. REG, TAF, CAT, ORF, NRV, NRC, BSWP), for transfer fees (ACATSOUT, DTCCOUT), and for LOC fees that are not linked to a parent transaction.
    * @return parentId
    */
   @javax.annotation.Nullable
