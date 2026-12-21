@@ -341,6 +341,14 @@ components:
       schema:
         format: date-time
         type: string
+    index_symbols:
+      description: A comma-separated list of index symbols. Each index requires a separate subscription.
+      example: SPX,VIX
+      in: query
+      name: symbols
+      required: true
+      schema:
+        type: string
     isins:
       description: A comma-separated list of ISINs with a limit of 1000.
       example: US912797KJ59,US912797KS58,US912797LB15
@@ -553,12 +561,22 @@ components:
       name: currency
       schema:
         type: string
+    stock_exchanges_feed:
+      description: |
+        The feed whose exchange codes are returned. Feeds can use the same code for different venues, e.g. `B` is NASDAQ OMX BX on `sip` and Blue Ocean ATS on `boats`.
+      in: query
+      name: feed
+      schema:
+        allOf:
+          - $ref: '#/components/schemas/stock_latest_feed'
+        default: sip
     stock_historical_feed:
       description: |
         The source feed of the data.
          - `sip`: all US exchanges
          - `iex`: Investors EXchange
          - `boats`: Blue Ocean ATS, overnight US trading data
+         - `bruce`: Bruce ATS, overnight and weekend US trading data
          - `otc`: over-the-counter exchanges
       in: query
       name: feed
@@ -572,6 +590,7 @@ components:
          - `iex`: Investors EXchange
          - `delayed_sip`: SIP with a 15 minute delay
          - `boats`: Blue Ocean, overnight US trading data
+         - `bruce`: Bruce ATS, overnight and weekend US trading data
          - `overnight`: derived overnight US trading data
          - `otc`: over-the-counter exchanges
 
@@ -1413,7 +1432,6 @@ components:
                 stock dividend is "0.05". Equal to `rate` minus 1.
               examples:
                 - '0.05'
-              format: decimal
               type: string
             currency:
               $ref: '#/components/schemas/currency'
@@ -1432,7 +1450,6 @@ components:
                 dividend is "1.05" (one share held plus the additional shares).
               examples:
                 - '1.05'
-              format: decimal
               type: string
             record_date:
               $ref: '#/components/schemas/record_date'
@@ -3309,6 +3326,105 @@ components:
         - process_date
         - ex_date
       type: object
+    index_bar:
+      description: OHLC aggregate of an index's values in a given interval.
+      examples:
+        - c: 7385.07
+          h: 7386.12
+          l: 7383.46
+          o: 7384.41
+          t: '2026-05-18T17:00:00Z'
+      properties:
+        c:
+          description: Closing value.
+          format: double
+          type: number
+        h:
+          description: High value.
+          format: double
+          type: number
+        l:
+          description: Low value.
+          format: double
+          type: number
+        o:
+          description: Opening value.
+          format: double
+          type: number
+        t:
+          $ref: '#/components/schemas/timestamp'
+      required:
+        - t
+        - o
+        - h
+        - l
+        - c
+      type: object
+    index_bars_resp:
+      description: The response object of the historical index bars.
+      properties:
+        bars:
+          additionalProperties:
+            items:
+              $ref: '#/components/schemas/index_bar'
+            type: array
+          type: object
+        next_page_token:
+          $ref: '#/components/schemas/next_page_token'
+      required:
+        - bars
+        - next_page_token
+      type: object
+    index_latest_bars_resp:
+      description: The response object of the latest index bars.
+      properties:
+        bars:
+          additionalProperties:
+            $ref: '#/components/schemas/index_bar'
+          type: object
+      required:
+        - bars
+      type: object
+    index_latest_values_resp:
+      description: The response object of the latest index values.
+      properties:
+        values:
+          additionalProperties:
+            $ref: '#/components/schemas/index_value'
+          type: object
+      required:
+        - values
+      type: object
+    index_value:
+      description: The value of an index at a given point in time.
+      examples:
+        - t: '2026-05-18T17:00:02.0256Z'
+          v: 7383.46
+      properties:
+        t:
+          $ref: '#/components/schemas/timestamp'
+        v:
+          description: Index value.
+          format: double
+          type: number
+      required:
+        - t
+        - v
+      type: object
+    index_values_resp:
+      properties:
+        next_page_token:
+          $ref: '#/components/schemas/next_page_token'
+        values:
+          additionalProperties:
+            items:
+              $ref: '#/components/schemas/index_value'
+            type: array
+          type: object
+      required:
+        - values
+        - next_page_token
+      type: object
     isin:
       description: |
         International Securities Identification Number (ISIN) as defined by ISO 6166.
@@ -4455,6 +4571,7 @@ components:
         - otc
         - sip
         - boats
+        - bruce
       type: string
     stock_latest_bars_resp:
       properties:
@@ -4486,6 +4603,7 @@ components:
         - otc
         - sip
         - boats
+        - bruce
         - overnight
       type: string
     stock_latest_quotes_resp:
@@ -4725,11 +4843,12 @@ components:
         - c:
             - '@'
             - T
+          f: Q
           i: 1
           p: 178.26
           s: 246
           t: '2022-01-03T09:00:00.086175744Z'
-          x: P
+          x: D
           z: C
       properties:
         c:
@@ -4737,6 +4856,17 @@ components:
           items:
             type: string
           type: array
+        f:
+          description: |
+            Trade reporting facility, as the one-character SIP code. Omitted when the print has none. Historical responses include this field from 14 December 2026. Known values include:
+             - `B`: FINRA/Nasdaq TRF Chicago
+             - `N`: FINRA/NYSE TRF
+             - `Q`: FINRA/Nasdaq TRF Carteret (Nasdaq-listed stocks)
+             - `T`: FINRA/Nasdaq TRF Carteret (other US stocks)
+             - a single space: FINRA ADF
+          maxLength: 1
+          minLength: 1
+          type: string
         i:
           description: Trade ID sent by the exchange.
           format: uint64
@@ -5172,7 +5302,7 @@ info:
     name: Alpaca Support
     url: https://alpaca.markets/support
   description: |
-    Access real-time and historical market data for US equities, options, crypto, and foreign exchange data through the Alpaca REST and WebSocket APIs. There are APIs for Stock Pricing, Option Pricing, Crypto Pricing, Forex, Logos, Fixed income, Corporate Actions, Screener, and News.
+    Access real-time and historical market data for US equities, options, indices, crypto, and foreign exchange data through the Alpaca REST and WebSocket APIs. There are APIs for Stock Pricing, Option Pricing, Index Pricing, Crypto Pricing, Forex, Logos, Fixed income, Corporate Actions, Screener, and News.
   license:
     name: Creative Commons Attribution Share Alike 4.0 International
     url: https://spdx.org/licenses/CC-BY-SA-4.0.html
@@ -5698,6 +5828,262 @@ paths:
       summary: Latest quotes
       tags:
         - Fixed income
+  /v1beta1/indices/bars:
+    get:
+      description: |-
+        The historical index bars API provides aggregates for a list of indices between the specified dates.
+
+        Index data requires a separate subscription for each index. Requesting an index that your subscription does not cover returns 403.
+
+        The returned results are sorted by symbol first, then by bar timestamp.
+        This means that you are likely to see only one symbol in your first response if there are enough bars for that symbol to hit the limit you requested.
+
+        In these situations, if you keep requesting again with the `next_page_token` from the previous response, you will eventually reach the other symbols if any bars were found for them.
+
+        If no bars are found in the requested interval the status is still 200 and `bars` is an empty object.
+      operationId: IndexBars
+      parameters:
+        - $ref: '#/components/parameters/index_symbols'
+        - $ref: '#/components/parameters/timeframe'
+        - $ref: '#/components/parameters/start'
+        - $ref: '#/components/parameters/end'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/page_token'
+        - $ref: '#/components/parameters/sort'
+      responses:
+        '200':
+          content:
+            application/json:
+              examples:
+                bars:
+                  value:
+                    bars:
+                      SPX:
+                        - c: 7385.07
+                          h: 7386.12
+                          l: 7383.46
+                          o: 7384.41
+                          t: '2026-05-18T17:00:00Z'
+                        - c: 7388.21
+                          h: 7388.9
+                          l: 7384.8
+                          o: 7385.07
+                          t: '2026-05-18T17:01:00Z'
+                      VIX:
+                        - c: 18.45
+                          h: 18.52
+                          l: 18.31
+                          o: 18.4
+                          t: '2026-05-18T17:00:00Z'
+                        - c: 18.41
+                          h: 18.49
+                          l: 18.38
+                          o: 18.45
+                          t: '2026-05-18T17:01:00Z'
+                    next_page_token: U1BYfE18MjAyNi0wNS0xOFQxNzowMjowMFo
+              schema:
+                $ref: '#/components/schemas/index_bars_resp'
+          description: OK
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/ratelimit_limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/ratelimit_remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/ratelimit_reset'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+      security:
+        - BasicAuth: []
+        - apiKey: []
+          apiSecret: []
+      summary: Historical bars for indices
+      tags:
+        - Index
+      x-visibility: beta
+  /v1beta1/indices/latest/bars:
+    get:
+      description: |-
+        Get the latest minute bars for the given indices.
+
+        Index data requires a separate subscription for each index. Requesting an index that your subscription does not cover returns 403.
+
+        Indices without an available bar are omitted from the response. The status is still 200 and `bars` contains only the indices that have one, so an empty `bars` object means none of the requested indices had a bar.
+      operationId: IndexLatestBars
+      parameters:
+        - $ref: '#/components/parameters/index_symbols'
+      responses:
+        '200':
+          content:
+            application/json:
+              examples:
+                bars:
+                  value:
+                    bars:
+                      SPX:
+                        c: 7385.07
+                        h: 7386.12
+                        l: 7383.46
+                        o: 7384.41
+                        t: '2026-05-18T17:00:00Z'
+                      VIX:
+                        c: 18.45
+                        h: 18.52
+                        l: 18.31
+                        o: 18.4
+                        t: '2026-05-18T17:00:00Z'
+              schema:
+                $ref: '#/components/schemas/index_latest_bars_resp'
+          description: OK
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/ratelimit_limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/ratelimit_remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/ratelimit_reset'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+      security:
+        - BasicAuth: []
+        - apiKey: []
+          apiSecret: []
+      summary: Latest bars for indices
+      tags:
+        - Index
+      x-visibility: beta
+  /v1beta1/indices/latest/values:
+    get:
+      description: |-
+        Get the latest values for the given indices.
+
+        Index data requires a separate subscription for each index. Requesting an index that your subscription does not cover returns 403.
+      operationId: IndexLatestValues
+      parameters:
+        - $ref: '#/components/parameters/index_symbols'
+      responses:
+        '200':
+          content:
+            application/json:
+              examples:
+                values:
+                  value:
+                    values:
+                      SPX:
+                        t: '2026-05-18T17:00:02.0256Z'
+                        v: 7383.46
+                      VIX:
+                        t: '2026-05-18T17:00:46.354Z'
+                        v: 18.45
+              schema:
+                $ref: '#/components/schemas/index_latest_values_resp'
+          description: OK
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/ratelimit_limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/ratelimit_remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/ratelimit_reset'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+      security:
+        - BasicAuth: []
+        - apiKey: []
+          apiSecret: []
+      summary: Latest values for indices
+      tags:
+        - Index
+      x-visibility: beta
+  /v1beta1/indices/values:
+    get:
+      description: |-
+        Get historical values for the given indices in the given time interval.
+
+        Index data requires a separate subscription for each index. Requesting an index that your subscription does not cover returns 403.
+      operationId: IndexValues
+      parameters:
+        - $ref: '#/components/parameters/index_symbols'
+        - $ref: '#/components/parameters/start'
+        - $ref: '#/components/parameters/end'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/page_token'
+        - $ref: '#/components/parameters/sort'
+      responses:
+        '200':
+          content:
+            application/json:
+              examples:
+                values:
+                  value:
+                    next_page_token: U1BYfDIwMjYtMDUtMThUMTc6MDA6MDIuMDI1Nlo
+                    values:
+                      SPX:
+                        - t: '2026-05-18T17:00:00.0302Z'
+                          v: 7384.41
+                        - t: '2026-05-18T17:00:01.0918Z'
+                          v: 7384.07
+                        - t: '2026-05-18T17:00:02.0256Z'
+                          v: 7383.46
+                      VIX:
+                        - t: '2026-05-18T17:00:01.3355Z'
+                          v: 18.4
+                        - t: '2026-05-18T17:00:16.3453Z'
+                          v: 18.41
+                        - t: '2026-05-18T17:00:46.354Z'
+                          v: 18.45
+              schema:
+                $ref: '#/components/schemas/index_values_resp'
+          description: OK
+          headers:
+            X-RateLimit-Limit:
+              $ref: '#/components/headers/ratelimit_limit'
+            X-RateLimit-Remaining:
+              $ref: '#/components/headers/ratelimit_remaining'
+            X-RateLimit-Reset:
+              $ref: '#/components/headers/ratelimit_reset'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '429':
+          $ref: '#/components/responses/429'
+        '500':
+          $ref: '#/components/responses/500'
+      security:
+        - BasicAuth: []
+        - apiKey: []
+          apiSecret: []
+      summary: Historical values for indices
+      tags:
+        - Index
+      x-visibility: beta
   /v1beta1/logos/{symbol}:
     get:
       description: Get the image of the company logo for the given symbol.
@@ -8556,9 +8942,10 @@ paths:
   /v2/stocks/meta/exchanges:
     get:
       description: |
-        Returns the mapping between the stock exchange codes and the corresponding exchange names.
+        Returns the mapping between the exchange codes of a feed and the corresponding exchange names.
       operationId: StockMetaExchanges
       parameters:
+        - $ref: '#/components/parameters/stock_exchanges_feed'
         - $ref: '#/components/parameters/end_user_id'
       responses:
         '200':
@@ -9492,6 +9879,8 @@ tags:
     name: Stock v3
   - description: Endpoints for option data.
     name: Option
+  - description: Endpoints for indices.
+    name: Index
   - description: Endpoints for cryptocurrencies.
     name: Crypto
   - description: Endpoints for fixed income data.
