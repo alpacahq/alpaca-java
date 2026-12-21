@@ -57,6 +57,11 @@ import markets.alpaca.client.openapi.broker.http.JSON;
 public class SettlementsResponse implements Serializable {
   private static final long serialVersionUID = 1L;
 
+  public static final String SERIALIZED_NAME_NEXT_PAGE_TOKEN = "next_page_token";
+  @SerializedName(SERIALIZED_NAME_NEXT_PAGE_TOKEN)
+  @javax.annotation.Nullable
+  private String nextPageToken;
+
   public static final String SERIALIZED_NAME_SETTLEMENTS = "settlements";
   @SerializedName(SERIALIZED_NAME_SETTLEMENTS)
   @javax.annotation.Nonnull
@@ -64,6 +69,25 @@ public class SettlementsResponse implements Serializable {
 
   public SettlementsResponse() {
   }
+
+  public SettlementsResponse nextPageToken(@javax.annotation.Nullable String nextPageToken) {
+    this.nextPageToken = nextPageToken;
+    return this;
+  }
+
+  /**
+   * Cursor for the next page. Present only when limit was supplied and more settlements remain. Pass it as page_token to fetch the next page. 
+   * @return nextPageToken
+   */
+  @javax.annotation.Nullable
+  public String getNextPageToken() {
+    return nextPageToken;
+  }
+
+  public void setNextPageToken(@javax.annotation.Nullable String nextPageToken) {
+    this.nextPageToken = nextPageToken;
+  }
+
 
   public SettlementsResponse settlements(@javax.annotation.Nonnull List<SettlementResponse> settlements) {
     this.settlements = settlements;
@@ -146,19 +170,21 @@ public class SettlementsResponse implements Serializable {
       return false;
     }
     SettlementsResponse settlementsResponse = (SettlementsResponse) o;
-    return Objects.equals(this.settlements, settlementsResponse.settlements)&&
+    return Objects.equals(this.nextPageToken, settlementsResponse.nextPageToken) &&
+        Objects.equals(this.settlements, settlementsResponse.settlements)&&
         Objects.equals(this.additionalProperties, settlementsResponse.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(settlements, additionalProperties);
+    return Objects.hash(nextPageToken, settlements, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SettlementsResponse {\n");
+    sb.append("    nextPageToken: ").append(toIndentedString(nextPageToken)).append("\n");
     sb.append("    settlements: ").append(toIndentedString(settlements)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -179,7 +205,7 @@ public class SettlementsResponse implements Serializable {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("settlements"));
+    openapiFields = new HashSet<String>(Arrays.asList("next_page_token", "settlements"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("settlements"));
@@ -205,6 +231,9 @@ public class SettlementsResponse implements Serializable {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("next_page_token") != null && !jsonObj.get("next_page_token").isJsonNull()) && !jsonObj.get("next_page_token").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `next_page_token` to be a primitive type in the JSON string but got `%s`", jsonObj.get("next_page_token").toString()));
+      }
       if (jsonObj.get("settlements") != null) {
         if (!jsonObj.get("settlements").isJsonArray()) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `settlements` to be an array in the JSON string but got `%s`", jsonObj.get("settlements").toString()));

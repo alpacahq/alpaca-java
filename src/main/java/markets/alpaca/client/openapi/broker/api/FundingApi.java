@@ -1589,6 +1589,8 @@ public class FundingApi {
     /**
      * Build call for getV1JitSettlements
      * @param statuses comma delimited list of statuses to use as a filter (optional)
+     * @param limit Maximum number of settlements to return, newest first. When omitted, all settlements are returned. (optional)
+     * @param pageToken Opaque cursor from a previous response&#39;s next_page_token. Returns the settlements after it, newest first. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1600,7 +1602,7 @@ public class FundingApi {
         <tr><td> 0 </td><td> Error response. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getV1JitSettlementsCall(@javax.annotation.Nullable String statuses, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getV1JitSettlementsCall(@javax.annotation.Nullable String statuses, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String pageToken, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1629,6 +1631,14 @@ public class FundingApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("statuses", statuses));
         }
 
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (pageToken != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page_token", pageToken));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -1649,15 +1659,17 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getV1JitSettlementsValidateBeforeCall(@javax.annotation.Nullable String statuses, final ApiCallback _callback) throws ApiException {
-        return getV1JitSettlementsCall(statuses, _callback);
+    private okhttp3.Call getV1JitSettlementsValidateBeforeCall(@javax.annotation.Nullable String statuses, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String pageToken, final ApiCallback _callback) throws ApiException {
+        return getV1JitSettlementsCall(statuses, limit, pageToken, _callback);
 
     }
 
     /**
      * List all JIT Settlements
-     * Returns all JIT settlements filtered by status if provided.
+     * Returns the correspondent&#39;s JIT settlements, newest first, filtered by status if provided. Pass limit to page through them, then follow next_page_token. When limit is omitted, all JIT settlements are returned.
      * @param statuses comma delimited list of statuses to use as a filter (optional)
+     * @param limit Maximum number of settlements to return, newest first. When omitted, all settlements are returned. (optional)
+     * @param pageToken Opaque cursor from a previous response&#39;s next_page_token. Returns the settlements after it, newest first. (optional)
      * @return SettlementsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1668,15 +1680,17 @@ public class FundingApi {
         <tr><td> 0 </td><td> Error response. </td><td>  -  </td></tr>
      </table>
      */
-    public SettlementsResponse getV1JitSettlements(@javax.annotation.Nullable String statuses) throws ApiException {
-        ApiResponse<SettlementsResponse> localVarResp = getV1JitSettlementsWithHttpInfo(statuses);
+    public SettlementsResponse getV1JitSettlements(@javax.annotation.Nullable String statuses, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String pageToken) throws ApiException {
+        ApiResponse<SettlementsResponse> localVarResp = getV1JitSettlementsWithHttpInfo(statuses, limit, pageToken);
         return localVarResp.getData();
     }
 
     /**
      * List all JIT Settlements
-     * Returns all JIT settlements filtered by status if provided.
+     * Returns the correspondent&#39;s JIT settlements, newest first, filtered by status if provided. Pass limit to page through them, then follow next_page_token. When limit is omitted, all JIT settlements are returned.
      * @param statuses comma delimited list of statuses to use as a filter (optional)
+     * @param limit Maximum number of settlements to return, newest first. When omitted, all settlements are returned. (optional)
+     * @param pageToken Opaque cursor from a previous response&#39;s next_page_token. Returns the settlements after it, newest first. (optional)
      * @return ApiResponse&lt;SettlementsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1687,16 +1701,18 @@ public class FundingApi {
         <tr><td> 0 </td><td> Error response. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<SettlementsResponse> getV1JitSettlementsWithHttpInfo(@javax.annotation.Nullable String statuses) throws ApiException {
-        okhttp3.Call localVarCall = getV1JitSettlementsValidateBeforeCall(statuses, null);
+    public ApiResponse<SettlementsResponse> getV1JitSettlementsWithHttpInfo(@javax.annotation.Nullable String statuses, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String pageToken) throws ApiException {
+        okhttp3.Call localVarCall = getV1JitSettlementsValidateBeforeCall(statuses, limit, pageToken, null);
         Type localVarReturnType = new TypeToken<SettlementsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * List all JIT Settlements (asynchronously)
-     * Returns all JIT settlements filtered by status if provided.
+     * Returns the correspondent&#39;s JIT settlements, newest first, filtered by status if provided. Pass limit to page through them, then follow next_page_token. When limit is omitted, all JIT settlements are returned.
      * @param statuses comma delimited list of statuses to use as a filter (optional)
+     * @param limit Maximum number of settlements to return, newest first. When omitted, all settlements are returned. (optional)
+     * @param pageToken Opaque cursor from a previous response&#39;s next_page_token. Returns the settlements after it, newest first. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1708,9 +1724,9 @@ public class FundingApi {
         <tr><td> 0 </td><td> Error response. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getV1JitSettlementsAsync(@javax.annotation.Nullable String statuses, final ApiCallback<SettlementsResponse> _callback) throws ApiException {
+    public okhttp3.Call getV1JitSettlementsAsync(@javax.annotation.Nullable String statuses, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String pageToken, final ApiCallback<SettlementsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getV1JitSettlementsValidateBeforeCall(statuses, _callback);
+        okhttp3.Call localVarCall = getV1JitSettlementsValidateBeforeCall(statuses, limit, pageToken, _callback);
         Type localVarReturnType = new TypeToken<SettlementsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2108,6 +2124,7 @@ public class FundingApi {
     }
     /**
      * Build call for getV1TransfersJitLimits
+     * @param assetClass Asset class to retrieve JIT limits for. Equities and options share the securities limit (&#x60;us_equity&#x60;); crypto has a separate limit (&#x60;crypto&#x60;). (optional, default to us_equity)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2115,10 +2132,13 @@ public class FundingApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Returns the JIT Securities Daily Trading Limit Object based off of real time calculations. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Returns the JIT Daily Trading Limit object based on real-time calculations for the requested asset class. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication failed because the credentials are missing or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The credentials are valid but do not have access to this endpoint, for example because they lack read access to funding. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The correspondent is not enabled for JIT, so it has no JIT limits. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getV1TransfersJitLimitsCall(final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getV1TransfersJitLimitsCall(@javax.annotation.Nullable String assetClass, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2143,6 +2163,10 @@ public class FundingApi {
         Map<String, String> localVarCookieParams = new HashMap<String, String>();
         Map<String, Object> localVarFormParams = new HashMap<String, Object>();
 
+        if (assetClass != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asset_class", assetClass));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -2163,49 +2187,58 @@ public class FundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getV1TransfersJitLimitsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
-        return getV1TransfersJitLimitsCall(_callback);
+    private okhttp3.Call getV1TransfersJitLimitsValidateBeforeCall(@javax.annotation.Nullable String assetClass, final ApiCallback _callback) throws ApiException {
+        return getV1TransfersJitLimitsCall(assetClass, _callback);
 
     }
 
     /**
      * Retrieve Daily Trading Limits
-     * The JIT Securities daily trading limit is set at the correspondent level and is used as the limit for the total amount due to Alpaca on the date of settlement. The limit in use returns the real time usage of this limit and is calculated by taking the net of trade and non-trade activity inflows and outflows. If the limit in use reaches the daily net limit, further purchasing activity will be halted, however, the limit can be adjusted by reaching out to Alpaca with the proposed new limit and the reason for the change. The limit is reset at the start of every trading day at 8.00 PM ET
+     * The JIT daily trading limit is set at the correspondent level and caps the real-time net buying amount due to Alpaca on the date of settlement. &#x60;in_use_limit&#x60; returns the real-time usage of this limit from trade and non-trade activity inflows and outflows. If &#x60;in_use_limit&#x60; reaches &#x60;daily_net_limit&#x60;, further purchasing activity is halted; the limit can be adjusted by reaching out to Alpaca with the proposed new limit and the reason for the change. The limit is reset at the start of every trading day at 8.00 PM ET.  For &#x60;asset_class&#x3D;us_equity&#x60; (the default), limits are configured and enforced per asset currency (the traded instrument&#39;s currency). Activity in a configured currency consumes and offsets only that currency&#39;s limit. Fixed income activity, and currently any activity in an asset currency without a configured entry, counts against the legacy top-level limit (and its matching entry in &#x60;currencies&#x60;); contact Alpaca to configure a limit before trading in a new currency. &#x60;currencies&#x60; returns one entry per configured asset currency sorted alphabetically by currency code; the top-level limit fields are legacy fields retained for backward compatibility, and integrations should read &#x60;currencies&#x60;.  For &#x60;asset_class&#x3D;crypto&#x60;, limits are returned in the top-level fields and &#x60;currencies&#x60; is omitted.
+     * @param assetClass Asset class to retrieve JIT limits for. Equities and options share the securities limit (&#x60;us_equity&#x60;); crypto has a separate limit (&#x60;crypto&#x60;). (optional, default to us_equity)
      * @return DailyTradingLimit
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Returns the JIT Securities Daily Trading Limit Object based off of real time calculations. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Returns the JIT Daily Trading Limit object based on real-time calculations for the requested asset class. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication failed because the credentials are missing or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The credentials are valid but do not have access to this endpoint, for example because they lack read access to funding. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The correspondent is not enabled for JIT, so it has no JIT limits. </td><td>  -  </td></tr>
      </table>
      */
-    public DailyTradingLimit getV1TransfersJitLimits() throws ApiException {
-        ApiResponse<DailyTradingLimit> localVarResp = getV1TransfersJitLimitsWithHttpInfo();
+    public DailyTradingLimit getV1TransfersJitLimits(@javax.annotation.Nullable String assetClass) throws ApiException {
+        ApiResponse<DailyTradingLimit> localVarResp = getV1TransfersJitLimitsWithHttpInfo(assetClass);
         return localVarResp.getData();
     }
 
     /**
      * Retrieve Daily Trading Limits
-     * The JIT Securities daily trading limit is set at the correspondent level and is used as the limit for the total amount due to Alpaca on the date of settlement. The limit in use returns the real time usage of this limit and is calculated by taking the net of trade and non-trade activity inflows and outflows. If the limit in use reaches the daily net limit, further purchasing activity will be halted, however, the limit can be adjusted by reaching out to Alpaca with the proposed new limit and the reason for the change. The limit is reset at the start of every trading day at 8.00 PM ET
+     * The JIT daily trading limit is set at the correspondent level and caps the real-time net buying amount due to Alpaca on the date of settlement. &#x60;in_use_limit&#x60; returns the real-time usage of this limit from trade and non-trade activity inflows and outflows. If &#x60;in_use_limit&#x60; reaches &#x60;daily_net_limit&#x60;, further purchasing activity is halted; the limit can be adjusted by reaching out to Alpaca with the proposed new limit and the reason for the change. The limit is reset at the start of every trading day at 8.00 PM ET.  For &#x60;asset_class&#x3D;us_equity&#x60; (the default), limits are configured and enforced per asset currency (the traded instrument&#39;s currency). Activity in a configured currency consumes and offsets only that currency&#39;s limit. Fixed income activity, and currently any activity in an asset currency without a configured entry, counts against the legacy top-level limit (and its matching entry in &#x60;currencies&#x60;); contact Alpaca to configure a limit before trading in a new currency. &#x60;currencies&#x60; returns one entry per configured asset currency sorted alphabetically by currency code; the top-level limit fields are legacy fields retained for backward compatibility, and integrations should read &#x60;currencies&#x60;.  For &#x60;asset_class&#x3D;crypto&#x60;, limits are returned in the top-level fields and &#x60;currencies&#x60; is omitted.
+     * @param assetClass Asset class to retrieve JIT limits for. Equities and options share the securities limit (&#x60;us_equity&#x60;); crypto has a separate limit (&#x60;crypto&#x60;). (optional, default to us_equity)
      * @return ApiResponse&lt;DailyTradingLimit&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Returns the JIT Securities Daily Trading Limit Object based off of real time calculations. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Returns the JIT Daily Trading Limit object based on real-time calculations for the requested asset class. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication failed because the credentials are missing or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The credentials are valid but do not have access to this endpoint, for example because they lack read access to funding. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The correspondent is not enabled for JIT, so it has no JIT limits. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<DailyTradingLimit> getV1TransfersJitLimitsWithHttpInfo() throws ApiException {
-        okhttp3.Call localVarCall = getV1TransfersJitLimitsValidateBeforeCall(null);
+    public ApiResponse<DailyTradingLimit> getV1TransfersJitLimitsWithHttpInfo(@javax.annotation.Nullable String assetClass) throws ApiException {
+        okhttp3.Call localVarCall = getV1TransfersJitLimitsValidateBeforeCall(assetClass, null);
         Type localVarReturnType = new TypeToken<DailyTradingLimit>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Retrieve Daily Trading Limits (asynchronously)
-     * The JIT Securities daily trading limit is set at the correspondent level and is used as the limit for the total amount due to Alpaca on the date of settlement. The limit in use returns the real time usage of this limit and is calculated by taking the net of trade and non-trade activity inflows and outflows. If the limit in use reaches the daily net limit, further purchasing activity will be halted, however, the limit can be adjusted by reaching out to Alpaca with the proposed new limit and the reason for the change. The limit is reset at the start of every trading day at 8.00 PM ET
+     * The JIT daily trading limit is set at the correspondent level and caps the real-time net buying amount due to Alpaca on the date of settlement. &#x60;in_use_limit&#x60; returns the real-time usage of this limit from trade and non-trade activity inflows and outflows. If &#x60;in_use_limit&#x60; reaches &#x60;daily_net_limit&#x60;, further purchasing activity is halted; the limit can be adjusted by reaching out to Alpaca with the proposed new limit and the reason for the change. The limit is reset at the start of every trading day at 8.00 PM ET.  For &#x60;asset_class&#x3D;us_equity&#x60; (the default), limits are configured and enforced per asset currency (the traded instrument&#39;s currency). Activity in a configured currency consumes and offsets only that currency&#39;s limit. Fixed income activity, and currently any activity in an asset currency without a configured entry, counts against the legacy top-level limit (and its matching entry in &#x60;currencies&#x60;); contact Alpaca to configure a limit before trading in a new currency. &#x60;currencies&#x60; returns one entry per configured asset currency sorted alphabetically by currency code; the top-level limit fields are legacy fields retained for backward compatibility, and integrations should read &#x60;currencies&#x60;.  For &#x60;asset_class&#x3D;crypto&#x60;, limits are returned in the top-level fields and &#x60;currencies&#x60; is omitted.
+     * @param assetClass Asset class to retrieve JIT limits for. Equities and options share the securities limit (&#x60;us_equity&#x60;); crypto has a separate limit (&#x60;crypto&#x60;). (optional, default to us_equity)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2213,12 +2246,15 @@ public class FundingApi {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Returns the JIT Securities Daily Trading Limit Object based off of real time calculations. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Returns the JIT Daily Trading Limit object based on real-time calculations for the requested asset class. </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Authentication failed because the credentials are missing or invalid. </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> The credentials are valid but do not have access to this endpoint, for example because they lack read access to funding. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The correspondent is not enabled for JIT, so it has no JIT limits. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getV1TransfersJitLimitsAsync(final ApiCallback<DailyTradingLimit> _callback) throws ApiException {
+    public okhttp3.Call getV1TransfersJitLimitsAsync(@javax.annotation.Nullable String assetClass, final ApiCallback<DailyTradingLimit> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getV1TransfersJitLimitsValidateBeforeCall(_callback);
+        okhttp3.Call localVarCall = getV1TransfersJitLimitsValidateBeforeCall(assetClass, _callback);
         Type localVarReturnType = new TypeToken<DailyTradingLimit>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

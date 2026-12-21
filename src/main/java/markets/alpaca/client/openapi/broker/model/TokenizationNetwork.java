@@ -44,7 +44,13 @@ public enum TokenizationNetwork implements Serializable {
   
   HYPEREVM("hyperevm"),
   
+  INK("ink"),
+  
   MANTLE("mantle"),
+  
+  MONAD("monad"),
+  
+  OPTIMISM("optimism"),
   
   ROBINHOOD("robinhood"),
   
@@ -52,7 +58,9 @@ public enum TokenizationNetwork implements Serializable {
   
   TON("ton"),
   
-  TRON("tron");
+  TRON("tron"),
+  
+  XLAYER("xlayer");
 
   private String value;
 

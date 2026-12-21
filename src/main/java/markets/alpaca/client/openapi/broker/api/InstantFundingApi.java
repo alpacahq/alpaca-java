@@ -826,6 +826,8 @@ public class InstantFundingApi {
     /**
      * Build call for getV1InstantFundingSettlements
      * @param statuses comma delimited list of statuses to use as a filter (optional)
+     * @param limit Maximum number of settlements to return, newest first. When omitted, all settlements are returned. (optional)
+     * @param pageToken Opaque cursor from a previous response&#39;s next_page_token. Returns the settlements after it, newest first. (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -837,7 +839,7 @@ public class InstantFundingApi {
         <tr><td> 0 </td><td> Error response. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getV1InstantFundingSettlementsCall(@javax.annotation.Nullable String statuses, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getV1InstantFundingSettlementsCall(@javax.annotation.Nullable String statuses, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String pageToken, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -866,6 +868,14 @@ public class InstantFundingApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("statuses", statuses));
         }
 
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (pageToken != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page_token", pageToken));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -886,15 +896,17 @@ public class InstantFundingApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getV1InstantFundingSettlementsValidateBeforeCall(@javax.annotation.Nullable String statuses, final ApiCallback _callback) throws ApiException {
-        return getV1InstantFundingSettlementsCall(statuses, _callback);
+    private okhttp3.Call getV1InstantFundingSettlementsValidateBeforeCall(@javax.annotation.Nullable String statuses, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String pageToken, final ApiCallback _callback) throws ApiException {
+        return getV1InstantFundingSettlementsCall(statuses, limit, pageToken, _callback);
 
     }
 
     /**
      * List settlements
-     * Returns all settlements filtered by status if provided.
+     * Returns the correspondent&#39;s settlements, newest first, filtered by status if provided. Pass limit to page through them, then follow next_page_token. When limit is omitted, all settlements are returned.
      * @param statuses comma delimited list of statuses to use as a filter (optional)
+     * @param limit Maximum number of settlements to return, newest first. When omitted, all settlements are returned. (optional)
+     * @param pageToken Opaque cursor from a previous response&#39;s next_page_token. Returns the settlements after it, newest first. (optional)
      * @return SettlementsResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -905,15 +917,17 @@ public class InstantFundingApi {
         <tr><td> 0 </td><td> Error response. </td><td>  -  </td></tr>
      </table>
      */
-    public SettlementsResponse getV1InstantFundingSettlements(@javax.annotation.Nullable String statuses) throws ApiException {
-        ApiResponse<SettlementsResponse> localVarResp = getV1InstantFundingSettlementsWithHttpInfo(statuses);
+    public SettlementsResponse getV1InstantFundingSettlements(@javax.annotation.Nullable String statuses, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String pageToken) throws ApiException {
+        ApiResponse<SettlementsResponse> localVarResp = getV1InstantFundingSettlementsWithHttpInfo(statuses, limit, pageToken);
         return localVarResp.getData();
     }
 
     /**
      * List settlements
-     * Returns all settlements filtered by status if provided.
+     * Returns the correspondent&#39;s settlements, newest first, filtered by status if provided. Pass limit to page through them, then follow next_page_token. When limit is omitted, all settlements are returned.
      * @param statuses comma delimited list of statuses to use as a filter (optional)
+     * @param limit Maximum number of settlements to return, newest first. When omitted, all settlements are returned. (optional)
+     * @param pageToken Opaque cursor from a previous response&#39;s next_page_token. Returns the settlements after it, newest first. (optional)
      * @return ApiResponse&lt;SettlementsResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -924,16 +938,18 @@ public class InstantFundingApi {
         <tr><td> 0 </td><td> Error response. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<SettlementsResponse> getV1InstantFundingSettlementsWithHttpInfo(@javax.annotation.Nullable String statuses) throws ApiException {
-        okhttp3.Call localVarCall = getV1InstantFundingSettlementsValidateBeforeCall(statuses, null);
+    public ApiResponse<SettlementsResponse> getV1InstantFundingSettlementsWithHttpInfo(@javax.annotation.Nullable String statuses, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String pageToken) throws ApiException {
+        okhttp3.Call localVarCall = getV1InstantFundingSettlementsValidateBeforeCall(statuses, limit, pageToken, null);
         Type localVarReturnType = new TypeToken<SettlementsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * List settlements (asynchronously)
-     * Returns all settlements filtered by status if provided.
+     * Returns the correspondent&#39;s settlements, newest first, filtered by status if provided. Pass limit to page through them, then follow next_page_token. When limit is omitted, all settlements are returned.
      * @param statuses comma delimited list of statuses to use as a filter (optional)
+     * @param limit Maximum number of settlements to return, newest first. When omitted, all settlements are returned. (optional)
+     * @param pageToken Opaque cursor from a previous response&#39;s next_page_token. Returns the settlements after it, newest first. (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -945,9 +961,9 @@ public class InstantFundingApi {
         <tr><td> 0 </td><td> Error response. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getV1InstantFundingSettlementsAsync(@javax.annotation.Nullable String statuses, final ApiCallback<SettlementsResponse> _callback) throws ApiException {
+    public okhttp3.Call getV1InstantFundingSettlementsAsync(@javax.annotation.Nullable String statuses, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String pageToken, final ApiCallback<SettlementsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getV1InstantFundingSettlementsValidateBeforeCall(statuses, _callback);
+        okhttp3.Call localVarCall = getV1InstantFundingSettlementsValidateBeforeCall(statuses, limit, pageToken, _callback);
         Type localVarReturnType = new TypeToken<SettlementsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

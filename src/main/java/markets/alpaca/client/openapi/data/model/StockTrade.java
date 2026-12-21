@@ -1,6 +1,6 @@
 /*
  * Market Data API
- * Access real-time and historical market data for US equities, options, crypto, and foreign exchange data through the Alpaca REST and WebSocket APIs. There are APIs for Stock Pricing, Option Pricing, Crypto Pricing, Forex, Logos, Fixed income, Corporate Actions, Screener, and News. 
+ * Access real-time and historical market data for US equities, options, indices, crypto, and foreign exchange data through the Alpaca REST and WebSocket APIs. There are APIs for Stock Pricing, Option Pricing, Index Pricing, Crypto Pricing, Forex, Logos, Fixed income, Corporate Actions, Screener, and News. 
  *
  * The version of the OpenAPI document: 1.1
  * Contact: support@alpaca.markets
@@ -64,6 +64,11 @@ public class StockTrade implements Serializable {
   @javax.annotation.Nonnull
   private List<String> c = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_F = "f";
+  @SerializedName(SERIALIZED_NAME_F)
+  @javax.annotation.Nullable
+  private String f;
+
   public static final String SERIALIZED_NAME_I = "i";
   @SerializedName(SERIALIZED_NAME_I)
   @javax.annotation.Nonnull
@@ -126,6 +131,25 @@ public class StockTrade implements Serializable {
 
   public void setC(@javax.annotation.Nonnull List<String> c) {
     this.c = c;
+  }
+
+
+  public StockTrade f(@javax.annotation.Nullable String f) {
+    this.f = f;
+    return this;
+  }
+
+  /**
+   * Trade reporting facility, as the one-character SIP code. Omitted when the print has none. Historical responses include this field from 14 December 2026. Known values include:  - &#x60;B&#x60;: FINRA/Nasdaq TRF Chicago  - &#x60;N&#x60;: FINRA/NYSE TRF  - &#x60;Q&#x60;: FINRA/Nasdaq TRF Carteret (Nasdaq-listed stocks)  - &#x60;T&#x60;: FINRA/Nasdaq TRF Carteret (other US stocks)  - a single space: FINRA ADF 
+   * @return f
+   */
+  @javax.annotation.Nullable
+  public String getF() {
+    return f;
+  }
+
+  public void setF(@javax.annotation.Nullable String f) {
+    this.f = f;
   }
 
 
@@ -317,6 +341,7 @@ public class StockTrade implements Serializable {
     }
     StockTrade stockTrade = (StockTrade) o;
     return Objects.equals(this.c, stockTrade.c) &&
+        Objects.equals(this.f, stockTrade.f) &&
         Objects.equals(this.i, stockTrade.i) &&
         Objects.equals(this.p, stockTrade.p) &&
         Objects.equals(this.s, stockTrade.s) &&
@@ -329,7 +354,7 @@ public class StockTrade implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(c, i, p, s, t, u, x, z, additionalProperties);
+    return Objects.hash(c, f, i, p, s, t, u, x, z, additionalProperties);
   }
 
   @Override
@@ -337,6 +362,7 @@ public class StockTrade implements Serializable {
     StringBuilder sb = new StringBuilder();
     sb.append("class StockTrade {\n");
     sb.append("    c: ").append(toIndentedString(c)).append("\n");
+    sb.append("    f: ").append(toIndentedString(f)).append("\n");
     sb.append("    i: ").append(toIndentedString(i)).append("\n");
     sb.append("    p: ").append(toIndentedString(p)).append("\n");
     sb.append("    s: ").append(toIndentedString(s)).append("\n");
@@ -363,7 +389,7 @@ public class StockTrade implements Serializable {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("c", "i", "p", "s", "t", "u", "x", "z"));
+    openapiFields = new HashSet<String>(Arrays.asList("c", "f", "i", "p", "s", "t", "u", "x", "z"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("c", "i", "p", "s", "t", "x", "z"));
@@ -394,6 +420,9 @@ public class StockTrade implements Serializable {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
       } else if (!jsonObj.get("c").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `c` to be an array in the JSON string but got `%s`", jsonObj.get("c").toString()));
+      }
+      if ((jsonObj.get("f") != null && !jsonObj.get("f").isJsonNull()) && !jsonObj.get("f").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `f` to be a primitive type in the JSON string but got `%s`", jsonObj.get("f").toString()));
       }
       // validate the optional field `u`
       if (jsonObj.get("u") != null && !jsonObj.get("u").isJsonNull()) {

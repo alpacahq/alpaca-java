@@ -879,18 +879,28 @@ components:
         - `MTA`: Euronext Milan. Italian equities.
         - `MTAA`: Euronext Milan. Italian equities (segment MIC of `XMIL`).
         - `XAMS`: Euronext Amsterdam. Dutch equities.
+        - `XATH`: Euronext Athens. Greek equities.
         - `XBRU`: Euronext Brussels. Belgian equities.
+        - `XBUL`: Bulgarian Stock Exchange. Bulgarian equities.
         - `XCSE`: Nasdaq Copenhagen. Danish equities.
         - `XDUB`: Euronext Dublin. Irish equities.
         - `XETR`: Frankfurt Stock Exchange. German equities.
         - `XETRA`: Frankfurt Stock Exchange. German equities.
         - `XHEL`: Nasdaq Helsinki. Finnish equities.
         - `XLIS`: Euronext Lisbon. Portuguese equities.
+        - `XLIT`: Nasdaq Vilnius. Lithuanian equities.
+        - `XLJU`: Ljubljana Stock Exchange. Slovenian equities.
         - `XLON`: London Stock Exchange. UK equities.
+        - `XLUX`: Luxembourg Stock Exchange. Luxembourg equities.
+        - `XMAD`: Bolsa de Madrid (BME). Spanish equities.
+        - `XMAL`: Malta Stock Exchange. Maltese equities.
         - `XMIL`: Borsa Italiana. Italian equities (operating MIC, same calendar as `MTAA`).
         - `XOSL`: Oslo Børs. Norwegian equities.
         - `XPAR`: Euronext Paris. French equities.
+        - `XRIS`: Nasdaq Riga. Latvian equities.
         - `XSTO`: Nasdaq Stockholm. Swedish equities.
+        - `XTAL`: Nasdaq Tallinn. Estonian equities.
+        - `XWBO`: Wiener Börse. Austrian equities.
 
         **Asia & Middle East**
         - `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.
@@ -941,18 +951,28 @@ components:
         - `MTA`: Euronext Milan. Italian equities.
         - `MTAA`: Euronext Milan. Italian equities (segment MIC of `XMIL`).
         - `XAMS`: Euronext Amsterdam. Dutch equities.
+        - `XATH`: Euronext Athens. Greek equities.
         - `XBRU`: Euronext Brussels. Belgian equities.
+        - `XBUL`: Bulgarian Stock Exchange. Bulgarian equities.
         - `XCSE`: Nasdaq Copenhagen. Danish equities.
         - `XDUB`: Euronext Dublin. Irish equities.
         - `XETR`: Frankfurt Stock Exchange. German equities.
         - `XETRA`: Frankfurt Stock Exchange. German equities.
         - `XHEL`: Nasdaq Helsinki. Finnish equities.
         - `XLIS`: Euronext Lisbon. Portuguese equities.
+        - `XLIT`: Nasdaq Vilnius. Lithuanian equities.
+        - `XLJU`: Ljubljana Stock Exchange. Slovenian equities.
         - `XLON`: London Stock Exchange. UK equities.
+        - `XLUX`: Luxembourg Stock Exchange. Luxembourg equities.
+        - `XMAD`: Bolsa de Madrid (BME). Spanish equities.
+        - `XMAL`: Malta Stock Exchange. Maltese equities.
         - `XMIL`: Borsa Italiana. Italian equities (operating MIC, same calendar as `MTAA`).
         - `XOSL`: Oslo Børs. Norwegian equities.
         - `XPAR`: Euronext Paris. French equities.
+        - `XRIS`: Nasdaq Riga. Latvian equities.
         - `XSTO`: Nasdaq Stockholm. Swedish equities.
+        - `XTAL`: Nasdaq Tallinn. Estonian equities.
+        - `XWBO`: Wiener Börse. Austrian equities.
 
         **Asia & Middle East**
         - `HKEX`: Hong Kong Stock Exchange. Hong Kong equities.
@@ -1024,7 +1044,7 @@ components:
           $ref: '#/components/headers/ratelimit_reset'
     '500':
       description: |
-        Internal server error. We recommend retrying these later. If the issue persists, please contact us on Slack or on the Community Forum.
+        Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).
   schemas:
     AcatcActivityV2:
       allOf:
@@ -5655,11 +5675,15 @@ components:
         - ethereum
         - hypercore
         - hyperevm
+        - ink
         - mantle
+        - monad
+        - optimism
         - robinhood
         - solana
         - ton
         - tron
+        - xlayer
       example: solana
       title: TokenizationNetwork
       type: string
@@ -6633,7 +6657,9 @@ components:
         - TADAWUL
         - XADS
         - XAMS
+        - XATH
         - XBRU
+        - XBUL
         - XCSE
         - XDUB
         - XDFM
@@ -6643,15 +6669,23 @@ components:
         - XHKG
         - XKRX
         - XLIS
+        - XLIT
+        - XLJU
         - XLON
+        - XLUX
+        - XMAD
+        - XMAL
         - XMIL
         - XNAS
         - XNYS
         - XOSL
         - XPAR
+        - XRIS
         - XSAU
         - XSTO
+        - XTAL
         - XTKS
+        - XWBO
       type: string
     market_acronym:
       description: The acronym of the market.
@@ -7386,6 +7420,10 @@ paths:
         - description: |
             The total duration of history being requested defined as `number` + `unit`.
             Valid units are: `D`, `W`, `M`, `Y` and `A` (annum).
+
+            The tokens `intraday` and `all` are also accepted.
+            - `intraday` returns history for the window according to `intraday_reporting` at `5Min` intervals.
+            - `all` returns the entire history of the account at `1D` intervals.
 
             The following restrictions apply:
             - MUST NOT be included if both `start` and `end` are provided.
