@@ -400,6 +400,7 @@ public class TokenizationApi {
      * @param network Network of the tokenization requests to be queried (optional)
      * @param after The response will include only requests created after this timestamp (exclusive) (optional)
      * @param before The response will include only requests created before this timestamp (exclusive) (optional)
+     * @param limit Maximum number of matching requests to return. Defaults to 50. (optional, default to 50)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -410,10 +411,10 @@ public class TokenizationApi {
         <tr><td> 200 </td><td> Successful response  A list of tokenization requests </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials are missing or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Caller is not authorized to perform this operation. </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> One or more request parameters are missing or invalid. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> One or more request parameters are missing or invalid. &#x60;limit&#x60; must be an integer from 1 to 500. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTokenizationRequestsCall(@javax.annotation.Nullable TokenizationRequestType type, @javax.annotation.Nullable TokenizationRequestStatus status, @javax.annotation.Nullable String underlyingSymbol, @javax.annotation.Nullable TokenizationIssuer issuer, @javax.annotation.Nullable TokenizationNetwork network, @javax.annotation.Nullable OffsetDateTime after, @javax.annotation.Nullable OffsetDateTime before, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getTokenizationRequestsCall(@javax.annotation.Nullable TokenizationRequestType type, @javax.annotation.Nullable TokenizationRequestStatus status, @javax.annotation.Nullable String underlyingSymbol, @javax.annotation.Nullable TokenizationIssuer issuer, @javax.annotation.Nullable TokenizationNetwork network, @javax.annotation.Nullable OffsetDateTime after, @javax.annotation.Nullable OffsetDateTime before, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -466,6 +467,10 @@ public class TokenizationApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("before", before));
         }
 
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
         final String[] localVarAccepts = {
             "application/json"
         };
@@ -486,14 +491,14 @@ public class TokenizationApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getTokenizationRequestsValidateBeforeCall(@javax.annotation.Nullable TokenizationRequestType type, @javax.annotation.Nullable TokenizationRequestStatus status, @javax.annotation.Nullable String underlyingSymbol, @javax.annotation.Nullable TokenizationIssuer issuer, @javax.annotation.Nullable TokenizationNetwork network, @javax.annotation.Nullable OffsetDateTime after, @javax.annotation.Nullable OffsetDateTime before, final ApiCallback _callback) throws ApiException {
-        return getTokenizationRequestsCall(type, status, underlyingSymbol, issuer, network, after, before, _callback);
+    private okhttp3.Call getTokenizationRequestsValidateBeforeCall(@javax.annotation.Nullable TokenizationRequestType type, @javax.annotation.Nullable TokenizationRequestStatus status, @javax.annotation.Nullable String underlyingSymbol, @javax.annotation.Nullable TokenizationIssuer issuer, @javax.annotation.Nullable TokenizationNetwork network, @javax.annotation.Nullable OffsetDateTime after, @javax.annotation.Nullable OffsetDateTime before, @javax.annotation.Nullable Integer limit, final ApiCallback _callback) throws ApiException {
+        return getTokenizationRequestsCall(type, status, underlyingSymbol, issuer, network, after, before, limit, _callback);
 
     }
 
     /**
      * List Tokenization Requests
-     * An Authorized Participant can use this endpoint to list the tokenization requests performed on the Instant Tokenization Network (ITN).
+     * Authorized Participants can list mint and redeem requests on the Instant Tokenization Network (ITN).  Results are ordered by &#x60;created_at&#x60; descending (newest first), then by &#x60;tokenization_request_id&#x60; descending for ties. To retrieve older requests, use &#x60;before&#x60;. Both &#x60;after&#x60; and &#x60;before&#x60; exclude the specified timestamp. If a response reaches the limit, use smaller overlapping time windows and deduplicate by &#x60;tokenization_request_id&#x60;.
      * @param type Tokenization request type to be queried (optional)
      * @param status Tokenization request status to be queried (optional)
      * @param underlyingSymbol Underlying symbol of the tokenization requests to be queried (optional)
@@ -501,6 +506,7 @@ public class TokenizationApi {
      * @param network Network of the tokenization requests to be queried (optional)
      * @param after The response will include only requests created after this timestamp (exclusive) (optional)
      * @param before The response will include only requests created before this timestamp (exclusive) (optional)
+     * @param limit Maximum number of matching requests to return. Defaults to 50. (optional, default to 50)
      * @return List&lt;TokenizationRequest&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -510,17 +516,17 @@ public class TokenizationApi {
         <tr><td> 200 </td><td> Successful response  A list of tokenization requests </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials are missing or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Caller is not authorized to perform this operation. </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> One or more request parameters are missing or invalid. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> One or more request parameters are missing or invalid. &#x60;limit&#x60; must be an integer from 1 to 500. </td><td>  -  </td></tr>
      </table>
      */
-    public List<TokenizationRequest> getTokenizationRequests(@javax.annotation.Nullable TokenizationRequestType type, @javax.annotation.Nullable TokenizationRequestStatus status, @javax.annotation.Nullable String underlyingSymbol, @javax.annotation.Nullable TokenizationIssuer issuer, @javax.annotation.Nullable TokenizationNetwork network, @javax.annotation.Nullable OffsetDateTime after, @javax.annotation.Nullable OffsetDateTime before) throws ApiException {
-        ApiResponse<List<TokenizationRequest>> localVarResp = getTokenizationRequestsWithHttpInfo(type, status, underlyingSymbol, issuer, network, after, before);
+    public List<TokenizationRequest> getTokenizationRequests(@javax.annotation.Nullable TokenizationRequestType type, @javax.annotation.Nullable TokenizationRequestStatus status, @javax.annotation.Nullable String underlyingSymbol, @javax.annotation.Nullable TokenizationIssuer issuer, @javax.annotation.Nullable TokenizationNetwork network, @javax.annotation.Nullable OffsetDateTime after, @javax.annotation.Nullable OffsetDateTime before, @javax.annotation.Nullable Integer limit) throws ApiException {
+        ApiResponse<List<TokenizationRequest>> localVarResp = getTokenizationRequestsWithHttpInfo(type, status, underlyingSymbol, issuer, network, after, before, limit);
         return localVarResp.getData();
     }
 
     /**
      * List Tokenization Requests
-     * An Authorized Participant can use this endpoint to list the tokenization requests performed on the Instant Tokenization Network (ITN).
+     * Authorized Participants can list mint and redeem requests on the Instant Tokenization Network (ITN).  Results are ordered by &#x60;created_at&#x60; descending (newest first), then by &#x60;tokenization_request_id&#x60; descending for ties. To retrieve older requests, use &#x60;before&#x60;. Both &#x60;after&#x60; and &#x60;before&#x60; exclude the specified timestamp. If a response reaches the limit, use smaller overlapping time windows and deduplicate by &#x60;tokenization_request_id&#x60;.
      * @param type Tokenization request type to be queried (optional)
      * @param status Tokenization request status to be queried (optional)
      * @param underlyingSymbol Underlying symbol of the tokenization requests to be queried (optional)
@@ -528,6 +534,7 @@ public class TokenizationApi {
      * @param network Network of the tokenization requests to be queried (optional)
      * @param after The response will include only requests created after this timestamp (exclusive) (optional)
      * @param before The response will include only requests created before this timestamp (exclusive) (optional)
+     * @param limit Maximum number of matching requests to return. Defaults to 50. (optional, default to 50)
      * @return ApiResponse&lt;List&lt;TokenizationRequest&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -537,18 +544,18 @@ public class TokenizationApi {
         <tr><td> 200 </td><td> Successful response  A list of tokenization requests </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials are missing or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Caller is not authorized to perform this operation. </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> One or more request parameters are missing or invalid. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> One or more request parameters are missing or invalid. &#x60;limit&#x60; must be an integer from 1 to 500. </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<List<TokenizationRequest>> getTokenizationRequestsWithHttpInfo(@javax.annotation.Nullable TokenizationRequestType type, @javax.annotation.Nullable TokenizationRequestStatus status, @javax.annotation.Nullable String underlyingSymbol, @javax.annotation.Nullable TokenizationIssuer issuer, @javax.annotation.Nullable TokenizationNetwork network, @javax.annotation.Nullable OffsetDateTime after, @javax.annotation.Nullable OffsetDateTime before) throws ApiException {
-        okhttp3.Call localVarCall = getTokenizationRequestsValidateBeforeCall(type, status, underlyingSymbol, issuer, network, after, before, null);
+    public ApiResponse<List<TokenizationRequest>> getTokenizationRequestsWithHttpInfo(@javax.annotation.Nullable TokenizationRequestType type, @javax.annotation.Nullable TokenizationRequestStatus status, @javax.annotation.Nullable String underlyingSymbol, @javax.annotation.Nullable TokenizationIssuer issuer, @javax.annotation.Nullable TokenizationNetwork network, @javax.annotation.Nullable OffsetDateTime after, @javax.annotation.Nullable OffsetDateTime before, @javax.annotation.Nullable Integer limit) throws ApiException {
+        okhttp3.Call localVarCall = getTokenizationRequestsValidateBeforeCall(type, status, underlyingSymbol, issuer, network, after, before, limit, null);
         Type localVarReturnType = new TypeToken<List<TokenizationRequest>>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * List Tokenization Requests (asynchronously)
-     * An Authorized Participant can use this endpoint to list the tokenization requests performed on the Instant Tokenization Network (ITN).
+     * Authorized Participants can list mint and redeem requests on the Instant Tokenization Network (ITN).  Results are ordered by &#x60;created_at&#x60; descending (newest first), then by &#x60;tokenization_request_id&#x60; descending for ties. To retrieve older requests, use &#x60;before&#x60;. Both &#x60;after&#x60; and &#x60;before&#x60; exclude the specified timestamp. If a response reaches the limit, use smaller overlapping time windows and deduplicate by &#x60;tokenization_request_id&#x60;.
      * @param type Tokenization request type to be queried (optional)
      * @param status Tokenization request status to be queried (optional)
      * @param underlyingSymbol Underlying symbol of the tokenization requests to be queried (optional)
@@ -556,6 +563,7 @@ public class TokenizationApi {
      * @param network Network of the tokenization requests to be queried (optional)
      * @param after The response will include only requests created after this timestamp (exclusive) (optional)
      * @param before The response will include only requests created before this timestamp (exclusive) (optional)
+     * @param limit Maximum number of matching requests to return. Defaults to 50. (optional, default to 50)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -566,12 +574,12 @@ public class TokenizationApi {
         <tr><td> 200 </td><td> Successful response  A list of tokenization requests </td><td>  -  </td></tr>
         <tr><td> 401 </td><td> Authentication credentials are missing or invalid. </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> Caller is not authorized to perform this operation. </td><td>  -  </td></tr>
-        <tr><td> 422 </td><td> One or more request parameters are missing or invalid. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> One or more request parameters are missing or invalid. &#x60;limit&#x60; must be an integer from 1 to 500. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTokenizationRequestsAsync(@javax.annotation.Nullable TokenizationRequestType type, @javax.annotation.Nullable TokenizationRequestStatus status, @javax.annotation.Nullable String underlyingSymbol, @javax.annotation.Nullable TokenizationIssuer issuer, @javax.annotation.Nullable TokenizationNetwork network, @javax.annotation.Nullable OffsetDateTime after, @javax.annotation.Nullable OffsetDateTime before, final ApiCallback<List<TokenizationRequest>> _callback) throws ApiException {
+    public okhttp3.Call getTokenizationRequestsAsync(@javax.annotation.Nullable TokenizationRequestType type, @javax.annotation.Nullable TokenizationRequestStatus status, @javax.annotation.Nullable String underlyingSymbol, @javax.annotation.Nullable TokenizationIssuer issuer, @javax.annotation.Nullable TokenizationNetwork network, @javax.annotation.Nullable OffsetDateTime after, @javax.annotation.Nullable OffsetDateTime before, @javax.annotation.Nullable Integer limit, final ApiCallback<List<TokenizationRequest>> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getTokenizationRequestsValidateBeforeCall(type, status, underlyingSymbol, issuer, network, after, before, _callback);
+        okhttp3.Call localVarCall = getTokenizationRequestsValidateBeforeCall(type, status, underlyingSymbol, issuer, network, after, before, limit, _callback);
         Type localVarReturnType = new TypeToken<List<TokenizationRequest>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

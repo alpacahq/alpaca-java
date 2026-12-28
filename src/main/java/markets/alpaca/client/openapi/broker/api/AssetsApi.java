@@ -889,7 +889,7 @@ public class AssetsApi {
         <tr><td> 401 </td><td> Authentication headers are missing or invalid. Make sure you authenticate your request with a valid API key.  </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The requested resource is forbidden.  </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too many requests. You hit the rate limit. Use the X-RateLimit-... response headers to make sure you&#39;re under the rate limit.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
-        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on Slack or on the Community Forum.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call usCorporatesCall(@javax.annotation.Nullable BondStatus bondStatus, @javax.annotation.Nullable String isins, @javax.annotation.Nullable String cusips, @javax.annotation.Nullable String tickers, final ApiCallback _callback) throws ApiException {
@@ -976,7 +976,7 @@ public class AssetsApi {
         <tr><td> 401 </td><td> Authentication headers are missing or invalid. Make sure you authenticate your request with a valid API key.  </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The requested resource is forbidden.  </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too many requests. You hit the rate limit. Use the X-RateLimit-... response headers to make sure you&#39;re under the rate limit.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
-        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on Slack or on the Community Forum.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
     public UsCorporatesResp usCorporates(@javax.annotation.Nullable BondStatus bondStatus, @javax.annotation.Nullable String isins, @javax.annotation.Nullable String cusips, @javax.annotation.Nullable String tickers) throws ApiException {
@@ -1002,7 +1002,7 @@ public class AssetsApi {
         <tr><td> 401 </td><td> Authentication headers are missing or invalid. Make sure you authenticate your request with a valid API key.  </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The requested resource is forbidden.  </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too many requests. You hit the rate limit. Use the X-RateLimit-... response headers to make sure you&#39;re under the rate limit.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
-        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on Slack or on the Community Forum.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<UsCorporatesResp> usCorporatesWithHttpInfo(@javax.annotation.Nullable BondStatus bondStatus, @javax.annotation.Nullable String isins, @javax.annotation.Nullable String cusips, @javax.annotation.Nullable String tickers) throws ApiException {
@@ -1030,7 +1030,7 @@ public class AssetsApi {
         <tr><td> 401 </td><td> Authentication headers are missing or invalid. Make sure you authenticate your request with a valid API key.  </td><td>  -  </td></tr>
         <tr><td> 403 </td><td> The requested resource is forbidden.  </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too many requests. You hit the rate limit. Use the X-RateLimit-... response headers to make sure you&#39;re under the rate limit.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
-        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on Slack or on the Community Forum.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call usCorporatesAsync(@javax.annotation.Nullable BondStatus bondStatus, @javax.annotation.Nullable String isins, @javax.annotation.Nullable String cusips, @javax.annotation.Nullable String tickers, final ApiCallback<UsCorporatesResp> _callback) throws ApiException {
@@ -1057,7 +1057,7 @@ public class AssetsApi {
         <tr><td> 400 </td><td> One of the request parameters is invalid. See the returned message for details.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
         <tr><td> 403 </td><td> The requested resource is forbidden.  </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too many requests. You hit the rate limit. Use the X-RateLimit-... response headers to make sure you&#39;re under the rate limit.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
-        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on Slack or on the Community Forum.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call usTreasuriesCall(@javax.annotation.Nullable TreasurySubtype subtype, @javax.annotation.Nullable BondStatus bondStatus, @javax.annotation.Nullable String cusips, @javax.annotation.Nullable String isins, final ApiCallback _callback) throws ApiException {
@@ -1143,7 +1143,7 @@ public class AssetsApi {
         <tr><td> 400 </td><td> One of the request parameters is invalid. See the returned message for details.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
         <tr><td> 403 </td><td> The requested resource is forbidden.  </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too many requests. You hit the rate limit. Use the X-RateLimit-... response headers to make sure you&#39;re under the rate limit.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
-        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on Slack or on the Community Forum.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
     public UsTreasuriesResp usTreasuries(@javax.annotation.Nullable TreasurySubtype subtype, @javax.annotation.Nullable BondStatus bondStatus, @javax.annotation.Nullable String cusips, @javax.annotation.Nullable String isins) throws ApiException {
@@ -1168,7 +1168,7 @@ public class AssetsApi {
         <tr><td> 400 </td><td> One of the request parameters is invalid. See the returned message for details.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
         <tr><td> 403 </td><td> The requested resource is forbidden.  </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too many requests. You hit the rate limit. Use the X-RateLimit-... response headers to make sure you&#39;re under the rate limit.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
-        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on Slack or on the Community Forum.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
     public ApiResponse<UsTreasuriesResp> usTreasuriesWithHttpInfo(@javax.annotation.Nullable TreasurySubtype subtype, @javax.annotation.Nullable BondStatus bondStatus, @javax.annotation.Nullable String cusips, @javax.annotation.Nullable String isins) throws ApiException {
@@ -1195,7 +1195,7 @@ public class AssetsApi {
         <tr><td> 400 </td><td> One of the request parameters is invalid. See the returned message for details.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
         <tr><td> 403 </td><td> The requested resource is forbidden.  </td><td>  -  </td></tr>
         <tr><td> 429 </td><td> Too many requests. You hit the rate limit. Use the X-RateLimit-... response headers to make sure you&#39;re under the rate limit.  </td><td>  * X-RateLimit-Limit -  <br>  * X-RateLimit-Remaining -  <br>  * X-RateLimit-Reset -  <br>  </td></tr>
-        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on Slack or on the Community Forum.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal server error. We recommend retrying these later. If the issue persists, please contact us on [Slack](https://alpaca.markets/slack) or on the [Community Forum](https://forum.alpaca.markets/).  </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call usTreasuriesAsync(@javax.annotation.Nullable TreasurySubtype subtype, @javax.annotation.Nullable BondStatus bondStatus, @javax.annotation.Nullable String cusips, @javax.annotation.Nullable String isins, final ApiCallback<UsTreasuriesResp> _callback) throws ApiException {

@@ -21,7 +21,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import markets.alpaca.client.openapi.broker.model.CurrencyLimit;
 import java.io.Serializable;
 
 import com.google.gson.Gson;
@@ -49,7 +52,7 @@ import java.util.Set;
 import markets.alpaca.client.openapi.broker.http.JSON;
 
 /**
- * Correspondent-level daily net buying limit and the real-time amount currently consuming it.
+ * Correspondent-level daily net buying limit and the real-time amount currently consuming it. For &#x60;asset_class&#x3D;us_equity&#x60;, read &#x60;currencies&#x60; for the full per-currency breakdown; the top-level limit fields are legacy fields retained for backward compatibility. For &#x60;asset_class&#x3D;crypto&#x60;, the top-level limit fields contain the crypto limit and &#x60;currencies&#x60; is omitted.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.28.0")
 public class DailyTradingLimit implements Serializable {
@@ -62,37 +65,42 @@ public class DailyTradingLimit implements Serializable {
 
   public static final String SERIALIZED_NAME_CORRESPONDENT = "correspondent";
   @SerializedName(SERIALIZED_NAME_CORRESPONDENT)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private String correspondent;
+
+  public static final String SERIALIZED_NAME_CURRENCIES = "currencies";
+  @SerializedName(SERIALIZED_NAME_CURRENCIES)
+  @javax.annotation.Nullable
+  private List<CurrencyLimit> currencies = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_DAILY_NET_LIMIT = "daily_net_limit";
   @SerializedName(SERIALIZED_NAME_DAILY_NET_LIMIT)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private BigDecimal dailyNetLimit;
 
   public static final String SERIALIZED_NAME_EXECUTED_BUYS = "executed_buys";
   @SerializedName(SERIALIZED_NAME_EXECUTED_BUYS)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private BigDecimal executedBuys;
 
   public static final String SERIALIZED_NAME_EXECUTED_SELLS = "executed_sells";
   @SerializedName(SERIALIZED_NAME_EXECUTED_SELLS)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private BigDecimal executedSells;
 
   public static final String SERIALIZED_NAME_IN_USE_LIMIT = "in_use_limit";
   @SerializedName(SERIALIZED_NAME_IN_USE_LIMIT)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private BigDecimal inUseLimit;
 
   public static final String SERIALIZED_NAME_OPEN_BUYS = "open_buys";
   @SerializedName(SERIALIZED_NAME_OPEN_BUYS)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private BigDecimal openBuys;
 
   public static final String SERIALIZED_NAME_OPEN_SELLS = "open_sells";
   @SerializedName(SERIALIZED_NAME_OPEN_SELLS)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private BigDecimal openSells;
 
   public DailyTradingLimit() {
@@ -104,7 +112,7 @@ public class DailyTradingLimit implements Serializable {
   }
 
   /**
-   * Cash reserved for open cash-secured put positions. Only present in the response when the correspondent has at least one open cash-secured put; the field is omitted from the response otherwise (including for options-enabled correspondents with no open cash-secured puts).
+   * Cash reserved for cash-secured put activity since the last reset. Present for correspondents enabled for US options (returned as &#x60;\&quot;0\&quot;&#x60; when no cash is held); omitted for correspondents without options enabled.
    * @return cashHeld
    */
   @javax.annotation.Nullable
@@ -117,7 +125,7 @@ public class DailyTradingLimit implements Serializable {
   }
 
 
-  public DailyTradingLimit correspondent(@javax.annotation.Nullable String correspondent) {
+  public DailyTradingLimit correspondent(@javax.annotation.Nonnull String correspondent) {
     this.correspondent = correspondent;
     return this;
   }
@@ -126,17 +134,44 @@ public class DailyTradingLimit implements Serializable {
    * The correspondent code the limits apply to.
    * @return correspondent
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public String getCorrespondent() {
     return correspondent;
   }
 
-  public void setCorrespondent(@javax.annotation.Nullable String correspondent) {
+  public void setCorrespondent(@javax.annotation.Nonnull String correspondent) {
     this.correspondent = correspondent;
   }
 
 
-  public DailyTradingLimit dailyNetLimit(@javax.annotation.Nullable BigDecimal dailyNetLimit) {
+  public DailyTradingLimit currencies(@javax.annotation.Nullable List<CurrencyLimit> currencies) {
+    this.currencies = currencies;
+    return this;
+  }
+
+  public DailyTradingLimit addCurrenciesItem(CurrencyLimit currenciesItem) {
+    if (this.currencies == null) {
+      this.currencies = new ArrayList<>();
+    }
+    this.currencies.add(currenciesItem);
+    return this;
+  }
+
+  /**
+   * Per-currency breakdown of daily trading limits, with one entry per configured asset currency sorted alphabetically by currency code (including currencies configured with a &#x60;\&quot;0\&quot;&#x60; limit). Activity in a configured currency consumes and offsets only that currency&#39;s limit. Fixed income activity, and currently any activity in an asset currency without a configured entry, counts against the legacy top-level limit (and its matching entry in &#x60;currencies&#x60;). Contact Alpaca to configure a limit before trading in a new currency. Returned for &#x60;asset_class&#x3D;us_equity&#x60;; omitted for &#x60;asset_class&#x3D;crypto&#x60;.
+   * @return currencies
+   */
+  @javax.annotation.Nullable
+  public List<CurrencyLimit> getCurrencies() {
+    return currencies;
+  }
+
+  public void setCurrencies(@javax.annotation.Nullable List<CurrencyLimit> currencies) {
+    this.currencies = currencies;
+  }
+
+
+  public DailyTradingLimit dailyNetLimit(@javax.annotation.Nonnull BigDecimal dailyNetLimit) {
     this.dailyNetLimit = dailyNetLimit;
     return this;
   }
@@ -145,17 +180,17 @@ public class DailyTradingLimit implements Serializable {
    * The daily net buying limit for the correspondent; further buying is halted once the in_use_limit limit reaches this value.
    * @return dailyNetLimit
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public BigDecimal getDailyNetLimit() {
     return dailyNetLimit;
   }
 
-  public void setDailyNetLimit(@javax.annotation.Nullable BigDecimal dailyNetLimit) {
+  public void setDailyNetLimit(@javax.annotation.Nonnull BigDecimal dailyNetLimit) {
     this.dailyNetLimit = dailyNetLimit;
   }
 
 
-  public DailyTradingLimit executedBuys(@javax.annotation.Nullable BigDecimal executedBuys) {
+  public DailyTradingLimit executedBuys(@javax.annotation.Nonnull BigDecimal executedBuys) {
     this.executedBuys = executedBuys;
     return this;
   }
@@ -164,17 +199,17 @@ public class DailyTradingLimit implements Serializable {
    * Cumulative cash value of executed buy activity contributing to the in-use limit since the last reset.
    * @return executedBuys
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public BigDecimal getExecutedBuys() {
     return executedBuys;
   }
 
-  public void setExecutedBuys(@javax.annotation.Nullable BigDecimal executedBuys) {
+  public void setExecutedBuys(@javax.annotation.Nonnull BigDecimal executedBuys) {
     this.executedBuys = executedBuys;
   }
 
 
-  public DailyTradingLimit executedSells(@javax.annotation.Nullable BigDecimal executedSells) {
+  public DailyTradingLimit executedSells(@javax.annotation.Nonnull BigDecimal executedSells) {
     this.executedSells = executedSells;
     return this;
   }
@@ -183,36 +218,36 @@ public class DailyTradingLimit implements Serializable {
    * Cumulative cash value of executed sell activity offsetting the in-use limit since the last reset.
    * @return executedSells
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public BigDecimal getExecutedSells() {
     return executedSells;
   }
 
-  public void setExecutedSells(@javax.annotation.Nullable BigDecimal executedSells) {
+  public void setExecutedSells(@javax.annotation.Nonnull BigDecimal executedSells) {
     this.executedSells = executedSells;
   }
 
 
-  public DailyTradingLimit inUseLimit(@javax.annotation.Nullable BigDecimal inUseLimit) {
+  public DailyTradingLimit inUseLimit(@javax.annotation.Nonnull BigDecimal inUseLimit) {
     this.inUseLimit = inUseLimit;
     return this;
   }
 
   /**
-   * Real-time net amount currently consuming the daily limit. Equal to &#x60;executed_buys&#x60; − &#x60;executed_sells&#x60; + &#x60;open_buys&#x60; − &#x60;open_sells&#x60; (+ &#x60;cash_held&#x60; when a cash-secured put is open). Resets at the start of the next trading day at 8.00 PM ET.
+   * Real-time net amount currently consuming the daily limit. Equal to &#x60;executed_buys&#x60; − &#x60;executed_sells&#x60; + &#x60;open_buys&#x60; (+ &#x60;cash_held&#x60; when present). Open sells do not reduce &#x60;in_use_limit&#x60;. Resets at the start of the next trading day at 8.00 PM ET.
    * @return inUseLimit
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public BigDecimal getInUseLimit() {
     return inUseLimit;
   }
 
-  public void setInUseLimit(@javax.annotation.Nullable BigDecimal inUseLimit) {
+  public void setInUseLimit(@javax.annotation.Nonnull BigDecimal inUseLimit) {
     this.inUseLimit = inUseLimit;
   }
 
 
-  public DailyTradingLimit openBuys(@javax.annotation.Nullable BigDecimal openBuys) {
+  public DailyTradingLimit openBuys(@javax.annotation.Nonnull BigDecimal openBuys) {
     this.openBuys = openBuys;
     return this;
   }
@@ -221,31 +256,31 @@ public class DailyTradingLimit implements Serializable {
    * Reserved cash value of currently open buy orders (limit price for limit orders, notional or estimated mid for market orders) contributing to the in-use limit.
    * @return openBuys
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public BigDecimal getOpenBuys() {
     return openBuys;
   }
 
-  public void setOpenBuys(@javax.annotation.Nullable BigDecimal openBuys) {
+  public void setOpenBuys(@javax.annotation.Nonnull BigDecimal openBuys) {
     this.openBuys = openBuys;
   }
 
 
-  public DailyTradingLimit openSells(@javax.annotation.Nullable BigDecimal openSells) {
+  public DailyTradingLimit openSells(@javax.annotation.Nonnull BigDecimal openSells) {
     this.openSells = openSells;
     return this;
   }
 
   /**
-   * Reserved cash value of currently open sell orders offsetting the in-use limit.
+   * Reserved cash value of currently open sell orders. Reported for visibility; does not reduce &#x60;in_use_limit&#x60; until executed.
    * @return openSells
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public BigDecimal getOpenSells() {
     return openSells;
   }
 
-  public void setOpenSells(@javax.annotation.Nullable BigDecimal openSells) {
+  public void setOpenSells(@javax.annotation.Nonnull BigDecimal openSells) {
     this.openSells = openSells;
   }
 
@@ -306,6 +341,7 @@ public class DailyTradingLimit implements Serializable {
     DailyTradingLimit dailyTradingLimit = (DailyTradingLimit) o;
     return Objects.equals(this.cashHeld, dailyTradingLimit.cashHeld) &&
         Objects.equals(this.correspondent, dailyTradingLimit.correspondent) &&
+        Objects.equals(this.currencies, dailyTradingLimit.currencies) &&
         Objects.equals(this.dailyNetLimit, dailyTradingLimit.dailyNetLimit) &&
         Objects.equals(this.executedBuys, dailyTradingLimit.executedBuys) &&
         Objects.equals(this.executedSells, dailyTradingLimit.executedSells) &&
@@ -317,7 +353,7 @@ public class DailyTradingLimit implements Serializable {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cashHeld, correspondent, dailyNetLimit, executedBuys, executedSells, inUseLimit, openBuys, openSells, additionalProperties);
+    return Objects.hash(cashHeld, correspondent, currencies, dailyNetLimit, executedBuys, executedSells, inUseLimit, openBuys, openSells, additionalProperties);
   }
 
   @Override
@@ -326,6 +362,7 @@ public class DailyTradingLimit implements Serializable {
     sb.append("class DailyTradingLimit {\n");
     sb.append("    cashHeld: ").append(toIndentedString(cashHeld)).append("\n");
     sb.append("    correspondent: ").append(toIndentedString(correspondent)).append("\n");
+    sb.append("    currencies: ").append(toIndentedString(currencies)).append("\n");
     sb.append("    dailyNetLimit: ").append(toIndentedString(dailyNetLimit)).append("\n");
     sb.append("    executedBuys: ").append(toIndentedString(executedBuys)).append("\n");
     sb.append("    executedSells: ").append(toIndentedString(executedSells)).append("\n");
@@ -351,10 +388,10 @@ public class DailyTradingLimit implements Serializable {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cash_held", "correspondent", "daily_net_limit", "executed_buys", "executed_sells", "in_use_limit", "open_buys", "open_sells"));
+    openapiFields = new HashSet<String>(Arrays.asList("cash_held", "correspondent", "currencies", "daily_net_limit", "executed_buys", "executed_sells", "in_use_limit", "open_buys", "open_sells"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("correspondent", "daily_net_limit", "executed_buys", "executed_sells", "in_use_limit", "open_buys", "open_sells"));
   }
 
   /**
@@ -369,29 +406,50 @@ public class DailyTradingLimit implements Serializable {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in DailyTradingLimit is not found in the empty JSON string", DailyTradingLimit.openapiRequiredFields.toString()));
         }
       }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : DailyTradingLimit.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        }
+      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("cash_held") != null && !jsonObj.get("cash_held").isJsonNull()) && !jsonObj.get("cash_held").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cash_held` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cash_held").toString()));
       }
-      if ((jsonObj.get("correspondent") != null && !jsonObj.get("correspondent").isJsonNull()) && !jsonObj.get("correspondent").isJsonPrimitive()) {
+      if (!jsonObj.get("correspondent").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `correspondent` to be a primitive type in the JSON string but got `%s`", jsonObj.get("correspondent").toString()));
       }
-      if ((jsonObj.get("daily_net_limit") != null && !jsonObj.get("daily_net_limit").isJsonNull()) && !jsonObj.get("daily_net_limit").isJsonPrimitive()) {
+      if (jsonObj.get("currencies") != null && !jsonObj.get("currencies").isJsonNull()) {
+        JsonArray jsonArraycurrencies = jsonObj.getAsJsonArray("currencies");
+        if (jsonArraycurrencies != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("currencies").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `currencies` to be an array in the JSON string but got `%s`", jsonObj.get("currencies").toString()));
+          }
+
+          // validate the optional field `currencies` (array)
+          for (int i = 0; i < jsonArraycurrencies.size(); i++) {
+            CurrencyLimit.validateJsonElement(jsonArraycurrencies.get(i));
+          };
+        }
+      }
+      if (!jsonObj.get("daily_net_limit").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `daily_net_limit` to be a primitive type in the JSON string but got `%s`", jsonObj.get("daily_net_limit").toString()));
       }
-      if ((jsonObj.get("executed_buys") != null && !jsonObj.get("executed_buys").isJsonNull()) && !jsonObj.get("executed_buys").isJsonPrimitive()) {
+      if (!jsonObj.get("executed_buys").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `executed_buys` to be a primitive type in the JSON string but got `%s`", jsonObj.get("executed_buys").toString()));
       }
-      if ((jsonObj.get("executed_sells") != null && !jsonObj.get("executed_sells").isJsonNull()) && !jsonObj.get("executed_sells").isJsonPrimitive()) {
+      if (!jsonObj.get("executed_sells").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `executed_sells` to be a primitive type in the JSON string but got `%s`", jsonObj.get("executed_sells").toString()));
       }
-      if ((jsonObj.get("in_use_limit") != null && !jsonObj.get("in_use_limit").isJsonNull()) && !jsonObj.get("in_use_limit").isJsonPrimitive()) {
+      if (!jsonObj.get("in_use_limit").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `in_use_limit` to be a primitive type in the JSON string but got `%s`", jsonObj.get("in_use_limit").toString()));
       }
-      if ((jsonObj.get("open_buys") != null && !jsonObj.get("open_buys").isJsonNull()) && !jsonObj.get("open_buys").isJsonPrimitive()) {
+      if (!jsonObj.get("open_buys").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `open_buys` to be a primitive type in the JSON string but got `%s`", jsonObj.get("open_buys").toString()));
       }
-      if ((jsonObj.get("open_sells") != null && !jsonObj.get("open_sells").isJsonNull()) && !jsonObj.get("open_sells").isJsonPrimitive()) {
+      if (!jsonObj.get("open_sells").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `open_sells` to be a primitive type in the JSON string but got `%s`", jsonObj.get("open_sells").toString()));
       }
   }

@@ -84,7 +84,11 @@ public enum Market implements Serializable {
   
   XAMS("XAMS"),
   
+  XATH("XATH"),
+  
   XBRU("XBRU"),
+  
+  XBUL("XBUL"),
   
   XCSE("XCSE"),
   
@@ -104,7 +108,17 @@ public enum Market implements Serializable {
   
   XLIS("XLIS"),
   
+  XLIT("XLIT"),
+  
+  XLJU("XLJU"),
+  
   XLON("XLON"),
+  
+  XLUX("XLUX"),
+  
+  XMAD("XMAD"),
+  
+  XMAL("XMAL"),
   
   XMIL("XMIL"),
   
@@ -116,11 +130,17 @@ public enum Market implements Serializable {
   
   XPAR("XPAR"),
   
+  XRIS("XRIS"),
+  
   XSAU("XSAU"),
   
   XSTO("XSTO"),
   
-  XTKS("XTKS");
+  XTAL("XTAL"),
+  
+  XTKS("XTKS"),
+  
+  XWBO("XWBO");
 
   private String value;
 
