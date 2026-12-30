@@ -294,6 +294,30 @@ class PinTextDriftTests(unittest.TestCase):
 
 
 class PinBackupTests(unittest.TestCase):
+    def test_no_change_adopt_drops_a_stale_backup_from_a_killed_run(self):
+        same_spec = {"openapi": "3.0.3", "paths": {}, "components": {"schemas": {}}}
+        with _adopt_workspace() as root:
+            with _patched_root(root):
+                # A killed adopt left a backup of older pins behind.
+                adopt_openapi.write_pins(root / "build" / "specs-adopt")
+                self.assertTrue(adopt_openapi.pin_backup_pending())
+                with mock.patch.object(
+                    adopt_openapi.openapi_tools, "load_spec", return_value=same_spec
+                ):
+                    self.assertEqual(
+                        adopt_openapi.adopt(
+                            dry_run=False,
+                            yes=True,
+                            allow_breaking=False,
+                            skip_generate=True,
+                            skip_fetch=True,
+                            skip_preprocess=True,
+                        ),
+                        0,
+                    )
+                # Nothing is left for a later failed regenerate to rewind specs/ to.
+                self.assertFalse(adopt_openapi.pin_backup_pending())
+
     def test_restore_pins_undoes_a_pin_write(self):
         with _adopt_workspace() as root:
             with _patched_root(root):

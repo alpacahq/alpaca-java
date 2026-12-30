@@ -245,6 +245,12 @@ def adopt(
     status_path = ROOT / "build" / "openapi-adopt-status.json"
     upstream_defaults = load_upstream_defaults()
 
+    if not dry_run:
+        # A backup left by an earlier, killed adopt describes pins that are no longer
+        # current. adoptOpenApiRegenerate runs even when this adopt writes no pins, and
+        # a failed compile there would otherwise restore those older pins over specs/.
+        clear_pin_backup()
+
     if not skip_fetch:
         gradle_props: list[str] = []
         for api in APIS:

@@ -5,28 +5,43 @@ on:
     # Weekly Monday 09:15 UTC
     - cron: "15 9 * * 1"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Adopt, classify and build only; do not touch bot/openapi-adopt or its PR
+        type: boolean
+        default: false
+      force_reset_branch:
+        description: Overwrite bot/openapi-adopt even if a maintainer pushed commits to it
+        type: boolean
+        default: false
 
-permissions:
-  contents: write
-  pull-requests: write
-  # Needed so the job can create openapi-drift / openapi-adopt / breaking if missing.
-  issues: write
+# Each job asks for what it needs. The adopt job runs code generated from upstream
+# specs, so it gets a read-only token that is not persisted in .git/config. Only the
+# publish job, which runs no generated code, can push or edit PRs.
+permissions: {}
 
 # Serialize against the shared bot/openapi-adopt branch and PR. Overlapping
-# schedule + workflow_dispatch runs would otherwise interleave force-pushes and
+# schedule + workflow_dispatch runs would otherwise interleave pushes and
 # PR draft/body/label updates, so an older run could clear the breaking gate.
 concurrency:
   group: openapi-adopt
   cancel-in-progress: false
 
 jobs:
-  adopt-pr:
-    name: Open adopt PR from upstream OAS
+  adopt:
+    name: Adopt upstream OAS (read-only)
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      staged: ${{ steps.stage.outputs.staged }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -37,6 +52,10 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          # This job runs code generated from upstream specs; it must not write the
+          # Gradle cache that Build and Release restore on main.
+          cache-read-only: true
 
       - name: Install OpenAPI script dependencies
         run: python3 -m pip install --user -r scripts/requirements.txt
@@ -44,7 +63,6 @@ jobs:
       - name: Adopt upstream OpenAPI changes
         id: adopt
         env:
-          GH_TOKEN: ${{ github.token }}
           PYTHONPATH: '.'
         run: |
           set -euo pipefail
@@ -107,9 +125,9 @@ jobs:
           log_file=build/openapi-sdk-build.log
           report_file=build/sdk-build-report.md
           # Skip checkGenerated: it diffs specs/ + generated Java against HEAD, and this
-          # step still runs on main with uncommitted adopt output. Pin freshness is
-          # checked by the pull_request Build workflow after the adopt commit,
-          # once a maintainer approves that workflow run.
+          # step still runs on main with uncommitted adopt output. The publish job
+          # dispatches the Build workflow on bot/openapi-adopt after it pushes; that
+          # full ./gradlew build checks pin and generated-source freshness.
           if ./gradlew build -x checkGenerated 2>&1 | tee "$log_file"; then
             echo "failed=false" >> "$GITHUB_OUTPUT"
             {
@@ -117,7 +135,7 @@ jobs:
               echo
               echo "\`./gradlew build -x checkGenerated\` passed against the adopted specs and generated sources."
               echo "Pin and generated-source freshness has not been checked by this step."
-              echo "A maintainer must approve the PR's Build workflow run; its full \`./gradlew build\` must pass before merging."
+              echo "The full \`./gradlew build\` in the Build workflow on \`bot/openapi-adopt\` must pass before merging."
             } > "$report_file"
             exit 0
           fi
@@ -150,50 +168,231 @@ jobs:
             echo "See the [workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})'s **Validate adopted Java SDK build** step for the complete log."
           } > "$report_file"
 
-      - name: Open or update adopt pull request
-        id: pr
-        # Keep a visible draft PR for a failed adopt so the retained candidate pins and
-        # generated sources are triaged instead of disappearing behind a scheduled run.
-        if: always() && (steps.adopt.outputs.changed == 'true' || steps.adopt.outputs.adopt_failed == 'true')
+      - name: Stage allowlisted adopt output
+        id: stage
+        # Runs whenever adopt wrote its status, including "no changes" (so publish can
+        # close a stale PR) and "adopt failed" (so publish can open a broken draft).
+        if: always() && steps.adopt.outputs.changed != ''
         env:
-          GH_TOKEN: ${{ github.token }}
-          BREAKING: ${{ steps.sdk_compat.outputs.breaking }}
-          OPENAPI_BREAKING: ${{ steps.adopt.outputs.breaking }}
-          ADOPT_FAILED: ${{ steps.adopt.outputs.adopt_failed }}
-          SDK_BUILD_FAILED: ${{ steps.sdk_build.outputs.failed }}
           CHANGED: ${{ steps.adopt.outputs.changed }}
+          ADOPT_FAILED: ${{ steps.adopt.outputs.adopt_failed }}
+          OPENAPI_BREAKING: ${{ steps.adopt.outputs.breaking }}
+          SDK_BREAKING: ${{ steps.sdk_compat.outputs.breaking }}
+          SDK_BUILD_FAILED: ${{ steps.sdk_build.outputs.failed }}
         run: |
           set -euo pipefail
+          python3 scripts/openapi_drift.py stage \
+            --out "$RUNNER_TEMP/openapi-adopt-bundle" \
+            --flag "changed=$CHANGED" \
+            --flag "adopt_failed=$ADOPT_FAILED" \
+            --flag "openapi_breaking=$OPENAPI_BREAKING" \
+            --flag "sdk_breaking=$SDK_BREAKING" \
+            --flag "sdk_build_failed=$SDK_BUILD_FAILED" \
+            --report build/openapi-adopt-report.md \
+            --report build/openapi-adopt-status.json \
+            --report build/sdk-api-compatibility-report.md \
+            --report build/sdk-build-report.md \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Upload adopt bundle
+        if: always() && steps.stage.outputs.staged == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openapi-adopt-bundle
+          path: ${{ runner.temp }}/openapi-adopt-bundle/
+          # Generated trees may contain dotfiles; the publish job rejects a bundle
+          # that is missing any file its manifest lists.
+          include-hidden-files: true
+          if-no-files-found: error
+          # Re-run attempts share the run's artifact namespace.
+          overwrite: true
+          retention-days: 7
+
+      - name: Write job summary
+        if: always()
+        env:
+          CHANGED: ${{ steps.adopt.outputs.changed }}
+          ADOPT_FAILED: ${{ steps.adopt.outputs.adopt_failed }}
+          OPENAPI_BREAKING: ${{ steps.adopt.outputs.breaking }}
+          SDK_BREAKING: ${{ steps.sdk_compat.outputs.breaking }}
+          SDK_BUILD_FAILED: ${{ steps.sdk_build.outputs.failed }}
+          DIGEST: ${{ steps.stage.outputs.digest }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          {
+            echo "## OpenAPI adopt"
+            echo
+            echo "| Check | Result |"
+            echo "|---|---|"
+            echo "| Upstream changes | ${CHANGED:-unknown} |"
+            echo "| Adopt failed | ${ADOPT_FAILED:-unknown} |"
+            echo "| OpenAPI classifier breaking | ${OPENAPI_BREAKING:-unknown} |"
+            echo "| Java SDK breaking | ${SDK_BREAKING:-not run} |"
+            echo "| SDK build failed | ${SDK_BUILD_FAILED:-not run} |"
+            echo "| Bundle digest | \`${DIGEST:-not staged}\` |"
+            echo
+            if [[ "$DRY_RUN" == "true" ]]; then
+              echo "**Dry run:** the publish job is skipped; \`bot/openapi-adopt\` and its PR are untouched."
+              echo
+            fi
+            for report in build/sdk-build-report.md build/sdk-api-compatibility-report.md; do
+              if [[ -f "$report" ]]; then cat "$report"; echo; fi
+            done
+            if [[ -f build/openapi-adopt-report.md ]]; then
+              echo "<details><summary>OpenAPI adopt report</summary>"
+              echo
+              head -c 200000 build/openapi-adopt-report.md
+              echo
+              echo "</details>"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail the run when adopt did not complete cleanly
+        if: always() && steps.adopt.outputs.changed == 'true' && (steps.adopt.outputs.adopt_failed == 'true' || steps.sdk_build.outputs.failed == 'true')
+        run: |
+          echo "::error::adopt or SDK build failed; the publish job opens the result as a draft for review"
+          exit 1
+
+  publish:
+    name: Update adopt branch and PR
+    needs: adopt
+    # Also runs when adopt failed, so a failed adopt still reaches a draft PR. No
+    # continue-on-error anywhere: a missing or invalid bundle must fail the run.
+    if: ${{ !cancelled() && needs.adopt.outputs.staged == 'true' && inputs.dry_run != true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      # Needed so the job can create openapi-drift / openapi-adopt / breaking if missing.
+      issues: write
+      # Dispatch the Build workflow: pushes made with GITHUB_TOKEN start no runs, but
+      # workflow_dispatch is the documented exception.
+      actions: write
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          # Full history to tell maintainer commits on the bot branch from main's.
+          fetch-depth: 0
+
+      - name: Download adopt bundle
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: openapi-adopt-bundle
+          path: ${{ runner.temp }}/openapi-adopt-bundle
+
+      - name: Verify and apply adopt bundle
+        id: bundle
+        # Checks the path allowlist, regular files, size caps and digests, and that
+        # main has not moved since adopt ran, before copying anything into the tree.
+        run: >-
+          python3 scripts/openapi_drift.py apply
+          --bundle "$RUNNER_TEMP/openapi-adopt-bundle"
+          --github-output "$GITHUB_OUTPUT"
+
+      - name: Publish adopt branch and pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.bundle.outputs.changed }}
+          ADOPT_FAILED: ${{ steps.bundle.outputs.adopt_failed }}
+          OPENAPI_BREAKING: ${{ steps.bundle.outputs.openapi_breaking }}
+          BREAKING: ${{ steps.bundle.outputs.sdk_breaking }}
+          SDK_BUILD_FAILED: ${{ steps.bundle.outputs.sdk_build_failed }}
+          DIGEST: ${{ steps.bundle.outputs.digest }}
+          EVENT_NAME: ${{ github.event_name }}
+          FORCE_RESET: ${{ inputs.force_reset_branch }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          branch=bot/openapi-adopt
+          reports="$RUNNER_TEMP/openapi-adopt-bundle/reports"
+          state_dir="$(mktemp -d)"
+          summary() { echo "$*" >> "$GITHUB_STEP_SUMMARY"; }
+          output_of() { awk -F= -v key="$1" '$1 == key { value = $2 } END { print value }' "$2"; }
+          echo "## Publish" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ "$CHANGED" == "true" ]]; then
-            git checkout -B bot/openapi-adopt
-            git add -A specs src/main/java/markets/alpaca/client/openapi
-            if git diff --cached --quiet; then
-              echo "::error::adopt reported changes but left no spec or generated changes to commit"
+
+          failed=false
+          if [[ "$ADOPT_FAILED" == "true" || "$SDK_BUILD_FAILED" == "true" ]]; then
+            failed=true
+          fi
+
+          # --head matches by branch name only, so drop fork PRs from a same-named branch:
+          # they must never be edited, closed, reused or used for duplicate suppression.
+          gh pr list --head "$branch" --state all --limit 50 \
+            --json number,state,isDraft,headRefOid,closedAt,body,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository | not)]' > "$state_dir/prs.json"
+          number="$(jq -r '[.[] | select(.state == "OPEN")][0].number // empty' "$state_dir/prs.json")"
+          is_draft="$(jq -r '[.[] | select(.state == "OPEN")][0].isDraft // false' "$state_dir/prs.json")"
+
+          # Every push below leases against this SHA, so a maintainer push that lands
+          # after this inspection makes the push fail instead of being overwritten.
+          remote_sha="$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)"
+          if [[ -n "$remote_sha" ]]; then
+            git fetch --no-tags origin "+refs/heads/$branch:refs/remotes/origin/$branch"
+          fi
+          python3 scripts/openapi_drift.py branch-state --main-ref HEAD \
+            --branch-sha "$remote_sha" --prs "$state_dir/prs.json" \
+            --github-output "$state_dir/branch.env"
+          human="$(output_of human_commits "$state_dir/branch.env")"
+          if [[ "$human" == "true" && "$FORCE_RESET" == "true" ]]; then
+            echo "::warning::force_reset_branch is set; overwriting maintainer commits on $branch"
+            human=false
+          fi
+
+          # Upstream matches main again: close a PR nobody has worked on.
+          if [[ "$CHANGED" != "true" && "$ADOPT_FAILED" != "true" ]]; then
+            if [[ -z "$number" ]]; then
+              summary "No OpenAPI changes to publish."
+              exit 0
+            fi
+            if [[ "$human" == "true" ]]; then
+              echo "::warning::upstream matches main again, but PR #$number has maintainer commits; leaving it open"
+              summary "Upstream matches main, but PR #$number has maintainer commits; left open."
+              exit 0
+            fi
+            # Delete first: if the lease fails (a maintainer just pushed), the PR stays open.
+            if [[ -n "$remote_sha" ]]; then
+              git push --force-with-lease="refs/heads/$branch:$remote_sha" origin ":refs/heads/$branch"
+            fi
+            # Neutralize the digest marker: only a maintainer closing a PR should stop the
+            # same adopt from being proposed again if upstream later reapplies it.
+            gh pr view "$number" --json body \
+              --jq '.body | gsub("<!-- openapi-adopt-tree:[0-9a-f]{64} -->"; "<!-- openapi-adopt-tree:auto-closed -->")' \
+              > "$state_dir/closed-body.md"
+            gh pr edit "$number" --body-file "$state_dir/closed-body.md"
+            gh pr comment "$number" --body "Upstream OpenAPI specs match \`main\` again, so this adopt is no longer needed. Closed by [this workflow run]($RUN_URL)."
+            # Deleting the head branch usually closes the PR already.
+            if [[ "$(gh pr view "$number" --json state --jq .state)" == "OPEN" ]]; then
+              gh pr close "$number"
+            fi
+            summary "Upstream matches main again; closed PR #$number and deleted \`$branch\`."
+            exit 0
+          fi
+
+          if [[ "$human" == "true" ]]; then
+            echo "::warning::$branch has maintainer commits (listed above); not overwriting them. Merge or close PR #${number:-none}, or rerun with force_reset_branch."
+            summary "\`$branch\` has maintainer commits; the new adopt result was **not** pushed."
+            if [[ "$failed" == "true" ]]; then
+              echo "::error::adopt or SDK build failed and $branch could not be updated"
               exit 1
             fi
-            git commit -m "chore(openapi): adopt upstream OpenAPI specs"
-            git push -u origin bot/openapi-adopt --force
-          elif [[ "$ADOPT_FAILED" == "true" ]]; then
-            # Reuse the shared bot branch only when an open PR still points at it.
-            # After merge, origin/bot/openapi-adopt may remain with commits already on
-            # main (or that only look unique on this job's shallow checkout). Creating
-            # a PR from that leftover fails with no comparison, so start from current
-            # main with an empty commit instead.
-            existing_pr="$(gh pr list --head bot/openapi-adopt --state open --json number --jq '.[0].number // empty')"
-            if [[ -n "$existing_pr" ]]; then
-              git fetch origin bot/openapi-adopt
-              git checkout -B bot/openapi-adopt origin/bot/openapi-adopt
-            else
-              git checkout -B bot/openapi-adopt
-              git commit --allow-empty -m "chore(openapi): record failed adopt"
-              git push -u origin bot/openapi-adopt --force
-            fi
-            echo "::warning::adopt failed with no spec/generated diff; preserving a broken draft PR for triage"
-          else
-            echo "::notice::no OpenAPI changes to publish"
             exit 0
+          fi
+
+          # A maintainer closed an identical PR without merging: don't reopen it weekly.
+          if [[ -z "$number" && "$EVENT_NAME" == "schedule" ]]; then
+            python3 scripts/openapi_drift.py closed-digest --prs "$state_dir/prs.json" \
+              --github-output "$state_dir/closed.env"
+            if [[ "$(output_of previous_digest "$state_dir/closed.env")" == "$DIGEST" ]]; then
+              echo "::notice::the last closed adopt PR had the same changes; not reopening it"
+              summary "Skipped: the most recently closed adopt PR had identical changes (\`$DIGEST\`)."
+              exit 0
+            fi
           fi
 
           # A failed adopt, failed SDK build, or incomplete compatibility classification
@@ -211,7 +410,41 @@ jobs:
             draft=false
           fi
 
-          body_file="$(mktemp)"
+          git checkout -q -B "$branch"
+          push=true
+          if [[ "$CHANGED" == "true" ]]; then
+            git add -A -- specs src/main/java/markets/alpaca/client/openapi
+            if git diff --cached --quiet; then
+              echo "::error::adopt reported changes but left no spec or generated changes to commit"
+              exit 1
+            fi
+            git commit -q -m "chore(openapi): adopt upstream OpenAPI specs"
+          elif [[ -n "$number" ]]; then
+            # Failed adopt with no diff: keep the open PR's branch as it is.
+            push=false
+          else
+            # Failed adopt with no diff and no open PR: an empty commit on current main
+            # gives the broken draft something to compare against.
+            git commit -q --allow-empty -m "chore(openapi): record failed adopt"
+          fi
+
+          # Same tree as the open PR's head: keep the commit, its CI status and reviews.
+          if [[ "$push" == "true" && -n "$number" && -n "$remote_sha" \
+                && "$(git rev-parse 'HEAD^{tree}')" == "$(git rev-parse "origin/$branch^{tree}")" ]]; then
+            echo "::notice::$branch already holds this adopt result; not pushing"
+            push=false
+          fi
+
+          # Convert to draft before pushing, so a Ready PR never holds a broken head.
+          if [[ -n "$number" && "$draft" == "true" && "$is_draft" != "true" ]]; then
+            gh pr ready "$number" --undo
+            is_draft=true
+          fi
+          if [[ "$push" == "true" ]]; then
+            git push --force-with-lease="refs/heads/$branch:$remote_sha" origin "HEAD:refs/heads/$branch"
+          fi
+
+          body_file="$state_dir/body.md"
           {
             if [[ "$BREAKING" == "true" ]]; then
               echo "Automated OpenAPI adopt with **breaking Java SDK compatibility changes**."
@@ -230,12 +463,13 @@ jobs:
             if [[ "$ADOPT_FAILED" == "true" ]]; then
               echo "> [!WARNING]"
               echo "> The nested \`./gradlew generateApis test\` run **failed** during adopt."
-              echo "> The pins and generated sources on this branch are the partial result;"
-              echo "> see the failed workflow run for the build/test output."
+              echo "> The pins and generated sources on this branch are the partial result. Generation"
+              echo "> syncs each API as it finishes, so some generated packages may lag their pins."
+              echo "> See the [failed workflow run]($RUN_URL) for the build/test output."
               echo
             fi
-            if [[ -f build/sdk-build-report.md ]]; then
-              cat build/sdk-build-report.md
+            if [[ -f "$reports/sdk-build-report.md" ]]; then
+              cat "$reports/sdk-build-report.md"
               echo
             fi
             if [[ "$draft" == "true" ]]; then
@@ -244,13 +478,20 @@ jobs:
               echo "Humans must review and merge."
             fi
             echo
-            if [[ -f build/openapi-adopt-report.md ]]; then
-              cat build/openapi-adopt-report.md
+            echo "**CI:** pushes made by this workflow do not start the Build workflow by themselves, so this"
+            echo "workflow dispatches **Build** on \`$branch\` after each push. If its checks are missing, run"
+            echo "Build manually on \`$branch\` (Actions → Build → Run workflow) or, for a draft, click"
+            echo "**Ready for review**. Build must pass before merging."
+            echo
+            if [[ -f "$reports/openapi-adopt-report.md" ]]; then
+              cat "$reports/openapi-adopt-report.md"
             fi
-            if [[ -f build/sdk-api-compatibility-report.md ]]; then
+            if [[ -f "$reports/sdk-api-compatibility-report.md" ]]; then
               echo
-              cat build/sdk-api-compatibility-report.md
+              cat "$reports/sdk-api-compatibility-report.md"
             fi
+            echo
+            echo "<!-- openapi-adopt-tree:$DIGEST -->"
           } > "$body_file"
 
           if [[ "$ADOPT_FAILED" == "true" ]]; then
@@ -261,16 +502,16 @@ jobs:
             title="chore(openapi): adopt upstream OpenAPI specs"
           fi
 
-          number="$(gh pr list --head bot/openapi-adopt --state open --json number --jq '.[0].number // empty')"
           if [[ -n "$number" ]]; then
             gh pr edit "$number" --title "$title" --body-file "$body_file"
           else
             draft_flag=()
             if [[ "$draft" == "true" ]]; then
               draft_flag=(--draft)
+              is_draft=true
             fi
             # Parse the created PR from gh's own output; re-listing can race with indexing.
-            created_url="$(gh pr create --base main --head bot/openapi-adopt --title "$title" \
+            created_url="$(gh pr create --base main --head "$branch" --title "$title" \
               --body-file "$body_file" "${draft_flag[@]}" | tail -n1)"
             number="${created_url##*/}"
             if [[ ! "$number" =~ ^[0-9]+$ ]]; then
@@ -278,11 +519,7 @@ jobs:
               exit 1
             fi
           fi
-
-          is_draft="$(gh pr view "$number" --json isDraft --jq .isDraft)"
-          if [[ "$draft" == "true" && "$is_draft" != "true" ]]; then
-            gh pr ready "$number" --undo
-          elif [[ "$draft" != "true" && "$is_draft" == "true" ]]; then
+          if [[ "$draft" != "true" && "$is_draft" == "true" ]]; then
             gh pr ready "$number"
           fi
 
@@ -315,8 +552,11 @@ jobs:
             gh pr edit "$number" --remove-label sdk-build-failure || true
           fi
 
-      - name: Fail the run when adopt did not complete cleanly
-        if: always() && steps.adopt.outputs.changed == 'true' && (steps.adopt.outputs.adopt_failed == 'true' || steps.sdk_build.outputs.failed == 'true')
-        run: |
-          echo "::error::adopt or SDK build failed; the branch holds the result for review"
-          exit 1
+          if [[ "$push" == "true" ]]; then
+            if ! gh workflow run build.yml --ref "$branch"; then
+              echo "::warning::could not dispatch Build on $branch; run it manually before merging"
+            fi
+            summary "Pushed \`$branch\` and dispatched Build; PR #$number (draft: $draft)."
+          else
+            summary "\`$branch\` unchanged; refreshed PR #$number (draft: $draft)."
+          fi

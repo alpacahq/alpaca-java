@@ -6,6 +6,11 @@ on:
       - master
       - main
   pull_request:
+    # ready_for_review lets a maintainer start CI on the OpenAPI drift bot's draft PR:
+    # pushes made with GITHUB_TOKEN never trigger pull_request runs themselves.
+    types: [opened, synchronize, reopened, ready_for_review]
+  # openapi-drift.yml dispatches this on bot/openapi-adopt after each push.
+  workflow_dispatch:
 
 permissions:
   contents: read
