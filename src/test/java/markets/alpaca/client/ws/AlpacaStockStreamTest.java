@@ -3,6 +3,7 @@ package markets.alpaca.client.ws;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
+import java.lang.reflect.Proxy;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
@@ -1371,48 +1372,34 @@ class AlpacaStockStreamTest {
 
   @Test
   void unknownMessageType_isSilentlyIgnored() throws Exception {
-    var unexpectedCallback = new AtomicBoolean(false);
-    var doneLatch = new CountDownLatch(1);
+    var callbacks = new LinkedBlockingQueue<Object>();
+    var listener =
+        (StockStreamListener)
+            Proxy.newProxyInstance(
+                StockStreamListener.class.getClassLoader(),
+                new Class<?>[] {StockStreamListener.class},
+                (proxy, method, args) -> {
+                  callbacks.add(method.getName().equals("onTrade") ? args[0] : method.getName());
+                  return null;
+                });
 
-    var stream =
-        new AlpacaStockStream(
-            client,
-            CREDS,
-            server.url("/v2/iex").toString(),
-            new StockStreamListener() {
-              @Override
-              public void onTrade(StockTrade t) {
-                unexpectedCallback.set(true);
-              }
+    try (var stream =
+        new AlpacaStockStream(client, CREDS, server.url("/v2/iex").toString(), listener)) {
+      var ss = performHandshake(stream);
+      ss.send("[{\"T\":\"UNKNOWN_TYPE\",\"S\":\"MSFT\",\"data\":\"whatever\"}]");
+      ss.send(
+          "[{\"T\":\"t\",\"S\":\"AAPL\",\"i\":1,\"x\":\"D\",\"p\":150.0,\"s\":1,"
+              + "\"t\":\"2024-01-15T14:30:00Z\",\"z\":\"C\"}]");
+      // The confirmation marks the end of both data frames on the WebSocket reader thread.
+      ss.send("[{\"T\":\"subscription\",\"trades\":[\"AAPL\"]}]");
 
-              @Override
-              public void onQuote(StockQuote q) {
-                unexpectedCallback.set(true);
-              }
-
-              @Override
-              public void onMinuteBar(StockBar b) {
-                unexpectedCallback.set(true);
-              }
-            });
-
-    var ss = performHandshake(stream);
-    // Send a message with an unknown T value
-    ss.send("[{\"T\":\"UNKNOWN_TYPE\",\"S\":\"AAPL\",\"data\":\"whatever\"}]");
-    // Then send a known trade so we know the stream is still alive
-    ss.send(
-        "[{\"T\":\"t\",\"S\":\"AAPL\",\"i\":1,\"x\":\"D\",\"p\":150.0,\"s\":1,"
-            + "\"t\":\"2024-01-15T14:30:00Z\",\"z\":\"C\"}]");
-    // Override onTrade to count down when the known message arrives
-    // (we can't do this after construction, so we use a separate stream instance)
-    stream.close();
-
-    // A simpler assertion: just verify the stream processed without exceptions
-    // by reaching this point without any error being thrown.
-    // The "no unexpected callback" assertion is verified by the atomic flag above.
-    assertFalse(
-        unexpectedCallback.get(),
-        "No listener callback should fire for an unknown T value before the known trade");
+      assertEquals("onConnected", callbacks.poll(TIMEOUT_S, TimeUnit.SECONDS));
+      assertEquals("onAuthenticated", callbacks.poll(TIMEOUT_S, TimeUnit.SECONDS));
+      var trade = assertInstanceOf(StockTrade.class, callbacks.poll(TIMEOUT_S, TimeUnit.SECONDS));
+      assertEquals("AAPL", trade.symbol());
+      assertEquals(1L, trade.tradeId());
+      assertEquals("onSubscriptionConfirmed", callbacks.poll(TIMEOUT_S, TimeUnit.SECONDS));
+    }
   }
 
   @Test
