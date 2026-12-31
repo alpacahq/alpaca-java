@@ -1,6 +1,6 @@
 /*
  * Market Data API
- * Access real-time and historical market data for US equities, options, crypto, and foreign exchange data through the Alpaca REST and WebSocket APIs. There are APIs for Stock Pricing, Option Pricing, Crypto Pricing, Forex, Logos, Fixed income, Corporate Actions, Screener, and News. 
+ * Access real-time and historical market data for US equities, options, indices, crypto, and foreign exchange data through the Alpaca REST and WebSocket APIs. There are APIs for Stock Pricing, Option Pricing, Index Pricing, Crypto Pricing, Forex, Logos, Fixed income, Corporate Actions, Screener, and News. 
  *
  * The version of the OpenAPI document: 1.1
  * Contact: support@alpaca.markets
@@ -20,7 +20,6 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.UUID;
@@ -70,7 +69,7 @@ public class CaEventStockDividend implements Serializable {
   public static final String SERIALIZED_NAME_ADDITIONAL_RATE = "additional_rate";
   @SerializedName(SERIALIZED_NAME_ADDITIONAL_RATE)
   @javax.annotation.Nullable
-  private BigDecimal additionalRate;
+  private String additionalRate;
 
   public static final String SERIALIZED_NAME_CURRENCY = "currency";
   @SerializedName(SERIALIZED_NAME_CURRENCY)
@@ -100,7 +99,7 @@ public class CaEventStockDividend implements Serializable {
   public static final String SERIALIZED_NAME_RATE = "rate";
   @SerializedName(SERIALIZED_NAME_RATE)
   @javax.annotation.Nonnull
-  private BigDecimal rate;
+  private String rate;
 
   public static final String SERIALIZED_NAME_RECORD_DATE = "record_date";
   @SerializedName(SERIALIZED_NAME_RECORD_DATE)
@@ -153,7 +152,7 @@ public class CaEventStockDividend implements Serializable {
   }
 
 
-  public CaEventStockDividend additionalRate(@javax.annotation.Nullable BigDecimal additionalRate) {
+  public CaEventStockDividend additionalRate(@javax.annotation.Nullable String additionalRate) {
     this.additionalRate = additionalRate;
     return this;
   }
@@ -163,11 +162,11 @@ public class CaEventStockDividend implements Serializable {
    * @return additionalRate
    */
   @javax.annotation.Nullable
-  public BigDecimal getAdditionalRate() {
+  public String getAdditionalRate() {
     return additionalRate;
   }
 
-  public void setAdditionalRate(@javax.annotation.Nullable BigDecimal additionalRate) {
+  public void setAdditionalRate(@javax.annotation.Nullable String additionalRate) {
     this.additionalRate = additionalRate;
   }
 
@@ -267,7 +266,7 @@ public class CaEventStockDividend implements Serializable {
   }
 
 
-  public CaEventStockDividend rate(@javax.annotation.Nonnull BigDecimal rate) {
+  public CaEventStockDividend rate(@javax.annotation.Nonnull String rate) {
     this.rate = rate;
     return this;
   }
@@ -277,11 +276,11 @@ public class CaEventStockDividend implements Serializable {
    * @return rate
    */
   @javax.annotation.Nonnull
-  public BigDecimal getRate() {
+  public String getRate() {
     return rate;
   }
 
-  public void setRate(@javax.annotation.Nonnull BigDecimal rate) {
+  public void setRate(@javax.annotation.Nonnull String rate) {
     this.rate = rate;
   }
 
